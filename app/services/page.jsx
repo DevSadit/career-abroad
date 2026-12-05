@@ -226,8 +226,7 @@ const feeStructure = [
     refundable: true,
     refundNote: "Fully refundable if visa denied by consulate",
     conditions: [
-      "Students have email access: our representative collects your passport from the consulate, VFS, or BLS on your behalf",
-      "Passport will be returned after confirming last installment.",
+      "Students have email access: * Check our Service Package Policy",
       "Unsuccessful applicants don't need to pay the last installment."
     ],
   },
@@ -402,7 +401,10 @@ export default function ServicesPage() {
               <span style={{ color: primary }}>We Handle the Rest</span>
             </h2>
             <p className="mt-1 text-sm text-gray-500">
-              Fully managed consultancy from application to arrival. All packages include the same 11-service coverage.
+              Fully managed consultancy from application to arrival. All packages include the same 11-service coverage.{" "}
+              <Link href="/service-policy" className="underline underline-offset-2 hover:text-gray-700 transition-colors" style={{ color: primary }}>
+                See full policy →
+              </Link>
             </p>
 
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -558,7 +560,21 @@ export default function ServicesPage() {
                       {fee.conditions.map((c, ci) => (
                         <div key={ci} className="flex items-start gap-2">
                           <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-green-500" />
-                          <span className="text-xs text-gray-600 leading-relaxed">{c}</span>
+                          <span className="text-xs text-gray-600 leading-relaxed">
+                            {c.includes("Service Package Policy") ? (
+                              <>
+                                {c.split("Service Package Policy")[0]}
+                                <Link
+                                  href="/service-policy"
+                                  className="font-semibold underline underline-offset-2"
+                                  style={{ color: primary }}
+                                >
+                                  Service Package Policy
+                                </Link>
+                                {c.split("Service Package Policy")[1]}
+                              </>
+                            ) : c}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -588,6 +604,8 @@ export default function ServicesPage() {
               <span className="text-sm font-semibold text-gray-700">Standard Package total</span>
               <span className="text-xl font-bold" style={{ color: primary }}>€800</span>
             </div>
+            <p className="mt-2 text-xs text-gray-400 text-right">
+            </p>
 
             {/* Dependent add-on */}
             <div

@@ -306,6 +306,12 @@ const Page = () => {
                         Write Us
                       </a>
                     </div>
+                    <p className="mt-3 text-xs text-center text-gray-400">
+                      Before enrolling, read our{" "}
+                      <Link href="/mentorship-policy" className="underline underline-offset-2 hover:text-gray-600 transition-colors" style={{ color: primary }}>
+                        Mentorship Policy
+                      </Link>
+                    </p>
                   </div>
                   <div className="h-1.5" style={{ backgroundColor: primary }} aria-hidden="true" />
                 </div>
@@ -324,7 +330,10 @@ const Page = () => {
               <span style={{ color: primary }}>30 Sessions, One Cycle</span>
             </h2>
             <p className="mt-1 text-sm text-gray-500">
-              A structured path through every stage of studying abroad.
+              A structured path through every stage of studying abroad.{" "}
+              <Link href="/mentorship-policy" className="underline underline-offset-2 hover:text-gray-700 transition-colors" style={{ color: primary }}>
+                See full policy →
+              </Link>
             </p>
 
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -569,7 +578,10 @@ const Page = () => {
                 Enroll Now <ArrowRight className="inline-block ml-2 h-4 w-4" />
               </a>
               <p className="mt-3 text-xs text-center text-gray-400">
-                €150 · দুই কিস্তিতে পরিশোধ করা যাবে · Cancellation fee applies after enrollment
+                €150 · দুই কিস্তিতে পরিশোধ করা যাবে ·{" "}
+                <Link href="/mentorship-policy" className="underline underline-offset-2 hover:text-gray-600 transition-colors" style={{ color: primary }}>
+                  Cancellation fee applies after enrollment
+                </Link>
               </p>
             </div>
           </div>

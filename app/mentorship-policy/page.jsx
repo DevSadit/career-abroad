@@ -101,16 +101,16 @@ export default function MentorshipPolicyPage() {
                 The <strong>Career Abroad Mentorship Program</strong> is a structured, mentor-led guidance initiative offered by Career Abroad Mentors for the 2026–27 academic cycle. It is designed for self-motivated students from Bangladesh who intend to pursue higher education abroad and are capable of independently executing their application journey with expert direction.
               </p>
               <p>
-                The program is delivered by a team of five mentors based in the USA and Europe, all of whom are currently engaged in advanced academic research or professional work. Guidance spans the full higher-study pipeline — from university selection through to visa preparation — via regular one-on-one and recorded sessions.
+                The program is delivered by a team of 8 mentors based in the USA and Europe, all of whom are currently engaged in advanced academic research or professional work. Guidance spans the full higher-study pipeline — from university selection through to visa preparation — via regular one-on-one and recorded sessions.
               </p>
 
               {/* Key details table */}
               <div className="mt-4 rounded-2xl border border-gray-200 bg-white overflow-hidden">
-                <Row label="Format" value="Weekly Zoom / Google Meet sessions (weekends)" />
+                <Row label="Format" value="Zoom / Google Meet 1:1 sessions (During weekends)" />
                 <Row label="Duration" value="One academic year (until offer letter + visa stage)" />
                 <Row label="Live sessions" value="20 live sessions + 10 recorded sessions per year" />
                 <Row label="Recorded content" value="Full website content library — accessible throughout" />
-                <Row label="Mentors" value="5 mentors across USA and Europe" />
+                <Row label="Mentors" value="8 mentors across Europe" />
                 <Row label="Language" value="English & Bengali" />
               </div>
             </PolicySection>
@@ -146,15 +146,19 @@ export default function MentorshipPolicyPage() {
                   },
                   {
                     title: "Scholarship Guidance",
-                    desc: "Where applicable, mentors advise on scholarship eligibility and document preparation throughout the application period.",
+                    desc: "Where applicable, mentors advise on scholarship eligibility and document preparation strategy throughout the application period.",
                   },
                   {
                     title: "Visa Preparation",
                     desc: "Guidance on financial document structuring, affidavit, notary, and translation requirements. Mock visa interview sessions are conducted prior to the visa appointment.",
                   },
                   {
-                    title: "Session Access",
-                    desc: "20 live group/individual sessions per academic year. 10 recorded sessions. Full access to all recorded content on the website throughout enrollment.",
+                    title: "Class Access",
+                    desc: "20 live individual sessions per academic year with their preffered mentors. 10 recorded sessions.",
+                  },
+                                    {
+                    title: "Material Access",
+                    desc: "Successful CV, SOP, LOR, and Visa application materials. 10+ recorded university Application resources. Full access to all recorded content on the website throughout enrollment.",
                   },
                 ].map((item) => (
                   <div
@@ -176,11 +180,11 @@ export default function MentorshipPolicyPage() {
               <div className="mt-3 space-y-2">
                 {[
                   "Career Abroad Mentors does not search for or select universities on behalf of participants — mentors provide a shortlist and direction; final decisions rest with the participant.",
+                  "We do not pay application fees, university deposits, accommodation payments, from our card or bank account. All payments must be made independently by the participant.",
                   "Mentors do not prepare, write, or submit application documents on behalf of participants. Participants are responsible for executing their applications.",
                   "Mentors do not sit evaluation tests, assessments, or interviews on behalf of any participant.",
                   "No financial sponsorship is provided. Participants are responsible for all application fees, university deposits, accommodation payments, visa fees, insurance, and travel costs.",
                   "Career Abroad Mentors does not procure, verify, or submit any fabricated financial documents or fake fund statements.",
-                  "Appointment booking at embassies or VFS centres is attempted on a best-effort basis from the participant's email, but cannot be guaranteed.",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-400" />
@@ -196,14 +200,14 @@ export default function MentorshipPolicyPage() {
                 <Row label="Total program fee" value="€150 (approx. ৳21,000 BDT)" />
                 <Row label="Payment structure" value="Two installments" />
                 <Row label="Installment 1" value="Due at enrollment — non-refundable" />
-                <Row label="Installment 2" value="Due after the offer letter stage" />
+                <Row label="Installment 2" value="Due after one month of enrollment" />
                 <Row label="Currency" value="Euro (EUR) preferred; BDT accepted" />
               </div>
               <p className="mt-3">
                 Payments are accepted via bKash (Send Money), NRBC Bank Transfer, Wise, or PayPal. The first installment is non-refundable in all circumstances, as it covers assessment, onboarding, and resource access.
               </p>
               <p>
-                Application fees payable to universities are separate from the mentorship fee and are the participant's sole responsibility. Where a participant has no access to a dual-currency card, Career Abroad Mentors may advance up to €150 equivalent in application fees, to be reimbursed.
+                Application fees payable to universities are separate from the mentorship fee and are the participant's sole responsibility. Career Abroad Mentors don't pay any application fees for the students.
               </p>
             </PolicySection>
 

@@ -172,8 +172,8 @@ export default function ServicePolicyPage() {
                   englishTitle="Onboarding & Assessment"
                   bengaliTitle="অনবোর্ডিং ও অ্যাসেসমেন্ট"
                   items={[
-                    "An itemized invoice covering all 3 installments is issued to the client at enrollment.",
-                    "Upon receipt of the first installment and all required documents by email, a dedicated email account is created in the client's name — with shared access for both parties. The client may also share a separately created application email if preferred.",
+                    "An itemized invoice covering all 3 installments is issued to the client during enrollment.",
+                    "Upon receipt of the first installment and all required documents by email, a dedicated email account is created on the client's name — with shared access for both parties. The client may also share a separately created application email if preferred.",
                     "A session booking link is shared for meetings and discussions. All meetings are held on weekends. Meeting fees are included in the overall service fee — no additional session charges apply.",
                     "Following assessment, a shortlist of best-fit universities is provided. An overall booklet may be shared covering general information; university research is conducted based on the client's academic profile.",
                   ]}
@@ -189,8 +189,7 @@ export default function ServicePolicyPage() {
                   items={[
                     "Applications are prepared and submitted step by step. The client shares their study motivation in discussion sessions; Career Abroad Mentors prepares the application documents, SOP, CV, and Cover Letter accordingly.",
                     "Application fees are preferably paid from the client's own dual-currency card. Where the client has no access, Career Abroad Mentors may advance up to €150 equivalent in fees.",
-                    "The second installment is due upon completion of university applications — non-refundable.",
-                    "The service covers a maximum of 5 university applications. Additional applications beyond this are charged at €60 each.",
+                    "The service covers a maximum of 5 university applications within 2-3 countries. Additional applications beyond this are charged at €60 each.",
                     "If a university requires an evaluation test or interview, Career Abroad Mentors provides preparation guidance and guideline review only. Sitting any test on behalf of the client or any form of academic dishonesty is strictly prohibited.",
                     "Where the client is eligible for scholarships or university funding during the application period, Career Abroad Mentors provides document preparation support.",
                   ]}
@@ -205,7 +204,7 @@ export default function ServicePolicyPage() {
                   bengaliTitle="অফার লেটার পাওয়ার পর"
                   color="#059669"
                   items={[
-                    "After an offer letter is received, Career Abroad Mentors advises on accepting the offer. The client independently opens the student portal and submits any deposit or tuition installment. CIMEA (Italy), Homologation (Spain), or degree/transcript equivalency applications are submitted by Career Abroad Mentors; application fees are the client's responsibility.",
+                    "After an offer letter is received, Career Abroad Mentors advises on accepting the offer. Client need to pay the 2nd installment during this stage, also need to pay anydeposit or tuition installment. CIMEA (Italy), Homologation (Spain), NAWA (Poland) or degree/transcript equivalency applications are submitted by Career Abroad Mentors; application fees are the client's responsibility.",
                     "Career Abroad Mentors makes best-effort visa appointment attempts from the client's email, including contacting BLS or VFS centres. In some cases the client may need to call directly.",
                     "If the embassy or VFS centre is not available in Bangladesh, appointment and information support is provided for third-country submission. All travel costs, tickets, and payments are the client's responsibility.",
                     "Insurance purchase: Career Abroad Mentors provides website links and information only. The client purchases and manages their own policy.",
@@ -227,7 +226,9 @@ export default function ServicePolicyPage() {
                   items={[
                     "The client is prepared for the visa interview through one or more mock interview sessions.",
                     "For applications covering a spouse or dependent, an additional charge of 75% of the total consultancy fee applies.",
-                    "The final installment is due at the time of visa application submission. This installment is refundable only in the event of a visa rejection. For clients who do not require shared email access, the final installment may be paid after the visa decision. If the client retains email access, Career Abroad Mentors sends a representative to the embassy, VFS, or BLS to collect the passport upon completion of the final installment.",
+                    "Client need to pay the final installment after getting the visa. Unsuccessful clients don't need to pay the final installment.",
+                    "Career Abroad Mentors sends a representative to the embassy, VFS, or BLS to collect the passport upon completion of the final installment.",
+                    "The passport is returned to the client via courier or in-person collection.",
                   ]}
                 />
               </SubSection>
@@ -237,8 +238,8 @@ export default function ServicePolicyPage() {
             <PolicySection id="payment" title="3. Payment Terms">
               <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
                 <Row label="Installment 1" value="Due at enrollment — non-refundable — unlocks onboarding and email setup" />
-                <Row label="Installment 2" value="Due after university applications are complete — non-refundable" />
-                <Row label="Installment 3" value="Due at visa application stage — refundable on visa rejection only" />
+                <Row label="Installment 2" value="Due after offer letter is received — non-refundable" />
+                <Row label="Installment 3" value="After getting the visa"/>
                 <Row label="Payment methods" value="bKash (Send Money), NRBC Bank Transfer, Wise, PayPal" />
               </div>
               <p className="mt-3">
