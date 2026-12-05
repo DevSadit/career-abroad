@@ -732,7 +732,7 @@ export default function AIMentorWidget() {
                   1:1 Session with Ahsan
                 </p>
                 <p className="truncate text-sm font-semibold text-slate-900">
-                  Fee: 720/-
+                  Fee: €10 / ৳1,000
                 </p>
               </div>
               <Link
