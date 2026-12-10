@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-import students from "../../../data/students.json";
-import Title from "@/app/_shared/Title";
+import students from "@/data/students.json";
+import Title from "@/components/ui/Title";
 
 const INTERVAL = 5000;
 
@@ -89,7 +89,7 @@ function AchievementCard({ student }) {
   );
 }
 
-export default function Achivements() {
+export default function Achievements() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [transitioning, setTransitioning] = useState(true);

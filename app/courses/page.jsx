@@ -1,7 +1,7 @@
-import CoursesSection from "@/app/_landing/courses/CoursesSection";
-import PageShell from "@/app/_shared/PageShell";
-import Courses from "@/app/_shared/Courses";
-import StudentPortalBanner from "./_components/StudentPortalBanner";
+import CoursesSection from "@/app/courses/_components/CoursesSection";
+import PageShell from "@/components/layout/PageShell";
+import Courses from "@/app/courses/_components/Courses";
+import StudentPortalBanner from "@/components/sections/StudentPortalBanner";
 import vedio_courses from "@/data/vedio_courses.json";
 import coursesData from "@/data/courses.json";
 

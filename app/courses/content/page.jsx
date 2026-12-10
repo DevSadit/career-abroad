@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import PageShell from "@/app/_shared/PageShell";
-import ClassesClient from "./ClassesClient";
+import PageShell from "@/components/layout/PageShell";
+import ClassesClient from "@/app/courses/content/ClassesClient";
 
 export const metadata = {
   title: "Class Recordings | Career Abroad Mentor",

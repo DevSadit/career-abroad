@@ -1,9 +1,9 @@
 import React from "react";
-import PageShell from "@/app/_shared/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import Image from "next/image";
 import Link from "next/link";
-import RelatedServices from "@/app/_shared/RelatedServices";
-import StudentPortalBanner from "@/app/courses/_components/StudentPortalBanner";
+import RelatedServices from "@/components/sections/RelatedServices";
+import StudentPortalBanner from "@/components/sections/StudentPortalBanner";
 import mentors from "@/data/mentors.json";
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
@@ -32,9 +32,9 @@ export const metadata = {
     description: "30-session live + recorded mentorship — €150 for one full European application cycle.",
   },
 };
-import PriceDisplay from "./PriceDisplay";
-import StudyTimeline from "./StudyTimeline";
-import ReviewsCarousel from "./ReviewsCarousel";
+import PriceDisplay from "@/components/ui/PriceDisplay";
+import StudyTimeline from "@/app/complete-mentorship-program/StudyTimeline";
+import ReviewsCarousel from "@/app/complete-mentorship-program/ReviewsCarousel";
 import {
   CheckCircle2,
   ArrowRight,

@@ -4,11 +4,11 @@ import {
   Noto_Serif_Bengali,
   Parkinsans,
 } from "next/font/google";
-import "./globals.css";
-import Navbar from "./_shared/Navbar";
-import Footer from "./_shared/Footer";
-import ClientComponents from "./_components/ClientComponents";
-import Analytics from "./_components/Analytics";
+import "@/app/globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import ClientComponents from "@/components/layout/ClientComponents";
+import Analytics from "@/components/layout/Analytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import PageShell from "@/app/_shared/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import Link from "next/link";
 import { FAQ_REGISTRY } from "@/lib/faqRegistry";
 

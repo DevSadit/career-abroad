@@ -1,9 +1,9 @@
 import Image from "next/image";
 import React from "react";
-import mentors from "../../../data/mentors.json";
-import MentorCard from "./MentorCard";
-import Title from "@/app/_shared/Title";
-import SessionInfoBanner from "./SessionInfoBanner";
+import mentors from "@/data/mentors.json";
+import MentorCard from "@/components/home/MentorCard";
+import Title from "@/components/ui/Title";
+import SessionInfoBanner from "@/components/home/SessionInfoBanner";
 
 const Mentors = () => {
   return (

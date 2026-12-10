@@ -1,8 +1,8 @@
 "use client";
 
-import SmoothScroll from "./SmoothScroll";
-import NavbarLinkHandler from "./NavbarLinkHandler";
-import AIMentorWidget from "./AIMentorWidget";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import NavbarLinkHandler from "@/components/layout/NavbarLinkHandler";
+import AIMentorWidget from "@/components/chat/AIMentorWidget";
 
 export default function ClientComponents({ children }) {
   return (

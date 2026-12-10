@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import PageShell from "@/app/_shared/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import React, { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Search, HelpCircle, FileText, Database, GraduationCap, Award, ExternalLink } from "lucide-react";
-import RelatedServices from "@/app/_shared/RelatedServices";
+import RelatedServices from "@/components/sections/RelatedServices";
 import Link from "next/link";
 import VisaProcessSection from "@/app/faq/_components/VisaProcessSection";
 import { track } from "@/lib/analytics";

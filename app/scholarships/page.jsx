@@ -1,10 +1,10 @@
 import Link from "next/link";
-import PageShell from "@/app/_shared/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import { Tag } from "lucide-react";
-import Title from "@/app/_shared/Title";
-import ScholarshipsGrid from "./ScholarshipsGrid";
-import Videos from "@/app/_shared/Videos";
-import RelatedServices from "@/app/_shared/RelatedServices";
+import Title from "@/components/ui/Title";
+import ScholarshipsGrid from "@/app/scholarships/ScholarshipsGrid";
+import Videos from "@/components/sections/Videos";
+import RelatedServices from "@/components/sections/RelatedServices";
 
 const scholarshipVideos = [
   { title: "Erasmus Mundus Scholarship",        url: "https://youtu.be/2Q9bulkFNRY" },

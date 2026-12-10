@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { FaArrowRight, FaCheck } from "react-icons/fa";
-import StatsCounter from "./StatsCounter";
+import StatsCounter from "@/components/home/StatsCounter";
 
 const Hero = () => {
   const features = [

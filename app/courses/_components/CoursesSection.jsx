@@ -1,10 +1,10 @@
 import Image from "next/image";
 import React from "react";
-import courses from "../../../data/courses.json";
-import CourseCard from "./CourseCard";
+import courses from "@/data/courses.json";
+import CourseCard from "@/app/courses/_components/CourseCard";
 import Link from "next/link";
-import PremiumCard from "@/app/_shared/PremiumCard";
-import Title from "@/app/_shared/Title";
+import PremiumCard from "@/components/sections/PremiumCard";
+import Title from "@/components/ui/Title";
 const CoursesSection = () => {
   return (
     <section id="courses" className="pb-12 md:pb-16 bg-white">

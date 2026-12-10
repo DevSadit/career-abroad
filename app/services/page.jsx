@@ -1,8 +1,8 @@
 import Image from "next/image";
-import PageShell from "@/app/_shared/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import Link from "next/link";
-import RelatedServices from "@/app/_shared/RelatedServices";
-import StudentPortalBanner from "@/app/courses/_components/StudentPortalBanner";
+import RelatedServices from "@/components/sections/RelatedServices";
+import StudentPortalBanner from "@/components/sections/StudentPortalBanner";
 import {
   CheckCircle2,
   BadgeCheck,
@@ -21,7 +21,7 @@ import {
   Users,
   CalendarCheck,
 } from "lucide-react";
-import PriceDisplay from "../complete-mentorship-program/PriceDisplay";
+import PriceDisplay from "@/components/ui/PriceDisplay";
 
 const primary = "#364bc5";
 const palette = ["#364bc5", "#7c3aed", "#0891b2", "#059669", "#d97706", "#0369a1"];

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import FaqClient from "./FaqClient";
+import FaqClient from "@/app/faq/[country]/FaqClient";
 import { FAQ_COUNTRY_KEYS, getFaqConfig } from "@/lib/faqRegistry";
 import { getProcessData } from "@/lib/processRegistry";
 

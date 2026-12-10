@@ -1,9 +1,9 @@
 // "use client";
 import Image from "next/image";
 import React from "react";
-import countries from "../../../data/countries.json";
+import countries from "@/data/countries.json";
 import Link from "next/link";
-import Title from "@/app/_shared/Title";
+import Title from "@/components/ui/Title";
 
 const Faq = () => {
   if (!countries || countries.length === 0) {

@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import reviews from "../../data/reviews.json";
+import reviews from "@/data/reviews.json";
 
 const PRIMARY = "#364bc5";
 const INTERVAL = 28000;

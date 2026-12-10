@@ -1,4 +1,4 @@
-import PaymentClient from "./PaymentClient";
+import PaymentClient from "@/app/session-payment/PaymentClient";
 
 export const metadata = {
   title: "Session Payment | Career Abroad Mentors",

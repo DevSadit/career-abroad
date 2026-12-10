@@ -1,5 +1,5 @@
 import Link from "next/link";
-import PageShell from "@/app/_shared/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import Image from "next/image";
 import React from "react";
 
@@ -21,8 +21,8 @@ export const metadata = {
     description: "Learn about Career Abroad Mentors — founded by Ahsan Suny, a PhD researcher at ICIQ Spain.",
   },
 };
-import Videos from "../_shared/Videos";
-import videos from "../../data/videos.json";
+import Videos from "@/components/sections/Videos";
+import videos from "@/data/videos.json";
 const Page = () => {
   const primary = "#364bc5";
 

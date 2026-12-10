@@ -1,4 +1,4 @@
-import Landing from "./_landing/Landing";
+import Landing from "@/components/home/Landing";
 
 export const metadata = {
   description:

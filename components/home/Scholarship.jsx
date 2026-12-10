@@ -1,7 +1,7 @@
-import Title from "@/app/_shared/Title";
+import Title from "@/components/ui/Title";
 import React from "react";
 import Image from "next/image";
-import sco_images from "../../../data/sco_images.json";
+import sco_images from "@/data/sco_images.json";
 
 const Scholarship = () => {
   return (
