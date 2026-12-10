@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import reviews from "../../data/reviews.json";
+import reviews from "@/data/reviews.json";
 
 const PRIMARY = "#364bc5";
 const INTERVAL = 28000;
@@ -24,20 +24,33 @@ const WA_SVG = (
 );
 
 const PrevIcon = () => (
-  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+  <svg
+    className="h-4 w-4"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    viewBox="0 0 24 24"
+  >
     <path d="M15 18l-6-6 6-6" />
   </svg>
 );
 const NextIcon = () => (
-  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+  <svg
+    className="h-4 w-4"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    viewBox="0 0 24 24"
+  >
     <path d="M9 18l6-6-6-6" />
   </svg>
 );
 
-const ArrowBtn = ({ onClick, children }) => (
+const ArrowBtn = ({ onClick, label, children }) => (
   <button
     onClick={onClick}
-    className="w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center hover:shadow-md hover:border-[#364bc5]/30 transition-all text-gray-600"
+    aria-label={label}
+    className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 shadow-sm transition-all hover:border-[#364bc5]/30 hover:shadow-md"
   >
     {children}
   </button>
@@ -63,7 +76,9 @@ export default function ReviewsCarousel() {
       const t = setTimeout(() => {
         setTransitioning(false);
         setCurrent(0);
-        requestAnimationFrame(() => requestAnimationFrame(() => setTransitioning(true)));
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => setTransitioning(true)),
+        );
       }, 520);
       return () => clearTimeout(t);
     }
@@ -71,7 +86,9 @@ export default function ReviewsCarousel() {
       const t = setTimeout(() => {
         setTransitioning(false);
         setCurrent(total - 1);
-        requestAnimationFrame(() => requestAnimationFrame(() => setTransitioning(true)));
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => setTransitioning(true)),
+        );
       }, 520);
       return () => clearTimeout(t);
     }
@@ -85,13 +102,17 @@ export default function ReviewsCarousel() {
   }, [paused, goNext]);
 
   // Reset on resize
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setCurrent(0); }, [visibleCount]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCurrent(0);
+  }, [visibleCount]);
 
   const dotActive = ((current % total) + total) % total;
 
   // Touch swipe
-  const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX; };
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
   const handleTouchEnd = (e) => {
     if (touchStartX.current === null) return;
     const diff = touchStartX.current - e.changedTouches[0].clientX;
@@ -100,12 +121,17 @@ export default function ReviewsCarousel() {
   };
 
   return (
-    <div className="mt-8 rounded-3xl border border-gray-200 bg-white overflow-hidden">
+    <div className="mt-8 overflow-hidden rounded-3xl border border-gray-200 bg-white">
       <div className="p-5 sm:p-8">
-        <p className="text-xs uppercase tracking-wider text-gray-500">Student Reviews</p>
-        <h2 className="mt-2 text-xl sm:text-2xl font-semibold text-gray-900">What Our Students Say</h2>
+        <p className="text-xs tracking-wider text-gray-500 uppercase">
+          Student Reviews
+        </p>
+        <h2 className="mt-2 text-xl font-semibold text-gray-900 sm:text-2xl">
+          What Our Students Say
+        </h2>
         <p className="mt-1 text-sm text-gray-500">
-          Real feedback shared in our WhatsApp group after receiving their visas.
+          Real feedback shared in our WhatsApp group after receiving their
+          visas.
         </p>
 
         {/* Carousel */}
@@ -117,7 +143,8 @@ export default function ReviewsCarousel() {
           {/* Desktop side arrows */}
           <button
             onClick={goPrev}
-            className="hidden sm:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center hover:shadow-md transition-shadow text-gray-600"
+            aria-label="Previous review"
+            className="absolute top-1/2 -left-5 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 shadow-sm transition-shadow hover:shadow-md sm:flex"
           >
             <PrevIcon />
           </button>
@@ -132,40 +159,70 @@ export default function ReviewsCarousel() {
               className="flex"
               style={{
                 transform: `translateX(-${current * slidePercent}%)`,
-                transition: transitioning ? "transform 500ms ease-in-out" : "none",
+                transition: transitioning
+                  ? "transform 500ms ease-in-out"
+                  : "none",
               }}
             >
               {items.map((r, i) => (
-                <div key={i} style={{ minWidth: `${slidePercent}%` }} className="sm:px-3 box-border">
+                <div
+                  key={i}
+                  style={{ minWidth: `${slidePercent}%` }}
+                  className="box-border sm:px-3"
+                  aria-hidden={i >= total ? "true" : undefined}
+                  inert={i >= total ? true : undefined}
+                >
                   <div
                     className="flex flex-col rounded-2xl border bg-white p-4 sm:p-5"
-                    style={{ borderColor: `${PRIMARY}22`, borderTop: `3px solid ${PRIMARY}` }}
+                    style={{
+                      borderColor: `${PRIMARY}22`,
+                      borderTop: `3px solid ${PRIMARY}`,
+                    }}
                   >
                     {/* Date + quote mark */}
-                    <div className="flex justify-between items-start mb-2">
-                      <span className="text-4xl font-serif leading-none select-none" style={{ color: `${PRIMARY}25` }}>❝</span>
-                      <span className="text-xs text-gray-400 bg-gray-50 border border-gray-100 px-2 py-0.5 rounded-full shrink-0">
+                    <div className="mb-2 flex items-start justify-between">
+                      <span
+                        className="font-serif text-4xl leading-none select-none"
+                        style={{ color: `${PRIMARY}25` }}
+                      >
+                        ❝
+                      </span>
+                      <span className="shrink-0 rounded-full border border-gray-100 bg-gray-50 px-2 py-0.5 text-xs text-gray-400">
                         {r.date}
                       </span>
                     </div>
 
                     {/* Review text */}
-                    <p className="text-sm text-gray-700 leading-relaxed">{r.text}</p>
+                    <p className="text-sm leading-relaxed text-gray-700">
+                      {r.text}
+                    </p>
 
                     {/* Attribution */}
-                    <div className="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                      <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                        <div className="shrink-0 w-10 h-10 rounded-full overflow-hidden ring-2 ring-gray-100">
-                          <Image src={r.photo} alt={r.name} width={40} height={40} className="w-full h-full object-cover" />
+                    <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-4">
+                      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                        <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full ring-2 ring-gray-100">
+                          <Image
+                            src={r.photo}
+                            alt={r.name}
+                            width={40}
+                            height={40}
+                            className="h-full w-full object-cover"
+                          />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-gray-900 truncate">{r.name}</p>
-                          <p className="text-xs text-gray-500 truncate">{r.program}</p>
-                          <p className="text-xs text-gray-400 truncate">{r.university}</p>
+                          <p className="truncate text-sm font-semibold text-gray-900">
+                            {r.name}
+                          </p>
+                          <p className="truncate text-xs text-gray-500">
+                            {r.program}
+                          </p>
+                          <p className="truncate text-xs text-gray-400">
+                            {r.university}
+                          </p>
                         </div>
                       </div>
                       <span
-                        className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-white"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-white"
                         style={{ backgroundColor: "#25D366" }}
                       >
                         {WA_SVG}
@@ -180,41 +237,56 @@ export default function ReviewsCarousel() {
           {/* Desktop side arrow right */}
           <button
             onClick={goNext}
-            className="hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center hover:shadow-md transition-shadow text-gray-600"
+            aria-label="Next review"
+            className="absolute top-1/2 -right-5 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 shadow-sm transition-shadow hover:shadow-md sm:flex"
           >
             <NextIcon />
           </button>
         </div>
 
         {/* Mobile: arrows + dots inline / Desktop: dots only */}
-        <div className="flex items-center justify-center gap-3 mt-5">
+        <div className="mt-5 flex items-center justify-center gap-3">
           {/* Arrows shown on mobile */}
           <span className="sm:hidden">
-            <ArrowBtn onClick={goPrev}><PrevIcon /></ArrowBtn>
+            <ArrowBtn onClick={goPrev} label="Previous review">
+              <PrevIcon />
+            </ArrowBtn>
           </span>
 
           {/* Dots */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center">
             {reviews.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className="rounded-full transition-all duration-300"
-                style={{
-                  width: dotActive === i ? "24px" : "8px",
-                  height: "8px",
-                  backgroundColor: dotActive === i ? PRIMARY : "#d1d5db",
-                }}
-              />
+                aria-label={`Go to review ${i + 1}`}
+                aria-current={dotActive === i ? "true" : undefined}
+                className="flex min-h-11 min-w-11 items-center justify-center"
+              >
+                <span
+                  className="rounded-full transition-all duration-300"
+                  style={{
+                    width: dotActive === i ? "24px" : "8px",
+                    height: "8px",
+                    backgroundColor: dotActive === i ? PRIMARY : "#d1d5db",
+                  }}
+                />
+              </button>
             ))}
           </div>
 
           <span className="sm:hidden">
-            <ArrowBtn onClick={goNext}><NextIcon /></ArrowBtn>
+            <ArrowBtn onClick={goNext} label="Next review">
+              <NextIcon />
+            </ArrowBtn>
           </span>
         </div>
       </div>
-      <div className="h-1.5" style={{ backgroundColor: PRIMARY }} aria-hidden="true" />
+      <div
+        className="h-1.5"
+        style={{ backgroundColor: PRIMARY }}
+        aria-hidden="true"
+      />
     </div>
   );
 }

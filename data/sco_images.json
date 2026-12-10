@@ -19,9 +19,9 @@
   },
   {
     "id": 4,
-    "name": "Erusmus Scholarship",
+    "name": "Erasmus Scholarship",
     "image": "/scolarships/Erusmus.png",
-    "alt": "Erusmus Scholarship"
+    "alt": "Erasmus Scholarship"
   },
   {
     "id": 5,
@@ -55,7 +55,7 @@
   },
   {
     "id": 10,
-    "name": "ELille Scholarship",
+    "name": "Lille Scholarship",
     "image": "/scolarships/Lille.png",
     "alt": "Lille Scholarship"
   },
@@ -91,9 +91,9 @@
   },
   {
     "id": 16,
-    "name": "ParisSacly Scholarship",
+    "name": "Paris-Saclay Scholarship",
     "image": "/scolarships/ParisSacly.png",
-    "alt": "ParisSacly Scholarship"
+    "alt": "Paris-Saclay Scholarship"
   },
   {
     "id": 17,

@@ -1,9 +1,14 @@
 @import "tailwindcss";
-@plugin "daisyui";
+
+/* Applies only on desktop viewports shorter than 660px */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 659px));
+/* Applies on desktop viewports shorter than 700px: spacing trims only, sizes untouched */
+@custom-variant squat (@media (min-width: 1024px) and (max-height: 699px));
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --header-h: 76px;
 }
 
 @theme inline {
@@ -16,15 +21,19 @@
 @media (prefers-color-scheme: light) {
   :root {
     --background: white;
-    --foreground: #ededed;
+    --foreground: #171717;
   }
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-parkinsans), var(--font-bn), var(--font-geist-sans),
-    sans-serif;
+  font-family:
+    var(--font-parkinsans), var(--font-bn), var(--font-geist-sans), sans-serif;
 }
 
 input,

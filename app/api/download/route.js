@@ -26,28 +26,40 @@ export async function POST(request) {
     for (const course of recordings.courses) {
       for (const cls of course.classes) {
         const r = cls.resources.find((r) => r.id === resourceId);
-        if (r) { storagePath = r.storagePath; break; }
+        if (r) {
+          storagePath = r.storagePath;
+          break;
+        }
       }
       if (storagePath) break;
       if (course.resourceGroups) {
         for (const group of course.resourceGroups) {
           const r = group.resources.find((r) => r.id === resourceId);
-          if (r) { storagePath = r.storagePath; break; }
+          if (r) {
+            storagePath = r.storagePath;
+            break;
+          }
         }
         if (storagePath) break;
       }
     }
 
     if (!storagePath) {
-      return NextResponse.json({ error: "Resource not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Resource not found" },
+        { status: 404 },
+      );
     }
 
-    const { data, error } = await supabaseAdmin().storage
-      .from("course-resources")
+    const { data, error } = await supabaseAdmin()
+      .storage.from("course-resources")
       .createSignedUrl(storagePath, 60);
 
     if (error) {
-      return NextResponse.json({ error: "Could not generate download link" }, { status: 500 });
+      return NextResponse.json(
+        { error: "Could not generate download link" },
+        { status: 500 },
+      );
     }
 
     return NextResponse.json({ url: data.signedUrl });

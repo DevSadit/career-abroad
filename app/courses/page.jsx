@@ -1,23 +1,57 @@
-import CoursesSection from "@/app/_landing/courses/CoursesSection";
-import Courses from "@/app/_shared/Courses";
-import StudentPortalBanner from "./_components/StudentPortalBanner";
+import CoursesSection from "@/app/courses/_components/CoursesSection";
+import PageShell from "@/components/layout/PageShell";
+import Courses from "@/app/courses/_components/Courses";
+import StudentPortalBanner from "@/components/sections/StudentPortalBanner";
 import vedio_courses from "@/data/vedio_courses.json";
+import coursesData from "@/data/courses.json";
+import { jsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Courses | Career Abroad Mentor",
   description:
-    "Explore all Career Abroad courses — University Application, SOP, Scholarships, Visa, CV/LOR, and Emailing.",
+    "Live and recorded study-abroad courses from Career Abroad Mentors — University Application, SOP Writing, Scholarships, Visa Documentation, CV/LOR and Academic Emailing.",
+  path: "/courses",
+});
+
+const coursesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: coursesData
+    .filter((c) => !c.hidden)
+    .map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Course",
+        name: c.title,
+        description: c.goal,
+        provider: {
+          "@type": "Organization",
+          name: "Career Abroad Mentors",
+          url: "https://www.ahsansuny.com",
+        },
+        offers: {
+          "@type": "Offer",
+          price: c.price,
+          priceCurrency: c.currency === "BDT" ? "BDT" : c.currency,
+        },
+      },
+    })),
 };
 
 export default function CoursesPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <PageShell className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(coursesJsonLd)}
+      />
       <CoursesSection />
       <StudentPortalBanner />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <Courses courses={vedio_courses} />
       </div>
-    </main>
+    </PageShell>
   );
 }
