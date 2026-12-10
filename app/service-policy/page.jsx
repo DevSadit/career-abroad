@@ -1,4 +1,5 @@
 import Link from "next/link";
+import site from "@/data/site.json";
 
 export const metadata = {
   title: "Service Package Policy | Career Abroad Mentors",
@@ -322,11 +323,11 @@ export default function ServicePolicyPage() {
               <p className="text-sm font-medium text-gray-900 mb-1">Questions about this policy?</p>
               <p className="text-sm text-gray-600">
                 Contact us at{" "}
-                <a href="mailto:mentors.career.abroad26@gmail.com" className="underline underline-offset-2" style={{ color: primary }}>
-                  mentors.career.abroad26@gmail.com
+                <a href={`mailto:${site.contact.email}`} className="underline underline-offset-2" style={{ color: primary }}>
+                  {site.contact.email}
                 </a>{" "}
                 or via{" "}
-                <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#25D366" }}>
+                <a href={site.contact.whatsappLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#25D366" }}>
                   WhatsApp
                 </a>.
               </p>

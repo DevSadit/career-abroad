@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { track } from "@/lib/analytics";
 import { useSearchParams } from "next/navigation";
 import { Mail, Download, PlayCircle, BookOpen, FileText, FileSpreadsheet, X, GraduationCap, ShieldX, ChevronDown, Presentation } from "lucide-react";
+import site from "@/data/site.json";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 const primary = "#364bc5";
 
@@ -180,9 +182,9 @@ const ClassesClient = () => {
                 <p className="text-xs text-red-600 font-medium">Email not found in enrolled students.</p>
                 <p className="text-xs text-red-400 mt-0.5">
                   Contact us on{" "}
-                  <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "#25D366" }}>WhatsApp</a>
+                  <ExternalLink href={site.contact.whatsappLink} className="underline" style={{ color: "#25D366" }}>WhatsApp</ExternalLink>
                   {" "}or{" "}
-                  <a href="mailto:mentors.career.abroad26@gmail.com" className="underline text-red-500">email</a>
+                  <a href={`mailto:${site.contact.email}`} className="underline text-red-500">email</a>
                   {" "}if you believe this is a mistake.
                 </p>
               </div>

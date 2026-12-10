@@ -1,4 +1,5 @@
 import Link from "next/link";
+import site from "@/data/site.json";
 
 export const metadata = {
   title: "Mentorship Program Policy | Career Abroad Mentors",
@@ -198,7 +199,7 @@ export default function MentorshipPolicyPage() {
             {/* 5. Fees */}
             <PolicySection id="fees" title="5. Fee Structure & Payment Terms">
               <div className="rounded-2xl border border-gray-200 bg-white overflow-hidden">
-                <Row label="Total program fee" value="€150 (approx. ৳21,000 BDT)" />
+                <Row label="Total program fee" value={`${site.fees.program.eur} (approx. ৳21,000 BDT)`} />
                 <Row label="Payment structure" value="Two installments" />
                 <Row label="Installment 1" value="Due at enrollment — non-refundable" />
                 <Row label="Installment 2" value="Due after one month of enrollment" />
@@ -287,11 +288,11 @@ export default function MentorshipPolicyPage() {
               <p className="text-sm font-medium text-gray-900 mb-1">Questions about this policy?</p>
               <p className="text-sm text-gray-600">
                 Contact us at{" "}
-                <a href="mailto:mentors.career.abroad26@gmail.com" className="underline underline-offset-2" style={{ color: primary }}>
-                  mentors.career.abroad26@gmail.com
+                <a href={`mailto:${site.contact.email}`} className="underline underline-offset-2" style={{ color: primary }}>
+                  {site.contact.email}
                 </a>{" "}
                 or via{" "}
-                <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#25D366" }}>
+                <a href={site.contact.whatsappLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#25D366" }}>
                   WhatsApp
                 </a>.
               </p>

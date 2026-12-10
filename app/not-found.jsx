@@ -1,4 +1,5 @@
 import Link from "next/link";
+import site from "@/data/site.json";
 
 const primary = "#364bc5";
 
@@ -47,7 +48,7 @@ export default function NotFound() {
             FAQ
           </Link>
           <a
-            href="https://wa.me/34743093378"
+            href={site.contact.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp (opens in new tab)"

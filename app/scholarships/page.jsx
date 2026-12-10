@@ -5,6 +5,8 @@ import Title from "@/components/ui/Title";
 import ScholarshipsGrid from "@/app/scholarships/ScholarshipsGrid";
 import Videos from "@/components/sections/Videos";
 import RelatedServices from "@/components/sections/RelatedServices";
+import site from "@/data/site.json";
+import EvaluatorNotice from "@/components/sections/EvaluatorNotice";
 
 const scholarshipVideos = [
   { title: "Erasmus Mundus Scholarship",        url: "https://youtu.be/2Q9bulkFNRY" },
@@ -273,26 +275,7 @@ export default function ScholarshipsPage() {
           </div>
 
           {/* Contact note */}
-          <div
-            className="rounded-2xl border p-4"
-            style={{ borderColor: `${primary}33`, borderLeft: `3px solid ${primary}`, backgroundColor: `${primary}06` }}
-          >
-            <p lang="bn" className="font-bn text-sm text-gray-700 leading-relaxed">
-              কান্ট্রি স্পেসিফিক প্রোফাইল ইভালুয়েশনের জন্য আমাদের{" "}
-              <Link href="/#profile-evaluator" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-                Free Profile Evaluator
-              </Link>{" "}
-              টুলটি ব্যাবহার করুন। বিস্তারিত আলোচনার জন্য দেশভিত্তিক মেন্টরদের{" "}
-              <Link href="/#mentors" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-                1:1 পেইড সেশন
-              </Link>{" "}
-              বুক করুন। আমাদের অফিশিয়াল{" "}
-              <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in new tab)" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
-                WhatsApp
-              </a>{" "}
-              নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
-            </p>
-          </div>
+          <EvaluatorNotice whatsappAriaLabel="WhatsApp (opens in new tab)" />
 
           {/* Discount note */}
           <div

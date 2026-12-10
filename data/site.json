@@ -1,0 +1,18 @@
+{
+  "contact": {
+    "whatsappNumber": "34743093378",
+    "whatsappLink": "https://wa.me/34743093378",
+    "email": "mentors.career.abroad26@gmail.com"
+  },
+  "socials": {
+    "facebook": "https://www.facebook.com/CareerAbroadMentors",
+    "youtube": "https://www.youtube.com/@AhsanSuny",
+    "instagram": "https://www.instagram.com/careerabroadmentor/",
+    "telegram": "https://t.me/+XqNJTqNTww04YTRk"
+  },
+  "fees": {
+    "session": { "eur": "€10", "bdt": "৳1,000" },
+    "urgent": { "eur": "€20", "bdt": "৳2,800" },
+    "program": { "eur": "€150" }
+  }
+}

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { FAQ_COUNTRIES } from "@/lib/faqCountries";
 import { track, stripPII } from "@/lib/analytics";
+import site from "@/data/site.json";
 
 const COUNTRY_LIST_TEXT = (() => {
   const names = FAQ_COUNTRIES.map((c) => c.name);
@@ -32,7 +33,7 @@ const INITIAL_MESSAGE = {
 
 const BOOKING_LINK = "https://cal.com/ahsansuny2026/40min";
 // WhatsApp personal number removed — contact via email only
-const CONTACT_EMAIL = "mailto:mentors.career.abroad26@gmail.com";
+const CONTACT_EMAIL = `mailto:${site.contact.email}`;
 const COURSES_LINK = "/courses";
 const STORAGE_KEY = "mentorbot-session-v2";
 const SOUND_PREF_KEY = "mentorbot-sound-enabled-v2";
@@ -795,7 +796,7 @@ export default function AIMentorWidget() {
                   1:1 Session with Ahsan
                 </p>
                 <p className="truncate text-sm font-semibold text-slate-900">
-                  Fee: €10 / ৳1,000
+                  Fee: {site.fees.session.eur} / {site.fees.session.bdt}
                 </p>
               </div>
               <Link

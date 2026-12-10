@@ -4,13 +4,14 @@ import Courses from "@/app/courses/_components/Courses";
 import StudentPortalBanner from "@/components/sections/StudentPortalBanner";
 import vedio_courses from "@/data/vedio_courses.json";
 import coursesData from "@/data/courses.json";
+import { jsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Courses | Career Abroad Mentor",
   description:
     "Live and recorded study-abroad courses from Career Abroad Mentors — University Application, SOP Writing, Scholarships, Visa Documentation, CV/LOR and Academic Emailing.",
-  alternates: { canonical: "https://www.ahsansuny.com/courses" },
-};
+  path: "/courses",
+});
 
 const coursesJsonLd = {
   "@context": "https://schema.org",
@@ -43,7 +44,7 @@ export default function CoursesPage() {
     <PageShell className="bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(coursesJsonLd) }}
+        dangerouslySetInnerHTML={jsonLd(coursesJsonLd)}
       />
       <CoursesSection />
       <StudentPortalBanner />

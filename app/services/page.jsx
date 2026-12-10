@@ -22,6 +22,8 @@ import {
   CalendarCheck,
 } from "lucide-react";
 import PriceDisplay from "@/components/ui/PriceDisplay";
+import site from "@/data/site.json";
+import EvaluatorNotice from "@/components/sections/EvaluatorNotice";
 
 const primary = "#364bc5";
 const palette = ["#364bc5", "#7c3aed", "#0891b2", "#059669", "#d97706", "#0369a1"];
@@ -142,7 +144,7 @@ const complexitySteps = [
   "Preparing for the visa interview itself",
 ];
 
-const contactEmail = "mailto:mentors.career.abroad26@gmail.com";
+const contactEmail = `mailto:${site.contact.email}`;
 
 const packageTiers = [
   {
@@ -319,26 +321,7 @@ export default function ServicesPage() {
                   ক্যারিয়ার এব্রোড মেন্টরস কোনো প্রচলিত এজেন্সি নয়। আমরা ইউরোপে বর্তমানে অধ্যয়নরত মাস্টার্স ও পিএইচডি শিক্ষার্থীদের একটি দল, যারা উচ্চশিক্ষার জন্য বিদেশে যাওয়ার যাত্রাটি সহজ করতে শিক্ষার্থীদের পথ দেখাই। ভর্তি, ফান্ডিং, ভিসা ও রিলোকেশনের প্রতিটি ধাপ আমরা নিজেরা পার করেছি, তাই আমাদের পরামর্শ ও সিদ্ধান্ত আসে সরাসরি বাস্তব অভিজ্ঞতা থেকে, কোনো সেলস টার্গেট থেকে নয়। আমাদের কাজ হলো পুরো প্রক্রিয়াটিকে সহজ করা: আপনার একাডেমিক প্রোফাইলের সাথে মানানসই ইউনিভার্সিটি খুঁজে বের করা, আপনার পক্ষে আবেদন প্রস্তুত ও জমা দেওয়া, এবং গন্তব্যে পৌঁছানো পর্যন্ত ভিসা প্রসেসিংয়ের প্রতিটি ধাপে সহায়তা করা।
                 </p>
 
-                <div
-                  className="mt-5 rounded-2xl border p-4"
-                  style={{ borderColor: `${primary}33`, borderLeft: `3px solid ${primary}`, backgroundColor: `${primary}06` }}
-                >
-                  <p lang="bn" className="font-bn text-sm text-gray-700 leading-relaxed">
-                    কান্ট্রি স্পেসিফিক প্রোফাইল ইভালুয়েশনের জন্য আমাদের{" "}
-                    <Link href="/#profile-evaluator" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-                      Free Profile Evaluator
-                    </Link>{" "}
-                    টুলটি ব্যাবহার করুন। বিস্তারিত আলোচনার জন্য দেশভিত্তিক মেন্টরদের{" "}
-                    <Link href="/#mentors" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-                      1:1 পেইড সেশন
-                    </Link>{" "}
-                    বুক করুন। আমাদের অফিশিয়াল{" "}
-                    <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
-                      WhatsApp
-                    </a>{" "}
-                    নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
-                  </p>
-                </div>
+                <EvaluatorNotice className="mt-5" />
               </div>
 
               {/* Right: Contact card */}
@@ -383,7 +366,7 @@ export default function ServicesPage() {
                       </a>
                     </div>
                     <p className="mt-3 text-xs text-center text-gray-400">
-                      mentors.career.abroad26@gmail.com
+                      {site.contact.email}
                     </p>
                   </div>
                   <div className="h-1.5" style={{ backgroundColor: primary }} aria-hidden="true" />
@@ -834,7 +817,7 @@ export default function ServicesPage() {
           <p className="text-sm text-gray-500">
             Email us at{" "}
             <a href={contactEmail} className="font-medium underline" style={{ color: primary }}>
-              mentors.career.abroad26@gmail.com
+              {site.contact.email}
             </a>
           </p>
         </div>

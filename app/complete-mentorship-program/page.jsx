@@ -58,6 +58,9 @@ import {
   FileCheck2,
   HelpCircle,
 } from "lucide-react";
+import site from "@/data/site.json";
+import EvaluatorNotice from "@/components/sections/EvaluatorNotice";
+import { jsonLd } from "@/lib/seo";
 
 const Page = () => {
   const primary = "#364bc5";
@@ -168,14 +171,13 @@ const Page = () => {
   ];
 
   const registrationUrl = "https://forms.gle/KS6eF5vBJGSeB9sv8";
-  const talkToUsUrl = "mailto:mentors.career.abroad26@gmail.com";
+  const talkToUsUrl = `mailto:${site.contact.email}`;
 
   return (
     <PageShell className="bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+        dangerouslySetInnerHTML={jsonLd({
             "@context": "https://schema.org",
             "@type": "Course",
             name: "Complete Mentorship Program",
@@ -197,8 +199,7 @@ const Page = () => {
               courseMode: "online",
               courseWorkload: "PT30H",
             },
-          }),
-        }}
+          })}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -249,26 +250,7 @@ const Page = () => {
                 </div>
 
                 {/* 1:1 session callout */}
-                <div
-          className="mt-8 rounded-2xl border p-4"
-          style={{ borderColor: `${primary}33`, borderLeft: `3px solid ${primary}`, backgroundColor: `${primary}06` }}
-        >
-                <p lang="bn" className="font-bn text-sm text-gray-700 leading-relaxed">
-                  কান্ট্রি স্পেসিফিক প্রোফাইল ইভালুয়েশনের জন্য আমাদের{" "}
-                  <Link href="/#profile-evaluator" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-                    Free Profile Evaluator
-                  </Link>{" "}
-                  টুলটি ব্যাবহার করুন। বিস্তারিত আলোচনার জন্য দেশভিত্তিক মেন্টরদের{" "}
-                  <Link href="/#mentors" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-                    1:1 পেইড সেশন
-                  </Link>{" "}
-                  বুক করুন। আমাদের অফিশিয়াল{" "}
-                  <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
-                    WhatsApp
-                  </a>{" "}
-                  নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
-                </p>
-                </div>
+                <EvaluatorNotice className="mt-8" />
               </div>
 
               {/* Right: pricing card */}
@@ -623,7 +605,7 @@ const Page = () => {
                 Enroll Now <ArrowRight className="inline-block ml-2 h-4 w-4" />
               </a>
               <p className="mt-3 text-xs text-center text-gray-400">
-                €150 · দুই কিস্তিতে পরিশোধ করা যাবে ·{" "}
+                {site.fees.program.eur} · দুই কিস্তিতে পরিশোধ করা যাবে ·{" "}
                 <Link href="/mentorship-policy" className="underline underline-offset-2 hover:text-gray-600 transition-colors" style={{ color: primary }}>
                   Cancellation fee applies after enrollment
                 </Link>
@@ -739,7 +721,7 @@ const Page = () => {
             </a>
 
             <a
-              href="https://wa.me/34743093378"
+              href={site.contact.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Message our allocated WhatsApp number (opens in new tab)"
@@ -765,26 +747,7 @@ const Page = () => {
         </div>
 
         {/* Contact note */}
-        <div
-          className="mt-8 rounded-2xl border p-4"
-          style={{ borderColor: `${primary}33`, borderLeft: `3px solid ${primary}`, backgroundColor: `${primary}06` }}
-        >
-          <p lang="bn" className="font-bn text-sm text-gray-700 leading-relaxed">
-            কান্ট্রি স্পেসিফিক প্রোফাইল ইভালুয়েশনের জন্য আমাদের{" "}
-            <Link href="/#profile-evaluator" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-              Free Profile Evaluator
-            </Link>{" "}
-            টুলটি ব্যাবহার করুন। বিস্তারিত আলোচনার জন্য দেশভিত্তিক মেন্টরদের{" "}
-            <Link href="/#mentors" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-              1:1 পেইড সেশন
-            </Link>{" "}
-            বুক করুন। আমাদের অফিশিয়াল{" "}
-            <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
-              WhatsApp
-            </a>{" "}
-            নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
-          </p>
-        </div>
+        <EvaluatorNotice className="mt-8" />
 
         <RelatedServices exclude="/complete-mentorship-program" />
 

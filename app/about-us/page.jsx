@@ -23,6 +23,8 @@ export const metadata = {
 };
 import Videos from "@/components/sections/Videos";
 import videos from "@/data/videos.json";
+import site from "@/data/site.json";
+import EvaluatorNotice from "@/components/sections/EvaluatorNotice";
 const Page = () => {
   const primary = "#364bc5";
 
@@ -287,26 +289,7 @@ const Page = () => {
         <Videos videos={videos} />
 
         {/* Contact note */}
-        <div
-          className="mt-8 rounded-2xl border p-4"
-          style={{ borderColor: `${primary}33`, borderLeft: `3px solid ${primary}`, backgroundColor: `${primary}06` }}
-        >
-          <p lang="bn" className="font-bn text-sm text-gray-700 leading-relaxed">
-            কান্ট্রি স্পেসিফিক প্রোফাইল ইভালুয়েশনের জন্য আমাদের{" "}
-            <Link href="/#profile-evaluator" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-              Free Profile Evaluator
-            </Link>{" "}
-            টুলটি ব্যাবহার করুন। বিস্তারিত আলোচনার জন্য দেশভিত্তিক মেন্টরদের{" "}
-            <Link href="/#mentors" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
-              1:1 পেইড সেশন
-            </Link>{" "}
-            বুক করুন। আমাদের অফিশিয়াল{" "}
-            <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
-              WhatsApp
-            </a>{" "}
-            নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
-          </p>
-        </div>
+        <EvaluatorNotice className="mt-8" />
 
         {/* Footer CTA */}
         <div className="mt-12">
@@ -330,7 +313,7 @@ const Page = () => {
                 Explore Mentorship
               </Link>
               <Link
-                href={"mailto:mentors.career.abroad26@gmail.com"}
+                href={`mailto:${site.contact.email}`}
                 className="w-full md:w-auto rounded-2xl border border-gray-300 bg-white px-6 py-3.5 text-sm font-semibold text-gray-900 hover:bg-gray-50"
               >
                 Contact Us

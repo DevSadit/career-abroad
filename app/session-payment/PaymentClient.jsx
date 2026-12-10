@@ -10,6 +10,8 @@ import {
   Copy,
   Check,
 } from "lucide-react";
+import site from "@/data/site.json";
+import SessionFeePills from "@/components/ui/SessionFeePills";
 
 const primary = "#364bc5";
 
@@ -156,18 +158,7 @@ export default function PaymentClient() {
                   <p className="text-xs uppercase tracking-wider text-gray-500">Session Fee</p>
                   <h2 className="mt-1 text-lg font-semibold text-gray-900">40-Minute Mentoring Session</h2>
                 </div>
-                <div className="flex gap-2 sm:gap-3 sm:ml-auto shrink-0">
-                  <div className="rounded-xl sm:rounded-2xl bg-[#364bc5] px-3 sm:px-4 py-2 sm:py-2.5 text-center min-w-[88px] sm:min-w-[100px]">
-                    <p className="text-[10px] sm:text-xs text-blue-200 font-medium mb-0.5">From Bangladesh</p>
-                    <p className="text-base sm:text-lg font-bold text-white leading-tight">৳1,000</p>
-                    <p className="text-[10px] sm:text-xs text-blue-300">BDT</p>
-                  </div>
-                  <div className="rounded-xl sm:rounded-2xl bg-[#364bc5] px-3 sm:px-4 py-2 sm:py-2.5 text-center min-w-[88px] sm:min-w-[100px]">
-                    <p className="text-[10px] sm:text-xs text-blue-200 font-medium mb-0.5">From Abroad</p>
-                    <p className="text-base sm:text-lg font-bold text-white leading-tight">€10</p>
-                    <p className="text-[10px] sm:text-xs text-blue-300">Euro / US$10</p>
-                  </div>
-                </div>
+                <SessionFeePills euroSub="Euro / US$10" />
               </div>
 
               <div className="flex flex-wrap gap-2 text-sm text-gray-500">
@@ -264,7 +255,7 @@ export default function PaymentClient() {
           {/* Contact row */}
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://wa.me/34743093378"
+              href={site.contact.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white"
@@ -273,7 +264,7 @@ export default function PaymentClient() {
               {WA_SVG} Send receipt via WhatsApp
             </a>
             <a
-              href="mailto:mentors.career.abroad26@gmail.com"
+              href={`mailto:${site.contact.email}`}
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
             >
               <Mail className="h-4 w-4" /> Send receipt via Email

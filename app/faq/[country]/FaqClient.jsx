@@ -8,6 +8,7 @@ import RelatedServices from "@/components/sections/RelatedServices";
 import Link from "next/link";
 import VisaProcessSection from "@/app/faq/_components/VisaProcessSection";
 import { track } from "@/lib/analytics";
+import site from "@/data/site.json";
 
 export default function FaqClient({ countryName, flagSrc, faqData, processData }) {
   const [openId, setOpenId] = useState(null);
@@ -368,7 +369,7 @@ export default function FaqClient({ countryName, flagSrc, faqData, processData }
               Our team is here to help you with your {countryName} study journey
             </p>
             <Link
-              href={"mailto:mentors.career.abroad26@gmail.com"}
+              href={`mailto:${site.contact.email}`}
               className="bg-white text-[#364bc5] px-8 py-3 rounded-full font-semibold hover:bg-gray-50 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
             >
               Contact Us

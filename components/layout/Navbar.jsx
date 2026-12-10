@@ -3,6 +3,24 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import countries from "@/data/countries.json";
+import site from "@/data/site.json";
+
+// Dropdown display order; countries not listed here are appended in
+// countries.json order, so new entries show up automatically.
+const NAV_FAQ_ORDER = [
+  "france", "germany", "netherlands", "belgium", "austria",
+  "spain", "italy", "norway", "sweden", "denmark",
+  "finland", "poland", "lithuania", "hungary", "estonia",
+];
+
+const faqDropdown = [
+  ...NAV_FAQ_ORDER.filter((k) => countries.some((c) => c.key === k)),
+  ...countries.map((c) => c.key).filter((k) => !NAV_FAQ_ORDER.includes(k)),
+].map((k) => {
+  const c = countries.find((x) => x.key === k);
+  return { name: c.name, href: `/faq/${c.key}` };
+});
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -11,30 +29,10 @@ const navLinks = [
   { name: "Courses", href: "/courses" },
   { name: "Services", href: "/services" },
   { name: "Scholarships", href: "/scholarships" },
-  {
-    name: "FAQ",
-    href: "/faq",
-    dropdown: [
-      { name: "France", href: "/faq/france" },
-      { name: "Germany", href: "/faq/germany" },
-      { name: "Netherlands", href: "/faq/netherlands" },
-      { name: "Belgium", href: "/faq/belgium" },
-      { name: "Austria", href: "/faq/austria" },
-      { name: "Spain", href: "/faq/spain" },
-      { name: "Italy", href: "/faq/italy" },
-      { name: "Norway", href: "/faq/norway" },
-      { name: "Sweden", href: "/faq/sweden" },
-      { name: "Denmark", href: "/faq/denmark" },
-      { name: "Finland", href: "/faq/finland" },
-      { name: "Poland", href: "/faq/poland" },
-      { name: "Lithuania", href: "/faq/lithuania" },
-      { name: "Hungary", href: "/faq/hungary" },
-      { name: "Estonia", href: "/faq/estonia" },
-    ],
-  },
+  { name: "FAQ", href: "/faq", dropdown: faqDropdown },
 ];
 
-const contactUrl = "https://wa.me/34743093378";
+const contactUrl = site.contact.whatsappLink;
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);

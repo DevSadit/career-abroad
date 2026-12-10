@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import FaqClient from "@/app/faq/[country]/FaqClient";
 import { FAQ_COUNTRY_KEYS, getFaqConfig } from "@/lib/faqRegistry";
 import { getProcessData } from "@/lib/processRegistry";
+import { jsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return FAQ_COUNTRY_KEYS.map((country) => ({ country }));
@@ -64,7 +65,7 @@ export default async function Page({ params }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={jsonLd(faqJsonLd)}
       />
       <FaqClient
         countryName={config.name}

@@ -1,6 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import { Video, Clock, AlertCircle, Mail, X, Zap } from "lucide-react";
+import site from "@/data/site.json";
+import SessionFeePills from "@/components/ui/SessionFeePills";
 
 const BKASH = {
   title: "Pay via bKash",
@@ -49,18 +51,7 @@ export default function SessionInfoBanner() {
               <p className="text-xs uppercase tracking-wider text-gray-500">1-on-1 Sessions</p>
               <h3 className="mt-1 text-xl font-semibold text-gray-900">Book a Session with Our Mentors</h3>
             </div>
-            <div className="flex gap-2 sm:gap-3 sm:ml-auto shrink-0">
-              <div className="rounded-xl sm:rounded-2xl bg-[#364bc5] px-3 sm:px-4 py-2 sm:py-2.5 text-center min-w-[88px] sm:min-w-[100px]">
-                <p className="text-[10px] sm:text-xs text-blue-200 font-medium mb-0.5">From Bangladesh</p>
-                <p className="text-base sm:text-lg font-bold text-white leading-tight">৳1,000</p>
-                <p className="text-[10px] sm:text-xs text-blue-300">BDT</p>
-              </div>
-              <div className="rounded-xl sm:rounded-2xl bg-[#364bc5] px-3 sm:px-4 py-2 sm:py-2.5 text-center min-w-[88px] sm:min-w-[100px]">
-                <p className="text-[10px] sm:text-xs text-blue-200 font-medium mb-0.5">From Abroad</p>
-                <p className="text-base sm:text-lg font-bold text-white leading-tight">€10</p>
-                <p className="text-[10px] sm:text-xs text-blue-300">Euro</p>
-              </div>
-            </div>
+            <SessionFeePills />
           </div>
 
           {/* Session details + payment method pills */}
@@ -122,9 +113,9 @@ export default function SessionInfoBanner() {
               <span className="font-semibold">Urgent Slots available on request</span>
               <span className="mx-2 text-[#364bc5]/40">|</span>
               Fee:{" "}
-              <span className="font-semibold">€20 Euro</span>
+              <span className="font-semibold">{site.fees.urgent.eur} Euro</span>
               {" "}or{" "}
-              <span className="font-semibold">৳2,800 BDT</span>
+              <span className="font-semibold">{site.fees.urgent.bdt} BDT</span>
             </p>
           </div>
 
@@ -139,7 +130,7 @@ export default function SessionInfoBanner() {
             </div>
             <div className="flex gap-3 shrink-0">
               <a
-                href="https://wa.me/34743093378"
+                href={site.contact.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-placement="session_info_banner"
@@ -149,7 +140,7 @@ export default function SessionInfoBanner() {
                 {WA_SVG} WhatsApp
               </a>
               <a
-                href="mailto:mentors.career.abroad26@gmail.com"
+                href={`mailto:${site.contact.email}`}
                 data-track-placement="session_info_banner"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
               >

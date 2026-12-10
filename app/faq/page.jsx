@@ -2,15 +2,16 @@ import Image from "next/image";
 import PageShell from "@/components/layout/PageShell";
 import Link from "next/link";
 import { FAQ_REGISTRY } from "@/lib/faqRegistry";
+import { pageMetadata } from "@/lib/seo";
 
 const primary = "#364bc5";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Study Abroad FAQ by Country | Career Abroad Mentors",
   description:
     "Country-by-country FAQ for studying in Europe — admission, scholarships, visa and documents for France, Germany, Italy, Spain and 11 more destinations.",
-  alternates: { canonical: "https://www.ahsansuny.com/faq" },
-};
+  path: "/faq",
+});
 
 export default function FaqIndexPage() {
   const countries = Object.entries(FAQ_REGISTRY).map(([key, config]) => ({

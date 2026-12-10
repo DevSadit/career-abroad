@@ -1,92 +1,17 @@
 [
-  {
-    "name": "France",
-    "href": "/faq/france",
-    "code": "fr",
-    "flagPath": "/flags/fr.svg"
-  },
-  {
-    "name": "Italy",
-    "href": "/faq/italy",
-    "code": "it",
-    "flagPath": "/flags/it.svg"
-  },
-  {
-    "name": "Belgium",
-    "href": "/faq/belgium",
-    "code": "be",
-    "flagPath": "/flags/be.svg"
-  },
-  {
-    "name": "Estonia",
-    "href": "/faq/estonia",
-    "code": "ee",
-    "flagPath": "/flags/ee.svg"
-  },
-  {
-    "name": "Hungary",
-    "href": "/faq/hungary",
-    "code": "hu",
-    "flagPath": "/flags/hu.svg"
-  },
-  {
-    "name": "Spain",
-    "href": "/faq/spain",
-    "code": "es",
-    "flagPath": "/flags/es.svg"
-  },
-  {
-    "name": "Austria",
-    "href": "/faq/austria",
-    "code": "at",
-    "flagPath": "/flags/at.svg"
-  },
-  {
-    "name": "Norway",
-    "href": "/faq/norway",
-    "code": "no",
-    "flagPath": "/flags/no.svg"
-  },
-  {
-    "name": "Germany",
-    "href": "/faq/germany",
-    "code": "de",
-    "flagPath": "/flags/de.svg"
-  },
-  {
-    "name": "Netherlands",
-    "href": "/faq/netherlands",
-    "code": "nl",
-    "flagPath": "/flags/nl.svg"
-  },
-  {
-    "name": "Poland",
-    "href": "/faq/poland",
-    "code": "pl",
-    "flagPath": "/flags/pl.svg"
-  },
-  {
-    "name": "Lithuania",
-    "href": "/faq/lithuania",
-    "code": "lt",
-    "flagPath": "/flags/lt.svg"
-  },
-  {
-    "name": "Sweden",
-    "href": "/faq/sweden",
-    "code": "se",
-    "flagPath": "/flags/se.svg"
-  },
-  {
-    "name": "Denmark",
-    "href": "/faq/denmark",
-    "code": "dk",
-    "flagPath": "/flags/dk.svg"
-  },
-  {
-    "name": "Finland",
-    "href": "/faq/finland",
-    "code": "fi",
-    "flagPath": "/flags/fi.svg"
-  }
+  { "key": "france", "name": "France", "code": "fr" },
+  { "key": "italy", "name": "Italy", "code": "it" },
+  { "key": "belgium", "name": "Belgium", "code": "be" },
+  { "key": "estonia", "name": "Estonia", "code": "ee" },
+  { "key": "hungary", "name": "Hungary", "code": "hu" },
+  { "key": "spain", "name": "Spain", "code": "es" },
+  { "key": "austria", "name": "Austria", "code": "at" },
+  { "key": "norway", "name": "Norway", "code": "no" },
+  { "key": "germany", "name": "Germany", "code": "de" },
+  { "key": "netherlands", "name": "Netherlands", "code": "nl" },
+  { "key": "poland", "name": "Poland", "code": "pl" },
+  { "key": "lithuania", "name": "Lithuania", "code": "lt" },
+  { "key": "sweden", "name": "Sweden", "code": "se" },
+  { "key": "denmark", "name": "Denmark", "code": "dk" },
+  { "key": "finland", "name": "Finland", "code": "fi" }
 ]

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import React from "react";
 import { Video, PlayCircle } from "lucide-react";
+import site from "@/data/site.json";
 const PremiumCard = () => {
   return (
     <div className="max-w-full mx-auto my-8 md:my-10 px-4 sm:px-6 lg:px-8">
@@ -73,7 +74,7 @@ const PremiumCard = () => {
           bg-white/15 backdrop-blur-xl border border-white/25 shadow-lg"
             >
               <span className="text-xl sm:text-4xl font-black text-yellow-300">
-                €150
+                {site.fees.program.eur}
               </span>
             </div>
 

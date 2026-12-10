@@ -28,15 +28,15 @@ const Faq = () => {
         <div className="flex flex-wrap justify-center gap-2 mt-8">
           {countries.map((country, index) => (
             <Link
-              href={country.href}
+              href={`/faq/${country.key}`}
               key={country.code}
               className="group inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-gray-200 bg-white hover:border-[#364bc5] hover:bg-[#364bc5]/5 hover:shadow-md transition-all duration-200 shrink-0"
               style={{ animation: `fadeInUp 0.4s ease-out ${index * 0.05}s both` }}
             >
-              {country.flagPath && (
+              {country.code && (
                 <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 shadow-sm">
                   <Image
-                    src={country.flagPath}
+                    src={`/flags/${country.code}.svg`}
                     alt={`${country.name} flag`}
                     width={32}
                     height={32}

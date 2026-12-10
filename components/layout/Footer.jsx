@@ -9,6 +9,7 @@ import {
 import { MdEmail } from "react-icons/md";
 import Link from "next/link";
 import Image from "next/image";
+import site from "@/data/site.json";
 
 const Footer = () => {
   const primaryColor = "#364bc5";
@@ -22,8 +23,8 @@ const Footer = () => {
   const contactInfo = [
     {
       icon: MdEmail,
-      text: "mentors.career.abroad26@gmail.com",
-      href: "mailto:mentors.career.abroad26@gmail.com",
+      text: site.contact.email,
+      href: `mailto:${site.contact.email}`,
     },
   ];
 
@@ -31,27 +32,27 @@ const Footer = () => {
     {
       name: "Facebook",
       icon: FaFacebook,
-      href: "https://www.facebook.com/CareerAbroadMentors",
+      href: site.socials.facebook,
     },
     {
       name: "YouTube",
       icon: FaYoutube,
-      href: "https://www.youtube.com/@AhsanSuny",
+      href: site.socials.youtube,
     },
     {
       name: "Instagram",
       icon: FaInstagram,
-      href: "https://www.instagram.com/careerabroadmentor/",
+      href: site.socials.instagram,
     },
     {
       name: "Telegram",
       icon: FaTelegram,
-      href: "https://t.me/+XqNJTqNTww04YTRk",
+      href: site.socials.telegram,
     },
     {
       name: "WhatsApp",
       icon: FaWhatsapp,
-      href: "https://wa.me/34743093378",
+      href: site.contact.whatsappLink,
     },
   ];
 
