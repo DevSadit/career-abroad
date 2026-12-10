@@ -17,15 +17,28 @@ import { BOOKING_LINK } from "@/components/chat/mentorbotConfig";
 import ChatMessage from "@/components/chat/ChatMessage";
 
 export default function ChatPanel({
-  isOpen, onClose,
-  activeCountry, countryLabel, promptSuggestions,
-  messages, isLoading,
-  input, setInput, inputRef,
-  sendMessage, handleReplyShortcut,
+  isOpen,
+  onClose,
+  activeCountry,
+  countryLabel,
+  promptSuggestions,
+  messages,
+  isLoading,
+  input,
+  setInput,
+  inputRef,
+  sendMessage,
+  handleReplyShortcut,
   sound,
 }) {
   const messagesRef = useRef(null);
-  const { soundArmed, soundEnabled, setSoundEnabled, playMentorChime, hasAudioContext } = sound;
+  const {
+    soundArmed,
+    soundEnabled,
+    setSoundEnabled,
+    playMentorChime,
+    hasAudioContext,
+  } = sound;
 
   useEffect(() => {
     if (!messagesRef.current) return;
@@ -40,8 +53,8 @@ export default function ChatPanel({
   }, [isOpen, messages, isLoading]);
 
   return (
-    <section className="fixed bottom-4 right-4 z-[70] flex h-[min(78vh,640px)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.2)]">
-      <div className="bg-linear-to-r from-[#1f2b80] via-[#364bc5] to-[#5267de] px-4 pb-2 pt-2 text-white">
+    <section className="fixed right-4 bottom-4 z-[70] flex h-[min(78vh,640px)] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-[0_25px_80px_rgba(15,23,42,0.2)]">
+      <div className="bg-linear-to-r from-[#1f2b80] via-[#364bc5] to-[#5267de] px-4 pt-2 pb-2 text-white">
         <div className="flex items-start justify-between gap-2.5">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2.5">
@@ -49,10 +62,10 @@ export default function ChatPanel({
                 <MessageCircle className="h-[18px] w-[18px]" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-[1.7rem] font-semibold leading-none">
+                <h3 className="text-[1.7rem] leading-none font-semibold">
                   MentorBOT
                 </h3>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">
+                <p className="mt-0.5 text-[10px] font-semibold tracking-[0.2em] text-white/70 uppercase">
                   Context: {countryLabel}
                 </p>
               </div>
@@ -77,7 +90,9 @@ export default function ChatPanel({
                 }
               }}
               className="rounded-full bg-white/12 p-1.5 text-white transition-colors hover:bg-white/20"
-              aria-label={soundEnabled ? "Mute MentorBOT sound" : "Unmute MentorBOT sound"}
+              aria-label={
+                soundEnabled ? "Mute MentorBOT sound" : "Unmute MentorBOT sound"
+              }
               title={soundEnabled ? "Sound on" : "Sound off"}
             >
               {soundEnabled ? (
@@ -102,7 +117,7 @@ export default function ChatPanel({
         <div className="flex items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2 ring-1 ring-slate-200">
           <CalendarDays className="h-4.5 w-4.5 shrink-0 text-[#364bc5]" />
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+            <p className="text-[10px] font-semibold tracking-[0.16em] text-slate-500 uppercase">
               1:1 Session with Ahsan
             </p>
             <p className="truncate text-sm font-semibold text-slate-900">
@@ -128,10 +143,10 @@ export default function ChatPanel({
       >
         <div className="px-0.5 py-1">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+            <p className="text-[10px] font-semibold tracking-[0.16em] text-slate-500 uppercase">
               Quick Start
             </p>
-            <span className="rounded-full bg-white px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#364bc5] ring-1 ring-slate-200">
+            <span className="rounded-full bg-white px-2 py-0.5 text-[9px] font-semibold tracking-[0.14em] text-[#364bc5] uppercase ring-1 ring-slate-200">
               {countryLabel}
             </span>
           </div>
@@ -147,7 +162,7 @@ export default function ChatPanel({
                     source: "quick_start",
                   })
                 }
-                className="rounded-full bg-white px-3 py-1.5 text-left text-[10px] font-semibold leading-[1.35] text-[#364bc5] ring-1 ring-slate-200 transition-colors hover:bg-[#364bc5]/5 hover:ring-[#364bc5]/25 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-full bg-white px-3 py-1.5 text-left text-[10px] leading-[1.35] font-semibold text-[#364bc5] ring-1 ring-slate-200 transition-colors hover:bg-[#364bc5]/5 hover:ring-[#364bc5]/25 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {prompt}
               </button>
@@ -173,7 +188,6 @@ export default function ChatPanel({
             </div>
           </div>
         ) : null}
-
       </div>
 
       <form
@@ -194,7 +208,7 @@ export default function ChatPanel({
             value={input}
             onChange={(event) => setInput(event.target.value)}
             placeholder="Ask MentorBOT from the FAQ..."
-            className="min-w-0 flex-1 rounded-2xl border border-slate-200 px-4 py-3 text-sm text-slate-700 outline-none transition-colors placeholder:text-slate-400 focus:border-[#364bc5]"
+            className="min-w-0 flex-1 rounded-2xl border border-slate-200 px-4 py-3 text-sm text-slate-700 transition-colors outline-none placeholder:text-slate-400 focus:border-[#364bc5]"
           />
           <button
             type="submit"

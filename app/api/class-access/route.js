@@ -5,7 +5,8 @@ import supabaseAdmin from "@/lib/supabaseAdmin";
 export async function POST(request) {
   try {
     const { email } = await request.json();
-    if (!email) return NextResponse.json({ error: "Email required" }, { status: 400 });
+    if (!email)
+      return NextResponse.json({ error: "Email required" }, { status: 400 });
 
     const normalised = email.trim().toLowerCase();
 
@@ -21,9 +22,11 @@ export async function POST(request) {
 
     const courses = recordings.courses
       .filter((course) => {
-        if (course.accessKey === "university") return data.university_access === true;
+        if (course.accessKey === "university")
+          return data.university_access === true;
         if (course.accessKey === "sop") return data.sop_access === true;
-        if (course.accessKey === "scholarship") return data.scholarship_access === true;
+        if (course.accessKey === "scholarship")
+          return data.scholarship_access === true;
         return false;
       })
       .map((course) => ({
@@ -37,14 +40,22 @@ export async function POST(request) {
             id: g.id,
             label: g.label,
             color: g.color,
-            resources: g.resources.map(({ id, label, type }) => ({ id, label, type })),
+            resources: g.resources.map(({ id, label, type }) => ({
+              id,
+              label,
+              type,
+            })),
           })),
         }),
         classes: course.classes.map((cls) => ({
           number: cls.number,
           title: cls.title,
           youtubeId: cls.youtubeId,
-          resources: cls.resources.map(({ id, label, type }) => ({ id, label, type })),
+          resources: cls.resources.map(({ id, label, type }) => ({
+            id,
+            label,
+            type,
+          })),
         })),
       }));
 

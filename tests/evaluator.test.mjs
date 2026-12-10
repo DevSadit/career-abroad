@@ -4,15 +4,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  toFundLac, formatLac, effectiveFundLac,
-  isEligible, evaluate, isEligibleBachelor, evaluateBachelor,
+  toFundLac,
+  formatLac,
+  effectiveFundLac,
+  isEligible,
+  evaluate,
+  isEligibleBachelor,
+  evaluateBachelor,
 } from "../lib/evaluator/rules.mjs";
 import { COUNTRIES, BACHELOR_COUNTRIES } from "../lib/evaluator/countries.mjs";
 
 // The UI's pre-fetch default rates; tests are deterministic on these.
 const RATES = { EUR: 125, PLN: 28, NOK: 11 };
 const compute = (list) =>
-  list.map((c) => ({ ...c, minFundLac: formatLac(toFundLac(c.fundAmount, c.fundCurrency, RATES)) }));
+  list.map((c) => ({
+    ...c,
+    minFundLac: formatLac(toFundLac(c.fundAmount, c.fundCurrency, RATES)),
+  }));
 const M = compute(COUNTRIES);
 const B = compute(BACHELOR_COUNTRIES);
 
@@ -29,13 +37,24 @@ const runB = (p) =>
     .map((r) => [r.id, r.score, r.matchLevel, r.budgetStatus, r.reqFund]);
 
 const masters = (over) => ({
-  cgpa: 0, ielts: 0, budget: 0, publications: 0, workExp: 0,
-  hasSpouse: false, hasChild: false, wantScholarship: false, canTravelIndia: false,
+  cgpa: 0,
+  ielts: 0,
+  budget: 0,
+  publications: 0,
+  workExp: 0,
+  hasSpouse: false,
+  hasChild: false,
+  wantScholarship: false,
+  canTravelIndia: false,
   ...over,
 });
 const bachelor = (over) => ({
-  combinedPct: 0, ielts: 0, budget: 0,
-  hasSpouse: false, hasChild: false, canTravelIndia: false,
+  combinedPct: 0,
+  ielts: 0,
+  budget: 0,
+  hasSpouse: false,
+  hasChild: false,
+  canTravelIndia: false,
   ...over,
 });
 
@@ -60,7 +79,17 @@ test("CGPA 3.2 / no IELTS / 15 lac — third-country ON adds 3 countries", () =>
 
 test("strong profile with scholarship (+15) reaches Strong >=110", () => {
   assert.deepEqual(
-    run(masters({ cgpa: 3.8, ielts: 7.0, budget: 40, publications: 1, workExp: 2, wantScholarship: true, canTravelIndia: true })),
+    run(
+      masters({
+        cgpa: 3.8,
+        ielts: 7.0,
+        budget: 40,
+        publications: 1,
+        workExp: 2,
+        wantScholarship: true,
+        canTravelIndia: true,
+      }),
+    ),
     [
       ["france", 120, "strong", "ok", 18.8],
       ["italy", 120, "strong", "ok", 16.3],
@@ -95,11 +124,14 @@ test("good profile 3.1 / 6.0 / 20 lac", () => {
 });
 
 test("flexible-CGPA shortfall (-15) and non-Dhaka visa (-10)", () => {
-  assert.deepEqual(run(masters({ cgpa: 2.8, ielts: 6.0, budget: 30, canTravelIndia: true })), [
-    ["italy", 90, "good", "ok", 16.3],      // 100 +5 budget -15 flexible
-    ["hungary", 90, "good", "ok", 15],
-    ["lithuania", 80, "possible", "ok", 12.5], // + -10 India visa
-  ]);
+  assert.deepEqual(
+    run(masters({ cgpa: 2.8, ielts: 6.0, budget: 30, canTravelIndia: true })),
+    [
+      ["italy", 90, "good", "ok", 16.3], // 100 +5 budget -15 flexible
+      ["hungary", 90, "good", "ok", 15],
+      ["lithuania", 80, "possible", "ok", 12.5], // + -10 India visa
+    ],
+  );
 });
 
 test("IELTS 0 skips the minimum-IELTS check", () => {
@@ -110,16 +142,49 @@ test("IELTS 0 skips the minimum-IELTS check", () => {
 });
 
 test("spouse multiplies required fund x2; child adds x0.5 more", () => {
-  const spouse = run(masters({ cgpa: 3.5, ielts: 6.5, budget: 60, hasSpouse: true, canTravelIndia: true }));
-  assert.deepEqual(spouse.map((r) => [r[0], r[4]]), [
-    ["belgium", 35], ["spain", 35], ["norway", 44.4], ["netherlands", 40],
-    ["sweden", 32], ["estonia", 35], ["austria", 50], ["lithuania", 25],
-  ]);
-  const family = run(masters({ cgpa: 3.5, ielts: 6.5, budget: 60, hasSpouse: true, hasChild: true, canTravelIndia: true }));
-  assert.deepEqual(family.map((r) => [r[0], r[4]]), [
-    ["spain", 43.8], ["norway", 55.5], ["netherlands", 50],
-    ["sweden", 40], ["estonia", 43.8], ["lithuania", 31.3],
-  ]);
+  const spouse = run(
+    masters({
+      cgpa: 3.5,
+      ielts: 6.5,
+      budget: 60,
+      hasSpouse: true,
+      canTravelIndia: true,
+    }),
+  );
+  assert.deepEqual(
+    spouse.map((r) => [r[0], r[4]]),
+    [
+      ["belgium", 35],
+      ["spain", 35],
+      ["norway", 44.4],
+      ["netherlands", 40],
+      ["sweden", 32],
+      ["estonia", 35],
+      ["austria", 50],
+      ["lithuania", 25],
+    ],
+  );
+  const family = run(
+    masters({
+      cgpa: 3.5,
+      ielts: 6.5,
+      budget: 60,
+      hasSpouse: true,
+      hasChild: true,
+      canTravelIndia: true,
+    }),
+  );
+  assert.deepEqual(
+    family.map((r) => [r[0], r[4]]),
+    [
+      ["spain", 43.8],
+      ["norway", 55.5],
+      ["netherlands", 50],
+      ["sweden", 40],
+      ["estonia", 43.8],
+      ["lithuania", 31.3],
+    ],
+  );
 });
 
 test("budget branches in evaluate(): ok +5, tight -20, low -40", () => {
@@ -140,34 +205,53 @@ test("budget branches in evaluate(): ok +5, tight -20, low -40", () => {
 
 test("scholarship gate: unmet requirements add a cons line, no +15", () => {
   const france = M.find((c) => c.id === "france");
-  const r = evaluate(france, masters({ cgpa: 3.2, ielts: 6.0, budget: 25, wantScholarship: true }));
+  const r = evaluate(
+    france,
+    masters({ cgpa: 3.2, ielts: 6.0, budget: 25, wantScholarship: true }),
+  );
   assert.equal(r.score, 105); // +5 budget only
   assert.ok(r.cons.some((c) => c.startsWith("Scholarship needs:")));
 });
 
 test("bachelor 85% / 6.5 / 25 lac", () => {
-  assert.deepEqual(runB(bachelor({ combinedPct: 85, ielts: 6.5, budget: 25 })), [
-    ["hungary", 120, "strong", "ok", 15],
-    ["italy", 115, "strong", "ok", 16.3],
-    ["belgium", 105, "good", "ok", 17.5],
-    ["netherlands", 105, "good", "ok", 20],
-    ["sweden", 105, "good", "ok", 16],
-  ]);
+  assert.deepEqual(
+    runB(bachelor({ combinedPct: 85, ielts: 6.5, budget: 25 })),
+    [
+      ["hungary", 120, "strong", "ok", 15],
+      ["italy", 115, "strong", "ok", 16.3],
+      ["belgium", 105, "good", "ok", 17.5],
+      ["netherlands", 105, "good", "ok", 20],
+      ["sweden", 105, "good", "ok", 16],
+    ],
+  );
 });
 
 test("bachelor low profile 62% / no IELTS / 14 lac via third country", () => {
-  assert.deepEqual(runB(bachelor({ combinedPct: 62, budget: 14, canTravelIndia: true })), [
-    ["lithuania", 95, "good", "ok", 12.5],
-  ]);
+  assert.deepEqual(
+    runB(bachelor({ combinedPct: 62, budget: 14, canTravelIndia: true })),
+    [["lithuania", 95, "good", "ok", 12.5]],
+  );
 });
 
 test("bachelor with spouse and child", () => {
-  assert.deepEqual(runB(bachelor({ combinedPct: 85, ielts: 6.5, budget: 60, hasSpouse: true, hasChild: true, canTravelIndia: true })), [
-    ["netherlands", 105, "good", "ok", 50],
-    ["sweden", 105, "good", "ok", 40],
-    ["estonia", 95, "good", "ok", 43.8],
-    ["lithuania", 95, "good", "ok", 31.3],
-  ]);
+  assert.deepEqual(
+    runB(
+      bachelor({
+        combinedPct: 85,
+        ielts: 6.5,
+        budget: 60,
+        hasSpouse: true,
+        hasChild: true,
+        canTravelIndia: true,
+      }),
+    ),
+    [
+      ["netherlands", 105, "good", "ok", 50],
+      ["sweden", 105, "good", "ok", 40],
+      ["estonia", 95, "good", "ok", 43.8],
+      ["lithuania", 95, "good", "ok", 31.3],
+    ],
+  );
 });
 
 test("fund conversion helpers", () => {
@@ -176,5 +260,8 @@ test("fund conversion helpers", () => {
   assert.equal(formatLac(toFundLac(2215000, "BDT", RATES)), 22.2);
   assert.equal(toFundLac(100, "USD", RATES), 0);
   const est = M.find((c) => c.id === "estonia");
-  assert.equal(effectiveFundLac(est, { hasSpouse: true, hasChild: true }), 43.8);
+  assert.equal(
+    effectiveFundLac(est, { hasSpouse: true, hasChild: true }),
+    43.8,
+  );
 });

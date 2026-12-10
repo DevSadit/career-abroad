@@ -27,19 +27,19 @@ const Videos = ({
     <div className="mt-10 sm:mt-12">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-wider text-gray-500">
+          <p className="text-xs tracking-wider text-gray-500 uppercase">
             Videos
           </p>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-semibold text-gray-900">
+          <h2 className="mt-2 text-2xl font-semibold text-gray-900 sm:text-3xl">
             {title}
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-gray-600 max-w-2xl">
+          <p className="mt-2 max-w-2xl text-sm text-gray-600 sm:text-base">
             {subtitle}
           </p>
         </div>
 
         <div
-          className="hidden md:flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium border"
+          className="hidden items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium md:flex"
           style={{
             borderColor: `${primary}22`,
             backgroundColor: `${primary}08`,
@@ -54,11 +54,11 @@ const Videos = ({
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {videos.map((v) => (
           <div
             key={v.title}
-            className="rounded-3xl border border-gray-200 bg-white overflow-hidden"
+            className="overflow-hidden rounded-3xl border border-gray-200 bg-white"
           >
             <div className="p-4">
               <p className="text-sm font-semibold text-gray-900">{v.title}</p>
@@ -68,9 +68,9 @@ const Videos = ({
             </div>
 
             <div className="px-4 pb-4">
-              <div className="aspect-video rounded-2xl overflow-hidden border border-gray-200 bg-gray-100">
+              <div className="aspect-video overflow-hidden rounded-2xl border border-gray-200 bg-gray-100">
                 <iframe
-                  className="w-full h-full"
+                  className="h-full w-full"
                   src={toEmbedUrl(v.url)}
                   title={v.title}
                   loading="lazy"

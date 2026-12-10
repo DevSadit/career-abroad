@@ -33,31 +33,41 @@ const ALL_SERVICES = [
   },
 ];
 
-export default function RelatedServices({ exclude, title = "Our Other Services", gridClassName = "grid grid-cols-1 sm:grid-cols-3 gap-4" }) {
+export default function RelatedServices({
+  exclude,
+  title = "Our Other Services",
+  gridClassName = "grid grid-cols-1 sm:grid-cols-3 gap-4",
+}) {
   const services = ALL_SERVICES.filter((s) => s.href !== exclude);
   return (
     <div className="mt-14 mb-4">
-      <p className="text-xs uppercase tracking-wider text-gray-500 font-medium mb-1">Explore More</p>
-      <h3 className="text-xl sm:text-2xl font-semibold text-gray-900 mb-5">{title}</h3>
+      <p className="mb-1 text-xs font-medium tracking-wider text-gray-500 uppercase">
+        Explore More
+      </p>
+      <h3 className="mb-5 text-xl font-semibold text-gray-900 sm:text-2xl">
+        {title}
+      </h3>
       <div className={gridClassName}>
         {services.map((s) => (
           <Link
             key={s.href}
             href={s.href}
-            className="group flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-4 hover:shadow-md transition-all duration-300"
+            className="group flex items-start gap-3 rounded-2xl border border-gray-100 bg-white p-4 transition-all duration-300 hover:shadow-md"
             style={{ borderTop: `3px solid ${s.color}` }}
           >
             <div
-              className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center mt-0.5"
+              className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
               style={{ backgroundColor: `${s.color}12` }}
             >
-              <s.icon className="w-5 h-5" style={{ color: s.color }} />
+              <s.icon className="h-5 w-5" style={{ color: s.color }} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-gray-900 group-hover:underline underline-offset-2">
+              <p className="text-sm font-semibold text-gray-900 underline-offset-2 group-hover:underline">
                 {s.label}
               </p>
-              <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">{s.desc}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-gray-500">
+                {s.desc}
+              </p>
             </div>
           </Link>
         ))}

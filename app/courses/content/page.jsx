@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 export default function CoursesContentPage() {
   return (
     <PageShell className="bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Suspense>
           <ClassesClient />
         </Suspense>

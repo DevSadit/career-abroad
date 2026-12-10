@@ -12,7 +12,12 @@ import {
   getFaqHref,
 } from "@/components/chat/mentorbotConfig";
 
-export default function ChatMessage({ message, isLoading, onReplyShortcut, onClose }) {
+export default function ChatMessage({
+  message,
+  isLoading,
+  onReplyShortcut,
+  onClose,
+}) {
   const isAssistant = message.role === "assistant";
   const answerIsBangla = containsBangla(message.text);
   const fallbackFaqHref = getFaqHref(message.activeCountry);
@@ -22,11 +27,7 @@ export default function ChatMessage({ message, isLoading, onReplyShortcut, onClo
       : "Browse";
 
   return (
-    <div
-      className={`flex ${
-        isAssistant ? "justify-start" : "justify-end"
-      }`}
-    >
+    <div className={`flex ${isAssistant ? "justify-start" : "justify-end"}`}>
       <div
         className={`max-w-[88%] rounded-[22px] px-3.5 py-3 ${
           isAssistant
@@ -35,7 +36,7 @@ export default function ChatMessage({ message, isLoading, onReplyShortcut, onClo
         }`}
       >
         {isAssistant && message.sourceCountry ? (
-          <div className="mb-1.5 inline-flex items-center gap-2 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+          <div className="mb-1.5 inline-flex items-center gap-2 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
             <span>{message.sourceCountry}</span>
           </div>
         ) : null}
@@ -51,18 +52,16 @@ export default function ChatMessage({ message, isLoading, onReplyShortcut, onClo
 
         {isAssistant && message.suggestions?.length ? (
           <div className="mt-3 rounded-2xl bg-slate-50 p-3">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+            <p className="mb-2 text-[11px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
               Suggested FAQ topics
             </p>
             <div className="space-y-2">
               {message.suggestions.map((suggestion) => {
-                const suggestionIsBangla = containsBangla(
-                  suggestion.question,
-                );
+                const suggestionIsBangla = containsBangla(suggestion.question);
 
                 return (
                   <div key={`${suggestion.country}-${suggestion.question}`}>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#364bc5]">
+                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[#364bc5] uppercase">
                       {suggestion.country}
                     </p>
                     {suggestion.href ? (
@@ -93,7 +92,9 @@ export default function ChatMessage({ message, isLoading, onReplyShortcut, onClo
           </div>
         ) : null}
 
-        {isAssistant && message.id !== INITIAL_MESSAGE.id && !message.fallback ? (
+        {isAssistant &&
+        message.id !== INITIAL_MESSAGE.id &&
+        !message.fallback ? (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {message.sourceHref ? (
               <Link
@@ -135,7 +136,7 @@ export default function ChatMessage({ message, isLoading, onReplyShortcut, onClo
 
         {isAssistant && message.fallback ? (
           <div className="mt-3 rounded-2xl border border-[#364bc5]/12 bg-[#364bc5]/5 p-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#364bc5]">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#364bc5] uppercase">
               Best Next Step
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">

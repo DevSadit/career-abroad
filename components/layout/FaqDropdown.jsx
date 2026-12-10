@@ -28,7 +28,7 @@ export default function FaqDropdown({
       <span className="inline-flex items-center gap-1">
         <Link
           href={link.href}
-          className="text-black relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-black after:transition-all after:duration-300 hover:after:w-full"
+          className="relative text-black after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-black after:transition-all after:duration-300 hover:after:w-full"
         >
           {link.name}
         </Link>
@@ -51,22 +51,27 @@ export default function FaqDropdown({
             stroke="currentColor"
             aria-hidden="true"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 9l-7 7-7-7"
+            />
           </svg>
         </button>
       </span>
 
       <div
-        className={`absolute right-0 top-full transition-all duration-200 ${
+        className={`absolute top-full right-0 transition-all duration-200 ${
           isDesktopOpen
             ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-1 opacity-0 pointer-events-none"
+            : "pointer-events-none invisible -translate-y-1 opacity-0"
         }`}
       >
-        <div className="rounded-xl border border-gray-200 bg-white shadow-lg p-2 mt-3 w-72 max-w-[calc(100vw-2rem)]">
+        <div className="mt-3 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-gray-200 bg-white p-2 shadow-lg">
           <Link
             href="/faq"
-            className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#364bc5] hover:bg-gray-100 transition-colors"
+            className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#364bc5] transition-colors hover:bg-gray-100"
             onClick={() => setOpenDesktopDropdown(null)}
           >
             All countries →
@@ -76,7 +81,7 @@ export default function FaqDropdown({
               <Link
                 key={item.name}
                 href={item.href}
-                className="block rounded-lg px-3 py-2 text-sm text-gray-900 hover:bg-gray-100 transition-colors"
+                className="block rounded-lg px-3 py-2 text-sm text-gray-900 transition-colors hover:bg-gray-100"
                 onClick={() => setOpenDesktopDropdown(null)}
               >
                 {item.name}

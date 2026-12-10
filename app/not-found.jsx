@@ -9,23 +9,23 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <section className="min-h-[70vh] flex items-center justify-center bg-white px-4">
-      <div className="max-w-xl w-full text-center py-16">
+    <section className="flex min-h-[70vh] items-center justify-center bg-white px-4">
+      <div className="w-full max-w-xl py-16 text-center">
         <p
-          className="text-7xl sm:text-8xl font-bold tracking-tight"
+          className="text-7xl font-bold tracking-tight sm:text-8xl"
           style={{ color: `${primary}22` }}
         >
           404
         </p>
-        <h1 className="mt-4 text-2xl sm:text-3xl font-semibold text-gray-900">
+        <h1 className="mt-4 text-2xl font-semibold text-gray-900 sm:text-3xl">
           This page doesn&apos;t exist
         </h1>
-        <p className="mt-3 text-sm sm:text-base text-gray-600">
+        <p className="mt-3 text-sm text-gray-600 sm:text-base">
           The link may be outdated or mistyped. Here are some useful places to
           continue your study-abroad journey:
         </p>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 max-w-md mx-auto">
+        <div className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-3">
           <Link
             href="/"
             className="rounded-2xl px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"

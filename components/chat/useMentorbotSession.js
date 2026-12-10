@@ -64,7 +64,10 @@ export default function useMentorbotSession() {
         return;
       }
 
-      if (Array.isArray(parsedSession.messages) && parsedSession.messages.length) {
+      if (
+        Array.isArray(parsedSession.messages) &&
+        parsedSession.messages.length
+      ) {
         // Always render the greeting fresh from current data — never from storage.
         const restoredMessages = parsedSession.messages.filter(
           (message) => message?.id !== INITIAL_MESSAGE.id,
@@ -194,7 +197,10 @@ export default function useMentorbotSession() {
         setConversationCountry(data.activeCountry);
 
         // The question itself named a country (server detected one we didn't send).
-        if (data.activeCountry !== "all" && data.activeCountry !== searchCountry) {
+        if (
+          data.activeCountry !== "all" &&
+          data.activeCountry !== searchCountry
+        ) {
           questionCountryRef.current = data.activeCountry;
         }
       }
@@ -204,9 +210,7 @@ export default function useMentorbotSession() {
         {
           id: `assistant-${Date.now()}`,
           role: "assistant",
-          text:
-            data.reply ??
-            "I didn't get a response. Please try again.",
+          text: data.reply ?? "I didn't get a response. Please try again.",
           activeCountry: data.activeCountry ?? searchCountry,
           sourceCountry: data.country ?? null,
           sourceQuestion: data.matchedQuestion ?? null,
@@ -229,8 +233,7 @@ export default function useMentorbotSession() {
         {
           id: `assistant-${Date.now()}`,
           role: "assistant",
-          text:
-            "Couldn't reach the server right now. Check your connection and try again.",
+          text: "Couldn't reach the server right now. Check your connection and try again.",
           activeCountry: activeCountry,
           fallback: true,
           suggestions: [],
@@ -279,11 +282,16 @@ export default function useMentorbotSession() {
   };
 
   return {
-    input, setInput, inputRef,
+    input,
+    setInput,
+    inputRef,
     isLoading,
     messages,
     hasRestoredSession,
-    activeCountry, countryLabel, promptSuggestions,
-    sendMessage, handleReplyShortcut,
+    activeCountry,
+    countryLabel,
+    promptSuggestions,
+    sendMessage,
+    handleReplyShortcut,
   };
 }

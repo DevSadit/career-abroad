@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 
 const stats = [
   { value: 273, suffix: "+", label: "Consultations" },
-  { value: 15,  suffix: "+", label: "Countries" },
-  { value: 21,  suffix: "+", label: "Visa Success" },
+  { value: 15, suffix: "+", label: "Countries" },
+  { value: 21, suffix: "+", label: "Visa Success" },
 ];
 
 function useCountUp(target, duration = 1800, start = false) {
@@ -33,9 +33,10 @@ function useCountUp(target, duration = 1800, start = false) {
 function StatItem({ value, suffix, label, animate }) {
   const count = useCountUp(value, 1800, animate);
   return (
-    <div className="text-center lg:text-left transform hover:scale-110 transition-all duration-300 hover:-translate-y-1">
+    <div className="transform text-center transition-all duration-300 hover:-translate-y-1 hover:scale-110 lg:text-left">
       <p className="text-3xl font-bold text-gray-900 transition-colors duration-300 hover:text-[#364bc5]">
-        {count}{suffix}
+        {count}
+        {suffix}
       </p>
       <p className="text-sm text-gray-600">{label}</p>
     </div>
@@ -48,15 +49,23 @@ export default function StatsCounter() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setAnimate(true); observer.disconnect(); } },
-      { threshold: 0.3 }
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setAnimate(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className="flex flex-wrap gap-6 sm:gap-8 justify-center lg:justify-start pt-5 md:pt-2">
+    <div
+      ref={ref}
+      className="flex flex-wrap justify-center gap-6 pt-5 sm:gap-8 md:pt-2 lg:justify-start"
+    >
       {stats.map((s) => (
         <StatItem key={s.label} {...s} animate={animate} />
       ))}

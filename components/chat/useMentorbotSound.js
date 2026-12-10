@@ -1,9 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { INITIAL_MESSAGE, SOUND_PREF_KEY } from "@/components/chat/mentorbotConfig";
+import {
+  INITIAL_MESSAGE,
+  SOUND_PREF_KEY,
+} from "@/components/chat/mentorbotConfig";
 
-export default function useMentorbotSound({ isOpen, messages, hasRestoredSession }) {
+export default function useMentorbotSound({
+  isOpen,
+  messages,
+  hasRestoredSession,
+}) {
   const [soundArmed, setSoundArmed] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const audioContextRef = useRef(null);
@@ -63,15 +70,19 @@ export default function useMentorbotSound({ isOpen, messages, hasRestoredSession
 
   const playMentorChime = useCallback(
     async ({ force = false, mode = "attention" } = {}) => {
-    const context = audioContextRef.current;
+      const context = audioContextRef.current;
 
-    if (!context || document.visibilityState !== "visible") return false;
+      if (!context || document.visibilityState !== "visible") return false;
       if (!force && !soundEnabledRef.current) return false;
       if (mode === "attention" && !force && isOpenRef.current) return false;
 
-    const nowMs = Date.now();
+      const nowMs = Date.now();
 
-      if (mode === "attention" && !force && nowMs - lastChimeAtRef.current < 30000) {
+      if (
+        mode === "attention" &&
+        !force &&
+        nowMs - lastChimeAtRef.current < 30000
+      ) {
         return false;
       }
 
@@ -94,13 +105,15 @@ export default function useMentorbotSound({ isOpen, messages, hasRestoredSession
               ]
             : [
                 { frequency: 740, start: 0, duration: 0.18, type: "triangle" },
-                { frequency: 988, start: 0.14, duration: 0.24, type: "triangle" },
+                {
+                  frequency: 988,
+                  start: 0.14,
+                  duration: 0.24,
+                  type: "triangle",
+                },
                 { frequency: 1245, start: 0.34, duration: 0.24, type: "sine" },
               ];
-        const endTime =
-          mode === "reply"
-            ? now + 0.42
-            : now + 0.95;
+        const endTime = mode === "reply" ? now + 0.42 : now + 0.95;
         const peakGain = mode === "reply" ? 0.06 : 0.09;
 
         masterGain.connect(context.destination);
@@ -181,7 +194,10 @@ export default function useMentorbotSound({ isOpen, messages, hasRestoredSession
       window.removeEventListener("pointerdown", unlockSound);
       window.removeEventListener("keydown", unlockSound);
 
-      if (audioContextRef.current && audioContextRef.current.state !== "closed") {
+      if (
+        audioContextRef.current &&
+        audioContextRef.current.state !== "closed"
+      ) {
         audioContextRef.current.close();
         audioContextRef.current = null;
       }
@@ -227,5 +243,11 @@ export default function useMentorbotSound({ isOpen, messages, hasRestoredSession
   const hasAudioContext = () =>
     audioContextRef.current && audioContextRef.current.state !== "closed";
 
-  return { soundArmed, soundEnabled, setSoundEnabled, playMentorChime, hasAudioContext };
+  return {
+    soundArmed,
+    soundEnabled,
+    setSoundEnabled,
+    playMentorChime,
+    hasAudioContext,
+  };
 }

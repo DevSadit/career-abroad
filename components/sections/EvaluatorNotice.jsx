@@ -14,15 +14,27 @@ export default function EvaluatorNotice({ className = "", whatsappAriaLabel }) {
   return (
     <div
       className={`rounded-2xl border p-4 ${className}`.trim()}
-      style={{ borderColor: `${primary}33`, borderLeft: `3px solid ${primary}`, backgroundColor: `${primary}06` }}
+      style={{
+        borderColor: `${primary}33`,
+        borderLeft: `3px solid ${primary}`,
+        backgroundColor: `${primary}06`,
+      }}
     >
-      <p lang="bn" className="font-bn text-sm text-gray-700 leading-relaxed">
+      <p lang="bn" className="font-bn text-sm leading-relaxed text-gray-700">
         কান্ট্রি স্পেসিফিক প্রোফাইল ইভালুয়েশনের জন্য আমাদের{" "}
-        <Link href="/#profile-evaluator" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
+        <Link
+          href="/#profile-evaluator"
+          className="font-semibold underline underline-offset-2"
+          style={{ color: primary }}
+        >
           Free Profile Evaluator
         </Link>{" "}
         টুলটি ব্যাবহার করুন। বিস্তারিত আলোচনার জন্য দেশভিত্তিক মেন্টরদের{" "}
-        <Link href="/#mentors" className="font-semibold underline underline-offset-2" style={{ color: primary }}>
+        <Link
+          href="/#mentors"
+          className="font-semibold underline underline-offset-2"
+          style={{ color: primary }}
+        >
           1:1 পেইড সেশন
         </Link>{" "}
         বুক করুন। আমাদের অফিশিয়াল{" "}
@@ -34,7 +46,8 @@ export default function EvaluatorNotice({ className = "", whatsappAriaLabel }) {
         >
           WhatsApp
         </ExternalLink>{" "}
-        নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
+        নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট
+        ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
       </p>
     </div>
   );

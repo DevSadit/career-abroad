@@ -25,7 +25,7 @@ const organizationJsonLd = {
 
 export default function Home() {
   return (
-    <div className="mx-auto container">
+    <div className="container mx-auto">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd(organizationJsonLd)}

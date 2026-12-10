@@ -5,8 +5,8 @@ import sco_images from "@/data/sco_images.json";
 
 const Scholarship = () => {
   return (
-    <section className="pt-12 md:pt-16 lg:pt-20 xl:pt-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="bg-white pt-12 md:pt-16 lg:pt-20 xl:pt-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Head text */}
         <Title
           title={"Scholarships"}
@@ -15,24 +15,24 @@ const Scholarship = () => {
 
         {/* Scholarship Grid */}
         <div className="mt-12 md:mt-16">
-          <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-3 md:gap-4 lg:gap-5">
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-8 lg:gap-5">
             {sco_images.map((scholarship, index) => (
               <div
                 key={scholarship.id}
-                className="group relative h-20 sm:h-24 md:h-28 lg:h-32 overflow-hidden rounded-lg shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+                className="group relative h-20 overflow-hidden rounded-lg shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl sm:h-24 md:h-28 lg:h-32"
               >
                 {/* Image */}
                 <Image
                   src={scholarship.image}
                   alt={scholarship.alt}
                   fill
-                  className="object-contain p-2 group-hover:scale-110 transition-transform duration-500"
+                  className="object-contain p-2 transition-transform duration-500 group-hover:scale-110"
                   sizes="(max-width: 640px) 33vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 16vw"
                 />
 
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-[#3d4ece]/0 group-hover:bg-[#3d4ece]/90 transition-all duration-300 flex items-center justify-center p-2">
-                  <p className="text-white text-xs font-semibold text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-4 group-hover:translate-y-0">
+                <div className="absolute inset-0 flex items-center justify-center bg-[#3d4ece]/0 p-2 transition-all duration-300 group-hover:bg-[#3d4ece]/90">
+                  <p className="translate-y-4 text-center text-xs font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                     {scholarship.name}
                   </p>
                 </div>

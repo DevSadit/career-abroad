@@ -8,7 +8,9 @@ import PremiumCard from "@/components/sections/PremiumCard";
 import Scholarship from "@/components/home/Scholarship";
 
 // Server-rendered HTML stays; the client chunk loads lazily outside first-load JS.
-const ProfileEvaluator = dynamic(() => import("@/components/home/ProfileEvaluator"));
+const ProfileEvaluator = dynamic(
+  () => import("@/components/home/ProfileEvaluator"),
+);
 
 const Landing = () => {
   return (

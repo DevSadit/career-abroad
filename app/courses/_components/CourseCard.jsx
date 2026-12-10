@@ -48,23 +48,23 @@ function renderTopicContent(topic) {
 
 export default function CourseCard({ course }) {
   return (
-    <div className="group relative bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden h-full flex flex-col">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       {/* Accent bar */}
       <div className="h-1.5 w-full bg-linear-to-r from-[#364bc5] to-[#5b6fd8]"></div>
 
-      <div className="p-4 flex flex-col grow justify-between">
+      <div className="flex grow flex-col justify-between p-4">
         {/* Header */}
         <div className="mb-2">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2 h-15 line-clamp-2 group-hover:text-[#364bc5] transition-colors">
+          <h2 className="mb-2 line-clamp-2 h-15 text-2xl font-bold text-gray-900 transition-colors group-hover:text-[#364bc5]">
             {course.title}
           </h2>
-          <p className="text-md text-gray-600 line-clamp-2 h-12">
+          <p className="text-md line-clamp-2 h-12 text-gray-600">
             {course.goal || "\u00A0"}
           </p>
         </div>
 
         {/* Price Badge */}
-        <div className="inline-flex items-baseline gap-2 mb-4 bg-linear-to-r from-[#364bc5]/10 to-[#5b6fd8]/10 px-4 py-2 rounded-lg">
+        <div className="mb-4 inline-flex items-baseline gap-2 rounded-lg bg-linear-to-r from-[#364bc5]/10 to-[#5b6fd8]/10 px-4 py-2">
           <span className="text-2xl font-bold text-[#364bc5]">
             {course.currency} {course.price}
           </span>
@@ -75,8 +75,8 @@ export default function CourseCard({ course }) {
 
         {/* Classes Info - Compact */}
         {course.classes && (
-          <div className="mb-4 text-md flex items-center gap-3">
-            <div className="flex items-center text-md gap-1.5">
+          <div className="text-md mb-4 flex items-center gap-3">
+            <div className="text-md flex items-center gap-1.5">
               <BookOpen size={14} className="text-[#364bc5]" />
               <span className="font-semibold text-gray-900">
                 {course.classes.total}
@@ -106,19 +106,19 @@ export default function CourseCard({ course }) {
 
         {/* Key Topics - Compact List */}
         <div className="mb-4 grow">
-          <p className="text-sm font-semibold text-gray-900 mb-2 uppercase tracking-wide">
+          <p className="mb-2 text-sm font-semibold tracking-wide text-gray-900 uppercase">
             What {"You'll"} Learn
           </p>
-          <ul className="space-y-1.5 min-h-30">
+          <ul className="min-h-30 space-y-1.5">
             {course.topics &&
               course.topics.slice(0, 4).map((topic, index) => (
                 <li
                   key={index}
-                  className="flex items-start gap-2 text-md text-gray-700"
+                  className="text-md flex items-start gap-2 text-gray-700"
                 >
                   <CheckCircle2
                     size={12}
-                    className="text-[#364bc5] mt-0.5 shrink-0"
+                    className="mt-0.5 shrink-0 text-[#364bc5]"
                   />
                   {renderTopicContent(topic)}
                 </li>
@@ -128,30 +128,30 @@ export default function CourseCard({ course }) {
 
         {/* Course eligibility note */}
         {course.note && (
-          <p className="mb-3 text-xs text-[#364bc5] bg-[#364bc5]/8 border border-[#364bc5]/20 rounded-lg px-3 py-2 leading-relaxed">
+          <p className="mb-3 rounded-lg border border-[#364bc5]/20 bg-[#364bc5]/8 px-3 py-2 text-xs leading-relaxed text-[#364bc5]">
             ℹ️ {course.note}
           </p>
         )}
 
-        <div className="mb-5 flex flex-wrap gap-1.5 min-h-8">
+        <div className="mb-5 flex min-h-8 flex-wrap gap-1.5">
           {course.includes &&
             course.includes.slice(0, 3).map((item, index) => (
               <span
                 key={index}
-                className="px-2.5 py-1 rounded-md bg-gray-300 text-black text-xs font-bold"
+                className="rounded-md bg-gray-300 px-2.5 py-1 text-xs font-bold text-black"
               >
                 {item}
               </span>
             ))}
           {course.includes && course.includes.length > 3 && (
-            <span className="px-2.5 py-1 rounded-md bg-gray-100 text-gray-600 text-xs font-medium">
+            <span className="rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
               +{course.includes.length - 3}
             </span>
           )}
         </div>
 
         {/* CTA Button - Fixed at bottom */}
-        <div className="flex gap-3 justify-between items-center mt-auto">
+        <div className="mt-auto flex items-center justify-between gap-3">
           {course.know_more && (
             <div className="w-full">
               <Link
@@ -159,12 +159,12 @@ export default function CourseCard({ course }) {
                 rel="noopener noreferrer"
                 aria-label={`Know more about ${course.title} on YouTube (opens in new tab)`}
                 href={course.know_more}
-                className="group/btn flex items-center justify-center gap-2 w-full rounded-lg px-4 py-3 text-sm font-semibold text-white bg-[#364bc5] hover:bg-[#2d3da8] transition-all duration-200 shadow-md hover:shadow-lg"
+                className="group/btn flex w-full items-center justify-center gap-2 rounded-lg bg-[#364bc5] px-4 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-[#2d3da8] hover:shadow-lg"
               >
                 Know More
                 <Youtube
                   size={16}
-                  className="group-hover/btn:translate-x-1 transition-transform"
+                  className="transition-transform group-hover/btn:translate-x-1"
                 />
               </Link>
             </div>
@@ -178,12 +178,12 @@ export default function CourseCard({ course }) {
               href={`https://forms.gle/WQybuADYXdPmXrqn7`}
               data-track="enroll_click"
               data-track-item={course.id}
-              className="group/btn flex items-center justify-center gap-2 w-full rounded-lg px-4 py-3 text-sm font-semibold text-white bg-[#364bc5] hover:bg-[#2d3da8] transition-all duration-200 shadow-md hover:shadow-lg"
+              className="group/btn flex w-full items-center justify-center gap-2 rounded-lg bg-[#364bc5] px-4 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-[#2d3da8] hover:shadow-lg"
             >
               Register Now
               <ArrowRight
                 size={16}
-                className="group-hover/btn:translate-x-1 transition-transform"
+                className="transition-transform group-hover/btn:translate-x-1"
               />
             </Link>
           </div>
@@ -191,7 +191,7 @@ export default function CourseCard({ course }) {
       </div>
 
       {/* Hover Effect Overlay */}
-      <div className="absolute inset-0 border-2 border-[#364bc5] rounded-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+      <div className="pointer-events-none absolute inset-0 rounded-xl border-2 border-[#364bc5] opacity-0 transition-opacity group-hover:opacity-100"></div>
     </div>
   );
 }

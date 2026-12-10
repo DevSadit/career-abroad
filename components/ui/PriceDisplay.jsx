@@ -30,7 +30,7 @@ export default function PriceDisplay({ amountEur }) {
 
   return (
     <div>
-      <div className="flex items-baseline gap-3 flex-wrap">
+      <div className="flex flex-wrap items-baseline gap-3">
         <span className="text-4xl font-semibold tracking-tight text-gray-900">
           €{amountEur}
         </span>
@@ -38,7 +38,7 @@ export default function PriceDisplay({ amountEur }) {
           / {liveBdt ? "" : "~"}৳{bdt.toLocaleString("en-BD")}
         </span>
       </div>
-      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-400 min-h-[1rem]">
+      <p className="mt-1.5 flex min-h-[1rem] items-center gap-1.5 text-xs text-gray-400">
         {liveBdt ? (
           <>
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-green-400" />

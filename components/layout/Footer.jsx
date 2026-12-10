@@ -57,8 +57,8 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-white border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
+    <footer className="border-t border-gray-200 bg-white">
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 pb-2 md:grid-cols-2 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-x-8 lg:gap-y-8">
           <div className="space-y-1">
             <Image
@@ -67,7 +67,7 @@ const Footer = () => {
               height={200}
               alt="Career Abroad logo"
             />
-            <p className="whitespace-nowrap text-sm italic leading-relaxed text-gray-600 sm:text-base">
+            <p className="text-sm leading-relaxed whitespace-nowrap text-gray-600 italic sm:text-base">
               Turning Dreams into Reality
             </p>
           </div>
@@ -144,7 +144,7 @@ const Footer = () => {
                   className="h-14 w-14 shrink-0 rounded-full object-cover"
                 />
                 <div className="min-w-0">
-                  <p className="text-lg font-semibold leading-tight text-slate-900 transition-colors duration-200 group-hover:text-emerald-900">
+                  <p className="text-lg leading-tight font-semibold text-slate-900 transition-colors duration-200 group-hover:text-emerald-900">
                     Language Coach
                   </p>
                   <p className="mt-0.5 text-sm leading-snug text-emerald-800">

@@ -157,7 +157,11 @@ export function detectAnalyticsTopic(text) {
     return "scholarship";
   }
 
-  if (/document|documents|paper|papers|bank|financial|statement|checklist/.test(normalized)) {
+  if (
+    /document|documents|paper|papers|bank|financial|statement|checklist/.test(
+      normalized,
+    )
+  ) {
     return "documents";
   }
 
@@ -165,7 +169,11 @@ export function detectAnalyticsTopic(text) {
     return "profile";
   }
 
-  if (/apply|application|admission|deadline|intake|portal|pre enrol/.test(normalized)) {
+  if (
+    /apply|application|admission|deadline|intake|portal|pre enrol/.test(
+      normalized,
+    )
+  ) {
     return "application";
   }
 

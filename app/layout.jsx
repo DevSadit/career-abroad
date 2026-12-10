@@ -24,13 +24,15 @@ const geistMono = Geist_Mono({
 export const metadata = {
   metadataBase: new URL("https://www.ahsansuny.com"),
   title: "Career Abroad Mentor",
-  description: "Your Global Journey Partner — Guidance for studying in Europe from Bangladesh.",
+  description:
+    "Your Global Journey Partner — Guidance for studying in Europe from Bangladesh.",
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
     title: "Career Abroad Mentor",
-    description: "Your Global Journey Partner — Guidance for studying in Europe from Bangladesh.",
+    description:
+      "Your Global Journey Partner — Guidance for studying in Europe from Bangladesh.",
     url: "https://www.ahsansuny.com",
     siteName: "Career Abroad Mentor",
     images: [
@@ -46,7 +48,8 @@ export const metadata = {
   twitter: {
     card: "summary",
     title: "Career Abroad Mentor",
-    description: "Your Global Journey Partner — Guidance for studying in Europe from Bangladesh.",
+    description:
+      "Your Global Journey Partner — Guidance for studying in Europe from Bangladesh.",
     images: ["https://www.ahsansuny.com/unnamed.png"],
   },
 };

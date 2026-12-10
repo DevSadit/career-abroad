@@ -23,7 +23,10 @@ export async function POST(request) {
       );
     }
 
-    const candidateSearch = retrieveFaqCandidates(message, { country, history });
+    const candidateSearch = retrieveFaqCandidates(message, {
+      country,
+      history,
+    });
 
     if (!candidateSearch.validQuery) {
       return Response.json({
@@ -113,8 +116,7 @@ export async function POST(request) {
     return Response.json(
       {
         found: false,
-        reply:
-          "Something went wrong on my end. Please try again in a moment.",
+        reply: "Something went wrong on my end. Please try again in a moment.",
         suggestions: [],
       },
       { status: 500 },

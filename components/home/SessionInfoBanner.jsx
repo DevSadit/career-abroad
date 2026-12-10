@@ -37,29 +37,33 @@ const WA_SVG = (
 
 export default function SessionInfoBanner() {
   const [activeModal, setActiveModal] = useState(null);
-  const modal = activeModal === "bkash" ? BKASH : activeModal === "bank" ? BANK : null;
+  const modal =
+    activeModal === "bkash" ? BKASH : activeModal === "bank" ? BANK : null;
 
   return (
     <>
       {/* Session Info Banner */}
-      <div className="mt-10 rounded-3xl border border-gray-200 bg-white overflow-hidden">
+      <div className="mt-10 overflow-hidden rounded-3xl border border-gray-200 bg-white">
         <div className="p-6 sm:p-8">
-
           {/* Title + price pills */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
             <div>
-              <p className="text-xs uppercase tracking-wider text-gray-500">1-on-1 Sessions</p>
-              <h3 className="mt-1 text-xl font-semibold text-gray-900">Book a Session with Our Mentors</h3>
+              <p className="text-xs tracking-wider text-gray-500 uppercase">
+                1-on-1 Sessions
+              </p>
+              <h3 className="mt-1 text-xl font-semibold text-gray-900">
+                Book a Session with Our Mentors
+              </h3>
             </div>
             <SessionFeePills />
           </div>
 
           {/* Session details + payment method pills */}
-          <div className="flex flex-wrap gap-3 mb-5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-gray-50 text-sm text-gray-700">
+          <div className="mb-5 flex flex-wrap gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm text-gray-700">
               <Clock className="h-3.5 w-3.5 text-[#364bc5]" /> 40 Minutes
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-200 bg-gray-50 text-sm text-gray-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm text-gray-700">
               <Video className="h-3.5 w-3.5 text-[#364bc5]" /> Zoom
             </span>
 
@@ -68,8 +72,12 @@ export default function SessionInfoBanner() {
               href="https://wise.com/pay/me/mdshahnauzea"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm font-medium transition-opacity hover:opacity-80"
-              style={{ borderColor: "#1FD14A33", color: "#16a34a", background: "#f0fdf4" }}
+              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-opacity hover:opacity-80"
+              style={{
+                borderColor: "#1FD14A33",
+                color: "#16a34a",
+                background: "#f0fdf4",
+              }}
             >
               Wise ↗
             </a>
@@ -79,8 +87,12 @@ export default function SessionInfoBanner() {
               href="https://www.paypal.com/paypalme/ahsan7280"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm font-medium transition-opacity hover:opacity-80"
-              style={{ borderColor: "#00308733", color: "#003087", background: "#eff6ff" }}
+              className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-opacity hover:opacity-80"
+              style={{
+                borderColor: "#00308733",
+                color: "#003087",
+                background: "#eff6ff",
+              }}
             >
               PayPal ↗
             </a>
@@ -88,8 +100,12 @@ export default function SessionInfoBanner() {
             {/* bKash — opens modal */}
             <button
               onClick={() => setActiveModal("bkash")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm font-medium cursor-pointer transition-opacity hover:opacity-80"
-              style={{ borderColor: "#e2136e44", color: "#e2136e", background: "#fdf2f8" }}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-opacity hover:opacity-80"
+              style={{
+                borderColor: "#e2136e44",
+                color: "#e2136e",
+                background: "#fdf2f8",
+              }}
             >
               bKash
             </button>
@@ -97,7 +113,7 @@ export default function SessionInfoBanner() {
             {/* Bank Transfer — opens modal */}
             <button
               onClick={() => setActiveModal("bank")}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-300 text-sm text-gray-600 bg-gray-50 cursor-pointer transition-opacity hover:opacity-80"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gray-300 bg-gray-50 px-3 py-1.5 text-sm text-gray-600 transition-opacity hover:opacity-80"
             >
               Bank Transfer
             </button>
@@ -105,36 +121,41 @@ export default function SessionInfoBanner() {
 
           {/* Urgent slot notice */}
           <div
-            className="flex items-center gap-3 mb-5 rounded-xl bg-[#eef0fb] px-4 py-3"
+            className="mb-5 flex items-center gap-3 rounded-xl bg-[#eef0fb] px-4 py-3"
             style={{ borderLeft: "4px solid #364bc5" }}
           >
             <Zap className="h-4 w-4 shrink-0" style={{ color: "#364bc5" }} />
             <p className="text-sm" style={{ color: "#1e2e7a" }}>
-              <span className="font-semibold">Urgent Slots available on request</span>
+              <span className="font-semibold">
+                Urgent Slots available on request
+              </span>
               <span className="mx-2 text-[#364bc5]/40">|</span>
               Fee:{" "}
-              <span className="font-semibold">{site.fees.urgent.eur} Euro</span>
-              {" "}or{" "}
+              <span className="font-semibold">
+                {site.fees.urgent.eur} Euro
+              </span>{" "}
+              or{" "}
               <span className="font-semibold">{site.fees.urgent.bdt} BDT</span>
             </p>
           </div>
 
           {/* 24-hour warning + receipt buttons */}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-4">
-            <div className="flex items-start gap-3 flex-1">
-              <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-              <p className="text-sm text-amber-800 leading-relaxed">
-                <strong>Pay within 24 hours</strong> of booking to avoid automatic cancellation.
-                After payment, send your receipt to our WhatsApp or email.
+          <div className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 sm:flex-row sm:items-center">
+            <div className="flex flex-1 items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+              <p className="text-sm leading-relaxed text-amber-800">
+                <strong>Pay within 24 hours</strong> of booking to avoid
+                automatic cancellation. After payment, send your receipt to our
+                WhatsApp or email.
               </p>
             </div>
-            <div className="flex gap-3 shrink-0">
+            <div className="flex shrink-0 gap-3">
               <a
                 href={site.contact.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-placement="session_info_banner"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white"
                 style={{ backgroundColor: "#25D366" }}
               >
                 {WA_SVG} WhatsApp
@@ -142,13 +163,12 @@ export default function SessionInfoBanner() {
               <a
                 href={`mailto:${site.contact.email}`}
                 data-track-placement="session_info_banner"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+                className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50"
               >
                 <Mail className="h-4 w-4" /> Email
               </a>
             </div>
           </div>
-
         </div>
         <div className="h-1.5 bg-[#364bc5]" aria-hidden="true" />
       </div>
@@ -160,20 +180,20 @@ export default function SessionInfoBanner() {
           onClick={() => setActiveModal(null)}
         >
           <div
-            className="relative bg-white rounded-3xl shadow-2xl p-6 w-full max-w-sm mx-4"
+            className="relative mx-4 w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close */}
             <button
               onClick={() => setActiveModal(null)}
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-gray-100 text-gray-500"
+              className="absolute top-4 right-4 rounded-full p-1.5 text-gray-500 hover:bg-gray-100"
             >
               <X className="h-4 w-4" />
             </button>
 
             {/* Modal header */}
             <div
-              className="text-sm font-bold pb-3 mb-4 border-b"
+              className="mb-4 border-b pb-3 text-sm font-bold"
               style={{ color: modal.color, borderColor: `${modal.color}22` }}
             >
               {modal.title}
@@ -182,16 +202,23 @@ export default function SessionInfoBanner() {
             {/* Rows */}
             <div className="space-y-3">
               {modal.rows.map(({ label, value }) => (
-                <div key={label} className="flex items-start justify-between gap-4">
-                  <span className="text-sm text-gray-500 shrink-0">{label}</span>
-                  <span className="text-sm font-semibold text-gray-900 text-right">{value}</span>
+                <div
+                  key={label}
+                  className="flex items-start justify-between gap-4"
+                >
+                  <span className="shrink-0 text-sm text-gray-500">
+                    {label}
+                  </span>
+                  <span className="text-right text-sm font-semibold text-gray-900">
+                    {value}
+                  </span>
                 </div>
               ))}
             </div>
 
             {/* Note */}
             {modal.note && (
-              <p className="mt-4 text-xs text-gray-500 bg-gray-50 rounded-xl px-3 py-2">
+              <p className="mt-4 rounded-xl bg-gray-50 px-3 py-2 text-xs text-gray-500">
                 {modal.note}
               </p>
             )}
@@ -199,7 +226,7 @@ export default function SessionInfoBanner() {
             {/* Close button */}
             <button
               onClick={() => setActiveModal(null)}
-              className="mt-5 w-full py-2.5 rounded-2xl text-sm font-semibold text-white"
+              className="mt-5 w-full rounded-2xl py-2.5 text-sm font-semibold text-white"
               style={{ backgroundColor: modal.color }}
             >
               Close

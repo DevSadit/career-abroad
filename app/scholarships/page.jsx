@@ -9,15 +9,27 @@ import site from "@/data/site.json";
 import EvaluatorNotice from "@/components/sections/EvaluatorNotice";
 
 const scholarshipVideos = [
-  { title: "Erasmus Mundus Scholarship",        url: "https://youtu.be/2Q9bulkFNRY" },
-  { title: "Swedish Institute Scholarship",     url: "https://youtu.be/9HFzH-Xje4s" },
-  { title: "IDEX Scholarship",                  url: "https://youtu.be/85fMGHa26nY" },
-  { title: "Stipendium Hungaricum Scholarship", url: "https://youtu.be/bwE9UJYruD4" },
-  { title: "Italy Government Scholarship",      url: "https://youtu.be/-7zwm7tY2q8" },
-  { title: "Italy Regional Scholarship",        url: "https://youtu.be/gCd2wwcQYg8" },
-  { title: "Czech Govt. Scholarship",           url: "https://youtu.be/LPr0UbWlQ4U" },
-  { title: "Romania Government Scholarship",    url: "https://youtu.be/Ye7hp2NNVdc" },
-  { title: "Japan MEXT Scholarship",            url: "https://youtu.be/29xJz16mbCA" },
+  { title: "Erasmus Mundus Scholarship", url: "https://youtu.be/2Q9bulkFNRY" },
+  {
+    title: "Swedish Institute Scholarship",
+    url: "https://youtu.be/9HFzH-Xje4s",
+  },
+  { title: "IDEX Scholarship", url: "https://youtu.be/85fMGHa26nY" },
+  {
+    title: "Stipendium Hungaricum Scholarship",
+    url: "https://youtu.be/bwE9UJYruD4",
+  },
+  {
+    title: "Italy Government Scholarship",
+    url: "https://youtu.be/-7zwm7tY2q8",
+  },
+  { title: "Italy Regional Scholarship", url: "https://youtu.be/gCd2wwcQYg8" },
+  { title: "Czech Govt. Scholarship", url: "https://youtu.be/LPr0UbWlQ4U" },
+  {
+    title: "Romania Government Scholarship",
+    url: "https://youtu.be/Ye7hp2NNVdc",
+  },
+  { title: "Japan MEXT Scholarship", url: "https://youtu.be/29xJz16mbCA" },
 ];
 
 const primary = "#364bc5";
@@ -29,7 +41,13 @@ const scholarships = [
     badge: "EU · Master's",
     flag: "🇪🇺",
     logos: ["/scolarships/Erusmus.png"],
-    fees: [{ label: null, amountEur: 75, note: "per application · +€30 each additional" }],
+    fees: [
+      {
+        label: null,
+        amountEur: 75,
+        note: "per application · +€30 each additional",
+      },
+    ],
     windows: [{ label: null, value: "October – January" }],
     includes: [
       "Consortium Matching",
@@ -224,35 +242,49 @@ const scholarships = [
 
 export const metadata = {
   title: "Scholarship Packages | Career Abroad Mentors",
-  description: "Scholarship application support packages for Erasmus Mundus, Swedish Institute, French, Hungarian, Italian, Czech, Romanian, MEXT, Chinese, Korean and Indian scholarships.",
+  description:
+    "Scholarship application support packages for Erasmus Mundus, Swedish Institute, French, Hungarian, Italian, Czech, Romanian, MEXT, Chinese, Korean and Indian scholarships.",
   openGraph: {
     title: "Scholarship Packages | Career Abroad Mentors",
-  
-    description: "Expert-guided support for Erasmus Mundus, SI, Eiffel, Stipendium Hungaricum, Italian Govt, MEXT, GKS and more.",
+
+    description:
+      "Expert-guided support for Erasmus Mundus, SI, Eiffel, Stipendium Hungaricum, Italian Govt, MEXT, GKS and more.",
     url: "https://www.ahsansuny.com/scholarships",
     siteName: "Career Abroad Mentors",
-    images: [{ url: "https://www.ahsansuny.com/unnamed.png", width: 800, height: 800, alt: "Career Abroad Mentors" }],
+    images: [
+      {
+        url: "https://www.ahsansuny.com/unnamed.png",
+        width: 800,
+        height: 800,
+        alt: "Career Abroad Mentors",
+      },
+    ],
     type: "website",
   },
   alternates: { canonical: "https://www.ahsansuny.com/scholarships" },
   twitter: {
     card: "summary",
     title: "Scholarship Packages | Career Abroad Mentors",
-    description: "Expert-guided support for Erasmus Mundus, SI, Eiffel, Stipendium Hungaricum and more.",
+    description:
+      "Expert-guided support for Erasmus Mundus, SI, Eiffel, Stipendium Hungaricum and more.",
   },
 };
 
 export default function ScholarshipsPage() {
   return (
     <PageShell className="bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ── Heading ── */}
-        <Title as="h1" title="Scholarships" subtitle="Scholarship Application Packages" />
+        <Title
+          as="h1"
+          title="Scholarships"
+          subtitle="Scholarship Application Packages"
+        />
 
         {/* ── Intro note ── */}
-        <p className="text-center text-sm text-gray-500 max-w-2xl mx-auto -mt-4 mb-10">
-          Expert-guided support to help you put together the strongest possible scholarship application.
+        <p className="mx-auto -mt-4 mb-10 max-w-2xl text-center text-sm text-gray-500">
+          Expert-guided support to help you put together the strongest possible
+          scholarship application.
         </p>
 
         {/* ── Cards grid (client component — fetches live BDT rate) ── */}
@@ -260,17 +292,36 @@ export default function ScholarshipsPage() {
 
         {/* ── Bottom notes ── */}
         <div className="mt-14 space-y-4">
-
           {/* Scholarship context note */}
           <div
             className="rounded-2xl border p-4"
-            style={{ borderColor: `${primary}33`, borderLeft: `3px solid ${primary}`, backgroundColor: `${primary}06` }}
+            style={{
+              borderColor: `${primary}33`,
+              borderLeft: `3px solid ${primary}`,
+              backgroundColor: `${primary}06`,
+            }}
           >
-            <p lang="bn" className="font-bn text-sm text-gray-700 leading-relaxed">
-              আমাদের স্টুডেন্টদের মাঝে দেশে বিদেশের স্কলারশিপ গুলো নিয়ে সঠিক তথ্য ও রিসোর্স এর অভাব লক্ষ্য করা যায়। এছাড়া বর্তমানে সঠিক তথ্যের চেয়েও ফুলিয়ে ফাঁপিয়ে স্কলারশিপ গুলোকে দেখানো হয়। অথচ একাডেমিক প্রোফাইল, সিজিপিএ, টেস্ট স্কোর ভাল না হলে প্রতিযোগিতামূলক স্কলারশিপ গুলোর প্রাথমিক সিলেকশান থেকেই বাদ পড়তে হয়। কোন স্কলারশিপ হয়ে থাকে Merit Based, কোনটি আবার Financial Need Based, আবার কোনটি প্রফেশনাল এক্সপেরিয়েন্স ও লিডারশীপ বেইসড।
+            <p
+              lang="bn"
+              className="font-bn text-sm leading-relaxed text-gray-700"
+            >
+              আমাদের স্টুডেন্টদের মাঝে দেশে বিদেশের স্কলারশিপ গুলো নিয়ে সঠিক তথ্য ও
+              রিসোর্স এর অভাব লক্ষ্য করা যায়। এছাড়া বর্তমানে সঠিক তথ্যের চেয়েও ফুলিয়ে
+              ফাঁপিয়ে স্কলারশিপ গুলোকে দেখানো হয়। অথচ একাডেমিক প্রোফাইল, সিজিপিএ,
+              টেস্ট স্কোর ভাল না হলে প্রতিযোগিতামূলক স্কলারশিপ গুলোর প্রাথমিক সিলেকশান
+              থেকেই বাদ পড়তে হয়। কোন স্কলারশিপ হয়ে থাকে Merit Based, কোনটি আবার
+              Financial Need Based, আবার কোনটি প্রফেশনাল এক্সপেরিয়েন্স ও লিডারশীপ
+              বেইসড।
             </p>
-            <p lang="bn" className="font-bn text-sm text-gray-700 leading-relaxed mt-3">
-              সঠিক প্রিপারেশন ও ডকুমেন্টেশনের কারণে ভাল একাডেমিক প্রোফাইল থাকা সত্ত্বেও স্টুডেন্টরা বিভিন্ন স্কলারশিপের সুযোগ মিস করে থাকে। এই প্যাকেজটি ইউরোপের বিভিন্ন স্কলারশিপ গুলোকে টার্গেট করে ডিজাইন করা, যেখানে একজন স্কলারশিপ উইনার আপনার প্রোফাইল জাজ করবেন, ডকুমেন্টেশন এ সহায়তা করবেন ও মেন্টরিং করবেন।
+            <p
+              lang="bn"
+              className="font-bn mt-3 text-sm leading-relaxed text-gray-700"
+            >
+              সঠিক প্রিপারেশন ও ডকুমেন্টেশনের কারণে ভাল একাডেমিক প্রোফাইল থাকা
+              সত্ত্বেও স্টুডেন্টরা বিভিন্ন স্কলারশিপের সুযোগ মিস করে থাকে। এই প্যাকেজটি
+              ইউরোপের বিভিন্ন স্কলারশিপ গুলোকে টার্গেট করে ডিজাইন করা, যেখানে একজন
+              স্কলারশিপ উইনার আপনার প্রোফাইল জাজ করবেন, ডকুমেন্টেশন এ সহায়তা করবেন ও
+              মেন্টরিং করবেন।
             </p>
           </div>
 
@@ -280,32 +331,47 @@ export default function ScholarshipsPage() {
           {/* Discount note */}
           <div
             className="rounded-2xl border p-4"
-            style={{ borderColor: "#05966933", borderLeft: "3px solid #059669", backgroundColor: "#05966906" }}
+            style={{
+              borderColor: "#05966933",
+              borderLeft: "3px solid #059669",
+              backgroundColor: "#05966906",
+            }}
           >
             <div className="flex items-start gap-3">
-              <Tag className="h-5 w-5 shrink-0 mt-0.5 text-green-600" />
-              <p className="text-sm text-gray-700 leading-relaxed">
-                <span className="font-semibold text-gray-900">Multiple scholarship discount —</span>{" "}
-                You will get a discount if you apply for multiple scholarships. Contact our support for details.
+              <Tag className="mt-0.5 h-5 w-5 shrink-0 text-green-600" />
+              <p className="text-sm leading-relaxed text-gray-700">
+                <span className="font-semibold text-gray-900">
+                  Multiple scholarship discount —
+                </span>{" "}
+                You will get a discount if you apply for multiple scholarships.
+                Contact our support for details.
               </p>
             </div>
           </div>
 
           {/* Translation charges */}
-          <p className="text-xs text-gray-400 px-1">
+          <p className="px-1 text-xs text-gray-400">
             * Additional charges will be applied for translation services.
           </p>
 
           {/* Bengali disclaimer */}
           <div
             className="rounded-2xl border p-4"
-            style={{ borderColor: "#d9770633", borderLeft: "3px solid #d97706", backgroundColor: "#d9770606" }}
+            style={{
+              borderColor: "#d9770633",
+              borderLeft: "3px solid #d97706",
+              backgroundColor: "#d9770606",
+            }}
           >
-            <p lang="bn" className="font-bn text-sm text-gray-700 leading-relaxed">
-              উল্লেখ্য: ক্যারিয়ার এব্রোড মেন্টরস কোনো রকম এডমিশন, স্কলারশিপ কিংবা ভিসার গ্যারান্টি দেয় না, তবে এপ্লিকেন্টের জন্য সর্বোচ্চ এফোর্ট দেওয়ার চেষ্টা করে।
+            <p
+              lang="bn"
+              className="font-bn text-sm leading-relaxed text-gray-700"
+            >
+              উল্লেখ্য: ক্যারিয়ার এব্রোড মেন্টরস কোনো রকম এডমিশন, স্কলারশিপ কিংবা
+              ভিসার গ্যারান্টি দেয় না, তবে এপ্লিকেন্টের জন্য সর্বোচ্চ এফোর্ট দেওয়ার
+              চেষ্টা করে।
             </p>
           </div>
-
         </div>
 
         {/* ── Scholarship Videos ── */}
@@ -316,7 +382,6 @@ export default function ScholarshipsPage() {
         />
 
         <RelatedServices exclude="/scholarships" />
-
       </div>
     </PageShell>
   );

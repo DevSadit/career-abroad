@@ -11,9 +11,21 @@ import MobileMenu from "@/components/layout/MobileMenu";
 // Dropdown display order; countries not listed here are appended in
 // countries.json order, so new entries show up automatically.
 const NAV_FAQ_ORDER = [
-  "france", "germany", "netherlands", "belgium", "austria",
-  "spain", "italy", "norway", "sweden", "denmark",
-  "finland", "poland", "lithuania", "hungary", "estonia",
+  "france",
+  "germany",
+  "netherlands",
+  "belgium",
+  "austria",
+  "spain",
+  "italy",
+  "norway",
+  "sweden",
+  "denmark",
+  "finland",
+  "poland",
+  "lithuania",
+  "hungary",
+  "estonia",
 ];
 
 const faqDropdown = [
@@ -122,7 +134,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 px-4 py-3 md:py-4 bg-white backdrop-blur-[2px] shadow-sm transition-transform duration-300 ${
+      className={`fixed top-0 right-0 left-0 z-50 bg-white px-4 py-3 shadow-sm backdrop-blur-[2px] transition-transform duration-300 md:py-4 ${
         visible ? "translate-y-0" : "-translate-y-full"
       }`}
     >
@@ -141,7 +153,7 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             href={contactUrl}
-            className="mr-3 bg-[#364bc5] px-3 py-1.5 rounded text-sm text-white transition-transform duration-300 hover:shadow-md"
+            className="mr-3 rounded bg-[#364bc5] px-3 py-1.5 text-sm text-white transition-transform duration-300 hover:shadow-md"
           >
             Contact Us!
           </Link>
@@ -150,7 +162,7 @@ const Navbar = () => {
             ref={buttonRef}
             type="button"
             onClick={toggleMenu}
-            className="inline-flex items-center justify-center p-2 rounded-md text-gray-900 hover:text-gray-950 focus:outline-none"
+            className="inline-flex items-center justify-center rounded-md p-2 text-gray-900 hover:text-gray-950 focus:outline-none"
             aria-expanded={menuOpen ? "true" : "false"}
           >
             <span className="sr-only">Open main menu</span>
@@ -197,7 +209,7 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-black relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-black after:transition-all after:duration-300 hover:after:w-full"
+                  className="relative text-black after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-black after:transition-all after:duration-300 hover:after:w-full"
                 >
                   {link.name}
                 </Link>
@@ -218,7 +230,7 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             href={contactUrl}
-            className="bg-[#364bc5] px-4 py-2 rounded text-xl text-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+            className="rounded bg-[#364bc5] px-4 py-2 text-xl text-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
           >
             Contact Us!
           </Link>

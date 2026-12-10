@@ -4,16 +4,16 @@ import React from "react";
 
 const MentorCard = ({ mentor }) => {
   return (
-    <div className="group bg-white rounded-2xl shadow-md hover:shadow-2xl hover:shadow-[#364bc5]/10 border border-gray-100 hover:border-[#364bc5]/30 transition-all duration-500 overflow-hidden transform hover:-translate-y-1">
+    <div className="group transform overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md transition-all duration-500 hover:-translate-y-1 hover:border-[#364bc5]/30 hover:shadow-2xl hover:shadow-[#364bc5]/10">
       <div className="p-6 md:p-8">
-        <div className="flex flex-col sm:flex-row gap-6">
+        <div className="flex flex-col gap-6 sm:flex-row">
           {/* Profile Image */}
-          <div className="shrink-0 mx-auto sm:mx-0">
+          <div className="mx-auto shrink-0 sm:mx-0">
             <div className="relative">
-              <div className="absolute inset-0 bg-linear-to-r from-[#364bc5] to-indigo-400 rounded-full blur-md opacity-0 group-hover:opacity-30 transition-opacity duration-500" />
-              <div className="relative w-28 h-28 md:w-32 md:h-32 rounded-full ring-4 ring-gray-100 group-hover:ring-[#364bc5]/20 transition-all duration-300 overflow-hidden">
+              <div className="absolute inset-0 rounded-full bg-linear-to-r from-[#364bc5] to-indigo-400 opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-30" />
+              <div className="relative h-28 w-28 overflow-hidden rounded-full ring-4 ring-gray-100 transition-all duration-300 group-hover:ring-[#364bc5]/20 md:h-32 md:w-32">
                 <Image
-                  className="rounded-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="rounded-full object-cover transition-transform duration-500 group-hover:scale-110"
                   src={mentor.image}
                   width={128}
                   height={128}
@@ -21,7 +21,7 @@ const MentorCard = ({ mentor }) => {
                 />
               </div>
               {/* Status Badge */}
-              <div className="absolute -bottom-2 -right-2 bg-[#364bc5] text-white text-xs px-3 py-1 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-100 scale-90">
+              <div className="absolute -right-2 -bottom-2 scale-90 transform rounded-full bg-[#364bc5] px-3 py-1 text-xs text-white opacity-0 shadow-lg transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
                 Expert
               </div>
             </div>
@@ -31,12 +31,12 @@ const MentorCard = ({ mentor }) => {
           <div className="flex-1 space-y-4">
             {/* Name and Status */}
             <div>
-              <h3 className="text-xl md:text-2xl font-bold text-gray-900 group-hover:text-[#364bc5] transition-colors duration-300 mb-2">
+              <h3 className="mb-2 text-xl font-bold text-gray-900 transition-colors duration-300 group-hover:text-[#364bc5] md:text-2xl">
                 {mentor.name}
               </h3>
               {mentor.currentStatus && (
-                <div className="inline-flex items-center px-3 py-1 rounded-full bg-linear-to-r from-[#364bc5]/10 to-indigo-100 border border-[#364bc5]/20">
-                  <span className="text-sm md:text-base text-gray-700 font-medium italic">
+                <div className="inline-flex items-center rounded-full border border-[#364bc5]/20 bg-linear-to-r from-[#364bc5]/10 to-indigo-100 px-3 py-1">
+                  <span className="text-sm font-medium text-gray-700 italic md:text-base">
                     {mentor.currentStatus}
                   </span>
                 </div>
@@ -44,14 +44,14 @@ const MentorCard = ({ mentor }) => {
             </div>
 
             {/* Experience */}
-            <div className="relative pl-4 border-l-2 border-[#364bc5]/20 group-hover:border-[#364bc5] transition-colors duration-300">
+            <div className="relative border-l-2 border-[#364bc5]/20 pl-4 transition-colors duration-300 group-hover:border-[#364bc5]">
               <div className="space-y-2">
                 {mentor.education.map((edu, index) => (
-                  <div key={index} className="flex items-start gap-2 group/edu">
-                    <div className="shrink-0 mt-1.5">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#364bc5] group-hover/edu:scale-150 transition-transform duration-300" />
+                  <div key={index} className="group/edu flex items-start gap-2">
+                    <div className="mt-1.5 shrink-0">
+                      <div className="h-1.5 w-1.5 rounded-full bg-[#364bc5] transition-transform duration-300 group-hover/edu:scale-150" />
                     </div>
-                    <p className="text-sm md:text-base text-gray-700 font-medium group-hover/edu:text-[#364bc5] transition-colors duration-200">
+                    <p className="text-sm font-medium text-gray-700 transition-colors duration-200 group-hover/edu:text-[#364bc5] md:text-base">
                       {edu}
                     </p>
                   </div>
@@ -90,22 +90,11 @@ const MentorCard = ({ mentor }) => {
                   data-track="book_session_click"
                   data-track-mentor-name={mentor.name}
                   data-track-placement="home_mentors"
-                  className="
-        w-full sm:w-fit
-        inline-flex items-center justify-center gap-2
-        px-6 py-3 rounded-full
-        text-sm md:text-base font-semibold text-white
-        bg-linear-to-r from-[#364bc5] to-indigo-500
-        shadow-md shadow-[#364bc5]/30
-        transition-all duration-300
-        hover:shadow-xl hover:shadow-[#364bc5]/40
-        hover:-translate-y-0.5
-        active:scale-95
-      "
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#364bc5] to-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#364bc5]/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#364bc5]/40 active:scale-95 sm:w-fit md:text-base"
                 >
                   Book a Session
                   <svg
-                    className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -121,7 +110,7 @@ const MentorCard = ({ mentor }) => {
       </div>
 
       {/* Bottom Accent Bar */}
-      <div className="h-1.5 bg-linear-to-r from-transparent via-[#364bc5] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="h-1.5 bg-linear-to-r from-transparent via-[#364bc5] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
     </div>
   );
 };
