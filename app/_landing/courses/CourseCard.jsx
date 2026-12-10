@@ -176,6 +176,8 @@ export default function CourseCard({ course }) {
               rel="noopener noreferrer"
               aria-label={`Register for ${course.title} (opens in new tab)`}
               href={`https://forms.gle/WQybuADYXdPmXrqn7`}
+              data-track="enroll_click"
+              data-track-item={course.id}
               className="group/btn flex items-center justify-center gap-2 w-full rounded-lg px-4 py-3 text-sm font-semibold text-white bg-[#364bc5] hover:bg-[#2d3da8] transition-all duration-200 shadow-md hover:shadow-lg"
             >
               Register Now

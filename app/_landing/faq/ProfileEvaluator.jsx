@@ -2,6 +2,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { track } from "@/lib/analytics";
 import { Target, ChevronRight, Calendar, CheckCircle2, AlertTriangle, Wallet, GraduationCap, BookOpen } from "lucide-react";
 
 const primary = "#364bc5";
@@ -481,6 +482,37 @@ export default function ProfileEvaluator() {
 
   const activeProfile = studyLevel === "masters" ? hasProfile : hasBachelorProfile;
 
+  // Fire evaluator_used once per browser session, the first time results show.
+  useEffect(() => {
+    if (!activeProfile) return;
+    try {
+      if (window.sessionStorage.getItem("ca-evaluator-used")) return;
+      window.sessionStorage.setItem("ca-evaluator-used", "1");
+    } catch {}
+    const cgpaVal = parseFloat(cgpa) || 0;
+    const cgpaBand =
+      studyLevel === "masters"
+        ? cgpaVal >= 3.5 ? "3.5+" : cgpaVal >= 3.0 ? "3.0-3.5" : "<3.0"
+        : combinedPct >= 80 ? "80%+" : combinedPct >= 70 ? "70-80%" : "<70%";
+    const budgetVal = parseFloat(budget) || 0;
+    const budgetBand =
+      budgetVal <= 0 ? "none"
+        : budgetVal < 15 ? "<15 lac"
+        : budgetVal < 30 ? "15-30 lac"
+        : budgetVal < 60 ? "30-60 lac"
+        : "60+ lac";
+    track("evaluator_used", {
+      degree: studyLevel,
+      cgpa_band: cgpaBand,
+      budget_band: budgetBand,
+      ielts: parseFloat(ielts) || 0,
+      third_country: canTravelIndia,
+      match_count: results.length,
+      page_path: window.location.pathname,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeProfile]);
+
   // How many additional countries would match with "Visa via 3rd Country" ON (same rules, toggle forced on)
   const extraWithThirdCountry = useMemo(() => {
     if (canTravelIndia) return 0;
@@ -518,7 +550,7 @@ export default function ProfileEvaluator() {
       </p>
       <button
         type="button"
-        onClick={() => setCanTravelIndia(true)}
+        onClick={() => { track("evaluator_third_country_enabled", { via: "hint", page_path: window.location.pathname }); setCanTravelIndia(true); }}
         className="shrink-0 rounded-full px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90"
         style={{ backgroundColor: primary }}
       >
@@ -736,7 +768,7 @@ export default function ProfileEvaluator() {
                 {studyLevel === "masters" && (
                   <Toggle value={wantScholarship} onChange={setWantScholarship} label="Need Scholarship" />
                 )}
-                <Toggle value={canTravelIndia} onChange={setCanTravelIndia} label="Visa via 3rd Country" />
+                <Toggle value={canTravelIndia} onChange={(v) => { if (v) track("evaluator_third_country_enabled", { via: "toggle", page_path: window.location.pathname }); setCanTravelIndia(v); }} label="Visa via 3rd Country" />
               </div>
 
               {/* Bachelor education years note */}
@@ -801,6 +833,7 @@ export default function ProfileEvaluator() {
                           <Link
                             key={country.id}
                             href={`/faq/${country.id}`}
+                            onClick={() => track("evaluator_result_click", { country: country.id, page_path: window.location.pathname })}
                             aria-label={`${country.name} — see full FAQ`}
                             className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-indigo-300"
                             style={{ borderTop: `3px solid ${m.bg}` }}

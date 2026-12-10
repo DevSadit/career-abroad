@@ -132,6 +132,8 @@ export default function ScholarshipsGrid({ scholarships }) {
                   href={registerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track="enroll_click"
+                  data-track-item={s.id}
                   className="flex items-center justify-center gap-2 w-full rounded-lg px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:brightness-90 hover:-translate-y-0.5"
                   style={{ backgroundColor: color }}
                 >

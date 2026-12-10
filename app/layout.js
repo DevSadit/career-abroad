@@ -8,7 +8,7 @@ import "./globals.css";
 import Navbar from "./_shared/Navbar";
 import Footer from "./_shared/Footer";
 import ClientComponents from "./_components/ClientComponents";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import Analytics from "./_components/Analytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -75,7 +75,7 @@ export default function RootLayout({ children }) {
         </main>
         <Footer />
 
-        <GoogleAnalytics gaId="G-ZCEWQN2PE6" />
+        <Analytics />
       </body>
     </html>
   );

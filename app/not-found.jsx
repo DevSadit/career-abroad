@@ -51,6 +51,7 @@ export default function NotFound() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp (opens in new tab)"
+            data-track-placement="not_found"
             className="rounded-2xl px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
             style={{ backgroundColor: "#25D366" }}
           >

@@ -26,13 +26,12 @@ const PremiumCard = () => {
         {/* Corner ribbon */}
         <div
           className="absolute text-center font-extrabold whitespace-nowrap z-20
-          top-[18px] right-[-56px] w-[160px] text-[9px] py-1.5
-          sm:top-[36px] sm:right-[-48px] sm:w-[200px] sm:text-[11px] sm:py-2"
+          top-[29px] right-[-38px] w-[160px] text-[8px] py-1.5 tracking-[0.1em]
+          sm:top-[46px] sm:right-[-38px] sm:w-[200px] sm:text-[11px] sm:py-2 sm:tracking-[0.14em]"
           style={{
             transform: "rotate(45deg)",
             background: "linear-gradient(to right, #FDE047, #EAB308)",
             color: "#1E2A78",
-            letterSpacing: "0.14em",
             boxShadow: "0 4px 14px rgba(0,0,0,0.3)",
           }}
         >
@@ -99,6 +98,8 @@ const PremiumCard = () => {
           {/* CTA */}
           <Link
             href="/complete-mentorship-program"
+            data-track="enroll_click"
+            data-track-item="mentorship"
             className="inline-flex items-center gap-2
           px-8 sm:px-10 py-3.5 sm:py-4 rounded-full
           bg-linear-to-r from-yellow-300 to-yellow-400

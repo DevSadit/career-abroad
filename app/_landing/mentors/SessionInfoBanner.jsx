@@ -142,6 +142,7 @@ export default function SessionInfoBanner() {
                 href="https://wa.me/34743093378"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track-placement="session_info_banner"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white"
                 style={{ backgroundColor: "#25D366" }}
               >
@@ -149,6 +150,7 @@ export default function SessionInfoBanner() {
               </a>
               <a
                 href="mailto:mentors.career.abroad26@gmail.com"
+                data-track-placement="session_info_banner"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
               >
                 <Mail className="h-4 w-4" /> Email

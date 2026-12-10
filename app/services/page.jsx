@@ -293,7 +293,7 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-    <PageShell className="bg-white">
+    <PageShell tight className="bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── Hero ── */}

@@ -7,12 +7,22 @@ import { ChevronDown, Search, HelpCircle, FileText, Database, GraduationCap, Awa
 import RelatedServices from "@/app/_shared/RelatedServices";
 import Link from "next/link";
 import VisaProcessSection from "@/app/faq/_components/VisaProcessSection";
+import { track } from "@/lib/analytics";
 
 export default function FaqClient({ countryName, flagSrc, faqData, processData }) {
   const [openId, setOpenId] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
 
-  const toggleFAQ = (id) => setOpenId(openId === id ? null : id);
+  const toggleFAQ = (id) => {
+    if (openId !== id) {
+      track("faq_question_open", {
+        country: window.location.pathname.split("/").filter(Boolean).pop(),
+        question_id: id,
+        page_path: window.location.pathname,
+      });
+    }
+    setOpenId(openId === id ? null : id);
+  };
 
   useEffect(() => {
     const syncFaqFromHash = () => {

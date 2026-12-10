@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { FAQ_COUNTRIES } from "@/lib/faqCountries";
+import { track, stripPII } from "@/lib/analytics";
 
 const COUNTRY_LIST_TEXT = (() => {
   const names = FAQ_COUNTRIES.map((c) => c.name);
@@ -226,26 +227,18 @@ export default function AIMentorWidget() {
   const promptSuggestions =
     PROMPT_SUGGESTIONS[activeCountry] ?? PROMPT_SUGGESTIONS.all;
 
-  const trackMentorbotEvent = useCallback((eventName, params = {}) => {
-    if (typeof window === "undefined") return;
-
-    const payload = {
-      event_category: "mentorbot",
-      ...params,
-    };
-
-    if (typeof window.gtag === "function") {
-      window.gtag("event", eventName, payload);
-      return;
-    }
-
-    if (Array.isArray(window.dataLayer)) {
-      window.dataLayer.push({
-        event: eventName,
-        ...payload,
+  const trackMentorbotEvent = useCallback(
+    (eventName, params = {}) => {
+      track(eventName, {
+        event_category: "mentorbot",
+        country_context: activeCountry ?? "all",
+        page_path:
+          typeof window !== "undefined" ? window.location.pathname : undefined,
+        ...params,
       });
-    }
-  }, []);
+    },
+    [activeCountry],
+  );
 
   useEffect(() => {
     try {
@@ -608,6 +601,9 @@ export default function AIMentorWidget() {
               : normalizeScopeCountry(data.country, "all"),
           source,
           topic: analyticsTopic,
+          ...(data.found
+            ? {}
+            : { question_text: stripPII(question).slice(0, 100) }),
         },
       );
 
@@ -643,6 +639,7 @@ export default function AIMentorWidget() {
         source,
         topic: analyticsTopic,
         error_type: "network",
+        question_text: stripPII(question).slice(0, 100),
       });
       setMessages((current) => [
         ...current,

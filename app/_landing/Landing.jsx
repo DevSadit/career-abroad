@@ -12,10 +12,10 @@ const Landing = () => {
     <div className="">
       <Hero />
       <PremiumCard />
+      <ProfileEvaluator />
       <Mentors />
       <Achivements />
       <Scolarship />
-      <ProfileEvaluator />
       <Faq />
     </div>
   );

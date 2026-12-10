@@ -87,6 +87,9 @@ const MentorCard = ({ mentor }) => {
                   href={mentor.book_a_session}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track="book_session_click"
+                  data-track-mentor-name={mentor.name}
+                  data-track-placement="home_mentors"
                   className="
         w-full sm:w-fit
         inline-flex items-center justify-center gap-2

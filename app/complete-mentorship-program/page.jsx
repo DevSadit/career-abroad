@@ -332,6 +332,8 @@ const Page = () => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Enroll Now (opens in new tab)"
+                        data-track="enroll_click"
+                        data-track-item="mentorship"
                         className="w-full rounded-2xl px-5 py-3.5 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
                         style={{ backgroundColor: primary }}
                       >
@@ -613,6 +615,8 @@ const Page = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Enroll Now (opens in new tab)"
+                data-track="enroll_click"
+                data-track-item="mentorship"
                 className="mt-6 block w-full rounded-2xl px-5 py-3.5 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
                 style={{ backgroundColor: primary }}
               >

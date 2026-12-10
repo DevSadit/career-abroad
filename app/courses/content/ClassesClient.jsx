@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { track } from "@/lib/analytics";
 import { useSearchParams } from "next/navigation";
 import { Mail, Download, PlayCircle, BookOpen, FileText, FileSpreadsheet, X, GraduationCap, ShieldX, ChevronDown, Presentation } from "lucide-react";
 
@@ -58,6 +59,7 @@ const ClassesClient = () => {
           try { localStorage.removeItem(STORAGE_KEY); } catch {}
           return;
         }
+        track("portal_access_attempt", { result: "success", page_path: window.location.pathname });
         setCourses(data.courses);
         setEmail(emailToVerify);
         const target = requestedCourse && data.courses.find((c) => c.id === requestedCourse);
@@ -66,6 +68,7 @@ const ClassesClient = () => {
         setStatus("idle");
         try { localStorage.setItem(STORAGE_KEY, emailToVerify); } catch {}
       } else {
+        track("portal_access_attempt", { result: "not_found", page_path: window.location.pathname });
         setStatus("error");
         try { localStorage.removeItem(STORAGE_KEY); } catch {}
       }
@@ -98,7 +101,7 @@ const ClassesClient = () => {
   // ── Denied phase ────────────────────────────────────────────────────────────
   if (phase === "denied") {
     return (
-      <div className="mt-10 sm:mt-16 flex flex-col items-center">
+      <div className="mt-2 flex flex-col items-center">
         <div className="w-full max-w-md rounded-3xl border border-red-100 bg-white shadow-md p-10 text-center">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-red-50 mb-5">
             <ShieldX className="w-7 h-7 text-red-500" />
@@ -125,7 +128,7 @@ const ClassesClient = () => {
   // ── Gate phase ──────────────────────────────────────────────────────────────
   if (phase === "gate") {
     return (
-      <div className="mt-6 sm:mt-10 flex flex-col items-center">
+      <div className="flex flex-col items-center">
 
         {/* Back link */}
         <div className="w-full max-w-md mb-6">

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { track } from "@/lib/analytics";
 import {
   AlertCircle,
   Clock,
@@ -189,7 +190,7 @@ export default function PaymentClient() {
 
                 {/* bKash */}
                 <button
-                  onClick={() => setActiveModal("bkash")}
+                  onClick={() => { track("payment_link_click", { method: "bkash" }); setActiveModal("bkash"); }}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-sm font-semibold cursor-pointer transition-opacity hover:opacity-80"
                   style={{ borderColor: "#e2136e44", color: "#e2136e", background: "#fdf2f8" }}
                 >
@@ -198,7 +199,7 @@ export default function PaymentClient() {
 
                 {/* Bank Transfer */}
                 <button
-                  onClick={() => setActiveModal("bank")}
+                  onClick={() => { track("payment_link_click", { method: "bank" }); setActiveModal("bank"); }}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gray-300 text-sm font-semibold text-gray-700 bg-gray-50 cursor-pointer transition-opacity hover:opacity-80"
                 >
                   🏦 NRBC Bank Transfer
@@ -223,6 +224,7 @@ export default function PaymentClient() {
                   href="https://wise.com/pay/me/mdshahnauzea"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => track("payment_link_click", { method: "wise" })}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-sm font-semibold transition-opacity hover:opacity-80"
                   style={{ borderColor: "#1FD14A33", color: "#16a34a", background: "#f0fdf4" }}
                 >
@@ -234,6 +236,7 @@ export default function PaymentClient() {
                   href="https://www.paypal.com/paypalme/ahsan7280"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => track("payment_link_click", { method: "paypal" })}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-sm font-semibold transition-opacity hover:opacity-80"
                   style={{ borderColor: "#00308733", color: "#003087", background: "#eff6ff" }}
                 >
