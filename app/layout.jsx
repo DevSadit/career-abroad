@@ -9,6 +9,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ClientComponents from "@/components/layout/ClientComponents";
 import Analytics from "@/components/layout/Analytics";
+import { TitleMarkDefs } from "@/components/ui/TitleMark";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -61,6 +62,9 @@ const notoSerifBengali = Noto_Serif_Bengali({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-bn",
+  // The face stays defined everywhere (MentorBOT renders Bangla on any page),
+  // but the ~187KB file is no longer preloaded — it downloads on first use.
+  preload: false,
 });
 
 export default function RootLayout({ children }) {
@@ -69,6 +73,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${parkinsans.variable} ${parkinsans.className} ${notoSerifBengali.variable} antialiased`}
       >
+        <TitleMarkDefs />
         <Navbar />
         <main className="pt-[var(--header-h)]">
           <ClientComponents>{children}</ClientComponents>

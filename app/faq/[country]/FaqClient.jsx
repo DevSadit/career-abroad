@@ -7,6 +7,7 @@ import { ChevronDown, Search, HelpCircle, FileText, Database, GraduationCap, Awa
 import RelatedServices from "@/components/sections/RelatedServices";
 import Link from "next/link";
 import VisaProcessSection from "@/app/faq/_components/VisaProcessSection";
+import TitleMark from "@/components/ui/TitleMark";
 import { track } from "@/lib/analytics";
 import site from "@/data/site.json";
 
@@ -82,7 +83,7 @@ export default function FaqClient({ countryName, flagSrc, faqData, processData }
           </h1>
 
           <div className="flex justify-center">
-            <Image src="/title.svg" alt="title" width={200} height={100} />
+            <TitleMark />
           </div>
         </div>
 
@@ -286,6 +287,7 @@ export default function FaqClient({ countryName, flagSrc, faqData, processData }
                             <img
                               src={r.thumbnail}
                               alt={r.label}
+                              loading="lazy"
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             />
                           )}

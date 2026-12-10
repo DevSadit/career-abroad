@@ -1,5 +1,5 @@
-import Image from "next/image";
 import React from "react";
+import TitleMark from "@/components/ui/TitleMark";
 
 const Title = ({ title, subtitle, as: Heading = "h2" }) => {
   return (
@@ -12,7 +12,7 @@ const Title = ({ title, subtitle, as: Heading = "h2" }) => {
       </Heading>
 
       <div className="flex justify-center items-center">
-        <Image src="/title.svg" alt="title" width={200} height={100} />
+        <TitleMark />
       </div>
     </div>
   );

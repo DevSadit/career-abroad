@@ -50,7 +50,7 @@ export default function ScholarshipsGrid({ scholarships }) {
                         className="h-10 w-auto flex items-center rounded-lg border border-gray-100 bg-white px-2 py-1 shadow-sm"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={logo} alt={s.name} className="h-8 w-auto object-contain" />
+                        <img src={logo} alt={s.name} loading="lazy" className="h-8 w-auto object-contain" />
                       </div>
                     ))
                   ) : (
