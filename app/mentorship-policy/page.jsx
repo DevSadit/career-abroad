@@ -3,9 +3,10 @@ import Link from "next/link";
 export const metadata = {
   title: "Mentorship Program Policy | Career Abroad Mentors",
   description: "Terms, eligibility, scope of guidance, fee structure, and participant obligations for the Career Abroad Mentorship Program 2026-27.",
+  alternates: { canonical: "https://www.ahsansuny.com/mentorship-policy" },
   openGraph: {
     title: "Mentorship Program Policy | Career Abroad Mentors",
-    url: "https://ahsansuny.com/mentorship-policy",
+    url: "https://www.ahsansuny.com/mentorship-policy",
     siteName: "Career Abroad Mentors",
   },
 };
@@ -51,7 +52,7 @@ function Row({ label, value }) {
 
 export default function MentorshipPolicyPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-[calc(100svh-var(--header-h))] bg-gray-50">
 
       {/* Hero header */}
       <div className="bg-white border-b border-gray-200">
@@ -290,7 +291,7 @@ export default function MentorshipPolicyPage() {
                   mentors.career.abroad26@gmail.com
                 </a>{" "}
                 or via{" "}
-                <a href="https://wa.me/34743093378" target="_blank" rel="noreferrer" className="underline underline-offset-2" style={{ color: "#25D366" }}>
+                <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#25D366" }}>
                   WhatsApp
                 </a>.
               </p>

@@ -25,17 +25,14 @@ const PremiumCard = () => {
 
         {/* Corner ribbon */}
         <div
-          className="absolute text-center font-extrabold whitespace-nowrap z-20"
+          className="absolute text-center font-extrabold whitespace-nowrap z-20
+          top-[18px] right-[-56px] w-[160px] text-[9px] py-1.5
+          sm:top-[36px] sm:right-[-48px] sm:w-[200px] sm:text-[11px] sm:py-2"
           style={{
-            top: "36px",
-            right: "-48px",
-            width: "200px",
             transform: "rotate(45deg)",
             background: "linear-gradient(to right, #FDE047, #EAB308)",
             color: "#1E2A78",
-            fontSize: "11px",
             letterSpacing: "0.14em",
-            padding: "8px 0",
             boxShadow: "0 4px 14px rgba(0,0,0,0.3)",
           }}
         >
@@ -43,7 +40,7 @@ const PremiumCard = () => {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 p-6 sm:p-10 md:p-14 text-center">
+        <div className="relative z-10 px-6 pb-6 pt-12 sm:p-10 md:p-14 text-center">
           <p
             className="uppercase tracking-[0.25em] sm:tracking-[0.35em]
         text-white/70 text-[10px] sm:text-xs mb-3 sm:mb-4"
@@ -51,19 +48,19 @@ const PremiumCard = () => {
             Most Popular Program
           </p>
 
-          <h1
+          <h2
             className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl
         font-extrabold text-white leading-tight"
           >
             Complete Mentorship Program
-          </h1>
+          </h2>
 
           <p
             className="mt-3 sm:mt-4 text-white/90
         text-sm sm:text-base md:text-lg
         max-w-xl md:max-w-2xl mx-auto"
           >
-            A premium, guidance program designed to guide you step-by-step,
+            A premium guidance program designed to guide you step-by-step
             towards your study abroad success.
           </p>
 
@@ -86,7 +83,7 @@ const PremiumCard = () => {
           bg-white/15 backdrop-blur-xl border border-white/25 shadow-lg
           text-white font-bold text-lg sm:text-xl"
             >
-              <Video size={24} /> 20 LIVE SESSIONS
+              <Video size={24} /> 20 Live Sessions
             </div>
             <div
               className="px-6 sm:px-8 flex items-center gap-2 py-3 sm:py-4 rounded-xl sm:rounded-2xl
@@ -95,7 +92,7 @@ const PremiumCard = () => {
             >
               {" "}
               <PlayCircle size={24} />
-              10 Recorded SESSIONS
+              10 Recorded Sessions
             </div>
           </div>
 

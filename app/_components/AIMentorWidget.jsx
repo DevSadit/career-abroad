@@ -16,19 +16,24 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import { FAQ_COUNTRIES } from "@/lib/faqCountries";
+
+const COUNTRY_LIST_TEXT = (() => {
+  const names = FAQ_COUNTRIES.map((c) => c.name);
+  return `${names.slice(0, -1).join(", ")}, or ${names[names.length - 1]}`;
+})();
 
 const INITIAL_MESSAGE = {
   id: "welcome",
   role: "assistant",
-  text: "Hey! I'm MentorBOT — your study-abroad guide. Ask me anything about applying to France, Italy, Belgium, Hungary, Estonia, Spain, Austria, or Norway. I'll do my best to help!",
+  text: `Hey! I'm MentorBOT — your study-abroad guide. Ask me anything about applying to ${COUNTRY_LIST_TEXT}. I'll do my best to help!`,
 };
 
 const BOOKING_LINK = "https://cal.com/ahsansuny2026/40min";
 // WhatsApp personal number removed — contact via email only
 const CONTACT_EMAIL = "mailto:mentors.career.abroad26@gmail.com";
-const COURSES_LINK = "/course-content";
-const QUICK_START_COUNTRY = "france";
-const STORAGE_KEY = "mentorbot-session-v1";
+const COURSES_LINK = "/courses";
+const STORAGE_KEY = "mentorbot-session-v2";
 const SOUND_PREF_KEY = "mentorbot-sound-enabled-v2";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7;
 const MAX_PERSISTED_MESSAGES = 20;
@@ -79,6 +84,41 @@ const PROMPT_SUGGESTIONS = {
     "What should I know about studying in Norway?",
     "How does Norway student visa process work?",
   ],
+  germany: [
+    "How do I apply for masters in Germany?",
+    "What is a blocked account for Germany?",
+    "Which scholarships are available in Germany?",
+  ],
+  netherlands: [
+    "How does the Netherlands application work?",
+    "What scholarships are available in the Netherlands?",
+    "What documents are needed for a Dutch student visa?",
+  ],
+  poland: [
+    "How do I apply for masters in Poland?",
+    "How much bank balance is needed for Poland?",
+    "How does the Poland student visa process work?",
+  ],
+  lithuania: [
+    "Is Lithuania affordable for international students?",
+    "What should I know about Lithuania application?",
+    "What documents are needed for Lithuania visa?",
+  ],
+  sweden: [
+    "When does Sweden application usually open?",
+    "What scholarships are available in Sweden?",
+    "How does the Sweden student visa work?",
+  ],
+  denmark: [
+    "How do I apply for masters in Denmark?",
+    "What should I know about studying in Denmark?",
+    "What documents are needed for Denmark visa?",
+  ],
+  finland: [
+    "How do I apply for masters in Finland?",
+    "What scholarships are available in Finland?",
+    "How does the Finland residence permit work?",
+  ],
 };
 
 function containsBangla(text) {
@@ -110,17 +150,17 @@ function normalizeScopeCountry(country, fallback = "all") {
 }
 
 function normalizeWidgetCountry(country) {
-  if (!country) return QUICK_START_COUNTRY;
+  if (!country) return "all";
 
   const normalized = country.toLowerCase();
 
-  return PROMPT_SUGGESTIONS[normalized] ? normalized : QUICK_START_COUNTRY;
+  return PROMPT_SUGGESTIONS[normalized] ? normalized : "all";
 }
 
 function getFaqHref(country) {
-  const normalizedCountry = country && country !== "all" ? country : QUICK_START_COUNTRY;
+  if (!country || country === "all") return "/faq";
 
-  return `/faq/${normalizedCountry}`;
+  return `/faq/${country}`;
 }
 
 function detectAnalyticsTopic(text) {
@@ -179,11 +219,12 @@ export default function AIMentorWidget() {
   const isOpenRef = useRef(isOpen);
   const lastAssistantMessageIdRef = useRef(INITIAL_MESSAGE.id);
   const replySoundReadyRef = useRef(false);
+  const questionCountryRef = useRef(null);
   const activeCountry = conversationCountry ?? pageCountry;
   const countryLabel = formatCountryLabel(activeCountry);
-  const quickStartCountryLabel = formatCountryLabel(QUICK_START_COUNTRY);
+  const quickStartCountryLabel = countryLabel;
   const promptSuggestions =
-    PROMPT_SUGGESTIONS[QUICK_START_COUNTRY] ?? PROMPT_SUGGESTIONS.all;
+    PROMPT_SUGGESTIONS[activeCountry] ?? PROMPT_SUGGESTIONS.all;
 
   const trackMentorbotEvent = useCallback((eventName, params = {}) => {
     if (typeof window === "undefined") return;
@@ -257,11 +298,14 @@ export default function AIMentorWidget() {
       }
 
       if (Array.isArray(parsedSession.messages) && parsedSession.messages.length) {
-        setMessages(parsedSession.messages);
-      }
+        // Always render the greeting fresh from current data — never from storage.
+        const restoredMessages = parsedSession.messages.filter(
+          (message) => message?.id !== INITIAL_MESSAGE.id,
+        );
 
-      if (typeof parsedSession.conversationCountry === "string") {
-        setConversationCountry(parsedSession.conversationCountry);
+        if (restoredMessages.length) {
+          setMessages([INITIAL_MESSAGE, ...restoredMessages]);
+        }
       }
     } catch {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -275,14 +319,23 @@ export default function AIMentorWidget() {
 
     if (pageCountry !== "all") {
       setConversationCountry(pageCountry);
+      return;
     }
+
+    // Non-FAQ pages default to all countries; a country the user's own
+    // question named (tracked in questionCountryRef) survives navigation.
+    setConversationCountry(questionCountryRef.current ?? "all");
   }, [hasRestoredSession, pageCountry]);
 
   useEffect(() => {
     if (!hasRestoredSession) return;
 
     try {
-      if (messages.length <= 1) {
+      const persistableMessages = messages.filter(
+        (message) => message.id !== INITIAL_MESSAGE.id,
+      );
+
+      if (!persistableMessages.length) {
         window.localStorage.removeItem(STORAGE_KEY);
         return;
       }
@@ -291,17 +344,22 @@ export default function AIMentorWidget() {
         STORAGE_KEY,
         JSON.stringify({
           savedAt: Date.now(),
-          conversationCountry: activeCountry,
-          messages: messages.slice(-MAX_PERSISTED_MESSAGES),
+          messages: persistableMessages.slice(-MAX_PERSISTED_MESSAGES),
         }),
       );
     } catch {
       // Ignore storage quota/private mode failures.
     }
-  }, [activeCountry, hasRestoredSession, messages]);
+  }, [hasRestoredSession, messages]);
 
   useEffect(() => {
     if (!messagesRef.current) return;
+
+    // Fresh session: keep the Quick Start suggestions in view on open.
+    if (isOpen && messages.length <= 1 && !isLoading) {
+      messagesRef.current.scrollTop = 0;
+      return;
+    }
 
     messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
   }, [isOpen, messages, isLoading]);
@@ -555,6 +613,11 @@ export default function AIMentorWidget() {
 
       if (data.activeCountry) {
         setConversationCountry(data.activeCountry);
+
+        // The question itself named a country (server detected one we didn't send).
+        if (data.activeCountry !== "all" && data.activeCountry !== searchCountry) {
+          questionCountryRef.current = data.activeCountry;
+        }
       }
 
       setMessages((current) => [
@@ -600,7 +663,10 @@ export default function AIMentorWidget() {
 
   const handleReplyShortcut = async (message, shortcutType) => {
     const shortcutCountry = getMessageShortcutCountry(message, activeCountry);
-    const shortcutCountryLabel = formatCountryLabel(shortcutCountry);
+    const shortcutCountryLabel =
+      shortcutCountry === "all"
+        ? "studying abroad"
+        : formatCountryLabel(shortcutCountry);
     const shortcutQuestions = {
       follow_up: message.sourceQuestion
         ? `Can you explain more about "${message.sourceQuestion}" for ${shortcutCountryLabel}?`
@@ -641,19 +707,19 @@ export default function AIMentorWidget() {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="relative h-20 w-20 rounded-full bg-linear-to-br from-[#1f2b80] via-[#364bc5] to-[#5b71e5] text-white shadow-[0_18px_50px_rgba(54,75,197,0.42)] transition-transform duration-300 hover:-translate-y-1"
+            className="relative h-12 w-12 sm:h-20 sm:w-20 rounded-full bg-linear-to-br from-[#1f2b80] via-[#364bc5] to-[#5b71e5] text-white shadow-[0_18px_50px_rgba(54,75,197,0.42)] transition-transform duration-300 hover:-translate-y-1"
             aria-label="Open MentorBOT"
           >
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
-              <Bot className="mb-1 h-5 w-5" />
-              <span className="text-[10px] font-semibold tracking-[0.12em]">
+              <Bot className="h-6 w-6 sm:mb-1 sm:h-5 sm:w-5" />
+              <span className="hidden sm:block text-[10px] font-semibold tracking-[0.12em]">
                 Mentor
               </span>
-              <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.28em]">
+              <span className="hidden sm:block mt-1 text-[11px] font-semibold uppercase tracking-[0.28em]">
                 BOT
               </span>
             </div>
-            <span className="absolute -right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#364bc5] shadow-md">
+            <span className="absolute -right-1 top-1 hidden sm:flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#364bc5] shadow-md">
               <Sparkles className="h-3 w-3" />
             </span>
           </button>
@@ -738,7 +804,8 @@ export default function AIMentorWidget() {
               <Link
                 href={BOOKING_LINK}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="Book a 1:1 session (opens in new tab)"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#364bc5] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2d3fb1]"
               >
                 Book
@@ -768,7 +835,7 @@ export default function AIMentorWidget() {
                     disabled={isLoading}
                     onClick={() =>
                       sendMessage(prompt, {
-                        country: QUICK_START_COUNTRY,
+                        country: activeCountry,
                         source: "quick_start",
                       })
                     }
@@ -784,9 +851,10 @@ export default function AIMentorWidget() {
               const isAssistant = message.role === "assistant";
               const answerIsBangla = containsBangla(message.text);
               const fallbackFaqHref = getFaqHref(message.activeCountry);
-              const fallbackCountryLabel = formatCountryLabel(
-                message.activeCountry ?? QUICK_START_COUNTRY,
-              );
+              const fallbackCountryLabel =
+                message.activeCountry && message.activeCountry !== "all"
+                  ? formatCountryLabel(message.activeCountry)
+                  : "Browse";
 
               return (
                 <div
@@ -892,7 +960,7 @@ export default function AIMentorWidget() {
                         <Link
                           href={COURSES_LINK}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 transition-colors hover:bg-slate-200"
                         >
                           Our Courses
@@ -917,7 +985,8 @@ export default function AIMentorWidget() {
                           <Link
                             href={BOOKING_LINK}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
+                            aria-label="Book a 1:1 session (opens in new tab)"
                             className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-[#364bc5] ring-1 ring-[#364bc5]/20 transition-colors hover:bg-[#364bc5]/6"
                           >
                             <CalendarDays className="h-4 w-4" />
@@ -933,7 +1002,7 @@ export default function AIMentorWidget() {
                           <Link
                             href={COURSES_LINK}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-700 ring-1 ring-slate-200 transition-colors hover:bg-slate-50"
                           >
                             <ArrowUpRight className="h-4 w-4" />

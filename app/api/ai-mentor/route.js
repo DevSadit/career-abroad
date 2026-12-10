@@ -3,7 +3,11 @@ import {
   hasGeminiConfig,
   selectFaqReplyWithGemini,
 } from "@/lib/geminiMentorbot";
-import { findFaqAnswer, retrieveFaqCandidates } from "@/lib/faqSearch";
+import {
+  findFaqAnswer,
+  getMoneyFallback,
+  retrieveFaqCandidates,
+} from "@/lib/faqSearch";
 
 export async function POST(request) {
   try {
@@ -56,7 +60,7 @@ export async function POST(request) {
           found: false,
           activeCountry: candidateSearch.activeCountry,
           reply:
-            "Hmm, I couldn’t find a clear answer for that. Try rephrasing your question — or check the full FAQ below for more detail.",
+            "Hmm, I couldn’t find a clear answer for that in our FAQ. Try rephrasing your question, check the full FAQ below — or book a 1:1 session with a mentor for a personalised answer.",
           suggestions: candidateSearch.suggestions,
         };
       }
@@ -81,11 +85,22 @@ export async function POST(request) {
           found: false,
           activeCountry: candidateSearch.activeCountry,
           reply:
-            "I’m not sure I have a good answer for that. Try asking in a different way, or check the full FAQ — it might be covered there.",
+            "I’m not sure I have a good answer for that in our FAQ. Try asking in a different way, check the full FAQ — or book a 1:1 session with a mentor for a personalised answer.",
           suggestions: candidateSearch.suggestions,
         };
       } else {
         result = findFaqAnswer(message, { country, history });
+      }
+    }
+
+    if (!result.found) {
+      const moneyFallback = getMoneyFallback(
+        message,
+        candidateSearch.activeCountry,
+      );
+
+      if (moneyFallback) {
+        result = moneyFallback;
       }
     }
 

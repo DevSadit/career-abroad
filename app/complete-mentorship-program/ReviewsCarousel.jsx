@@ -34,10 +34,11 @@ const NextIcon = () => (
   </svg>
 );
 
-const ArrowBtn = ({ onClick, children }) => (
+const ArrowBtn = ({ onClick, label, children }) => (
   <button
     onClick={onClick}
-    className="w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center hover:shadow-md hover:border-[#364bc5]/30 transition-all text-gray-600"
+    aria-label={label}
+    className="w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center hover:shadow-md hover:border-[#364bc5]/30 transition-all text-gray-600"
   >
     {children}
   </button>
@@ -117,7 +118,8 @@ export default function ReviewsCarousel() {
           {/* Desktop side arrows */}
           <button
             onClick={goPrev}
-            className="hidden sm:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center hover:shadow-md transition-shadow text-gray-600"
+            aria-label="Previous review"
+            className="hidden sm:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center hover:shadow-md transition-shadow text-gray-600"
           >
             <PrevIcon />
           </button>
@@ -136,7 +138,13 @@ export default function ReviewsCarousel() {
               }}
             >
               {items.map((r, i) => (
-                <div key={i} style={{ minWidth: `${slidePercent}%` }} className="sm:px-3 box-border">
+                <div
+                  key={i}
+                  style={{ minWidth: `${slidePercent}%` }}
+                  className="sm:px-3 box-border"
+                  aria-hidden={i >= total ? "true" : undefined}
+                  inert={i >= total ? true : undefined}
+                >
                   <div
                     className="flex flex-col rounded-2xl border bg-white p-4 sm:p-5"
                     style={{ borderColor: `${PRIMARY}22`, borderTop: `3px solid ${PRIMARY}` }}
@@ -180,7 +188,8 @@ export default function ReviewsCarousel() {
           {/* Desktop side arrow right */}
           <button
             onClick={goNext}
-            className="hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center hover:shadow-md transition-shadow text-gray-600"
+            aria-label="Next review"
+            className="hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm items-center justify-center hover:shadow-md transition-shadow text-gray-600"
           >
             <NextIcon />
           </button>
@@ -190,27 +199,33 @@ export default function ReviewsCarousel() {
         <div className="flex items-center justify-center gap-3 mt-5">
           {/* Arrows shown on mobile */}
           <span className="sm:hidden">
-            <ArrowBtn onClick={goPrev}><PrevIcon /></ArrowBtn>
+            <ArrowBtn onClick={goPrev} label="Previous review"><PrevIcon /></ArrowBtn>
           </span>
 
           {/* Dots */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center">
             {reviews.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className="rounded-full transition-all duration-300"
-                style={{
-                  width: dotActive === i ? "24px" : "8px",
-                  height: "8px",
-                  backgroundColor: dotActive === i ? PRIMARY : "#d1d5db",
-                }}
-              />
+                aria-label={`Go to review ${i + 1}`}
+                aria-current={dotActive === i ? "true" : undefined}
+                className="flex items-center justify-center min-w-11 min-h-11"
+              >
+                <span
+                  className="rounded-full transition-all duration-300"
+                  style={{
+                    width: dotActive === i ? "24px" : "8px",
+                    height: "8px",
+                    backgroundColor: dotActive === i ? PRIMARY : "#d1d5db",
+                  }}
+                />
+              </button>
             ))}
           </div>
 
           <span className="sm:hidden">
-            <ArrowBtn onClick={goNext}><NextIcon /></ArrowBtn>
+            <ArrowBtn onClick={goNext} label="Next review"><NextIcon /></ArrowBtn>
           </span>
         </div>
       </div>

@@ -126,7 +126,7 @@ export default function PaymentClient() {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50 py-10 md:py-14">
+      <div className="min-h-[calc(100svh-var(--header-h))] bg-gray-50 pt-6 sm:pt-8 lg:pt-10 pb-12 md:pb-16">
         <div className="max-w-2xl mx-auto px-4 sm:px-6">
 
           {/* Page heading */}
@@ -222,7 +222,7 @@ export default function PaymentClient() {
                 <a
                   href="https://wise.com/pay/me/mdshahnauzea"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-sm font-semibold transition-opacity hover:opacity-80"
                   style={{ borderColor: "#1FD14A33", color: "#16a34a", background: "#f0fdf4" }}
                 >
@@ -233,7 +233,7 @@ export default function PaymentClient() {
                 <a
                   href="https://www.paypal.com/paypalme/ahsan7280"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border text-sm font-semibold transition-opacity hover:opacity-80"
                   style={{ borderColor: "#00308733", color: "#003087", background: "#eff6ff" }}
                 >
@@ -263,7 +263,7 @@ export default function PaymentClient() {
             <a
               href="https://wa.me/34743093378"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white"
               style={{ backgroundColor: "#25D366" }}
             >

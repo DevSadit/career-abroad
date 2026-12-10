@@ -177,7 +177,7 @@ const ClassesClient = () => {
                 <p className="text-xs text-red-600 font-medium">Email not found in enrolled students.</p>
                 <p className="text-xs text-red-400 mt-0.5">
                   Contact us on{" "}
-                  <a href="https://wa.me/34743093378" target="_blank" rel="noreferrer" className="underline" style={{ color: "#25D366" }}>WhatsApp</a>
+                  <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "#25D366" }}>WhatsApp</a>
                   {" "}or{" "}
                   <a href="mailto:mentors.career.abroad26@gmail.com" className="underline text-red-500">email</a>
                   {" "}if you believe this is a mistake.

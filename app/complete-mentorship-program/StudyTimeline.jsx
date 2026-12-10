@@ -36,7 +36,12 @@ const pct  = (col)    => `${((col - 1) / N) * 100}%`;
 const span = (s, e)   => `${((e - s + 1) / N) * 100}%`;
 
 export default function StudyTimeline() {
-  const [month, setMonth] = useState(() => typeof window !== "undefined" ? new Date().getMonth() + 1 : null);
+  // Start null on both server and client, then set after mount — avoids a hydration mismatch
+  const [month, setMonth] = useState(null);
+
+  useEffect(() => {
+    setMonth(new Date().getMonth() + 1);
+  }, []);
 
   const totalH = ROWS.length * ROW_H;
 

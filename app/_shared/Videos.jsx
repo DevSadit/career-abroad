@@ -85,7 +85,7 @@ const Videos = ({
               <a
                 href={toWatchUrl(v.url)}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="block w-full rounded-2xl px-4 py-3 text-center text-sm font-semibold text-white"
                 style={{ backgroundColor: primary }}
               >

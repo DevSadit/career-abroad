@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageShell from "@/app/_shared/PageShell";
 import { Tag } from "lucide-react";
 import Title from "@/app/_shared/Title";
 import ScholarshipsGrid from "./ScholarshipsGrid";
@@ -226,11 +227,12 @@ export const metadata = {
     title: "Scholarship Packages | Career Abroad Mentors",
   
     description: "Expert-guided support for Erasmus Mundus, SI, Eiffel, Stipendium Hungaricum, Italian Govt, MEXT, GKS and more.",
-    url: "https://ahsansuny.com/scholarships",
+    url: "https://www.ahsansuny.com/scholarships",
     siteName: "Career Abroad Mentors",
-    images: [{ url: "https://ahsansuny.com/unnamed.png", width: 800, height: 800, alt: "Career Abroad Mentors" }],
+    images: [{ url: "https://www.ahsansuny.com/unnamed.png", width: 800, height: 800, alt: "Career Abroad Mentors" }],
     type: "website",
   },
+  alternates: { canonical: "https://www.ahsansuny.com/scholarships" },
   twitter: {
     card: "summary",
     title: "Scholarship Packages | Career Abroad Mentors",
@@ -240,11 +242,11 @@ export const metadata = {
 
 export default function ScholarshipsPage() {
   return (
-    <section className="min-h-screen py-12 md:py-16 lg:py-20 bg-white">
+    <PageShell className="bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── Heading ── */}
-        <Title title="Scholarships" subtitle="Scholarship Application Packages" />
+        <Title as="h1" title="Scholarships" subtitle="Scholarship Application Packages" />
 
         {/* ── Intro note ── */}
         <p className="text-center text-sm text-gray-500 max-w-2xl mx-auto -mt-4 mb-10">
@@ -285,7 +287,7 @@ export default function ScholarshipsPage() {
                 1:1 পেইড সেশন
               </Link>{" "}
               বুক করুন। আমাদের অফিশিয়াল{" "}
-              <a href="https://wa.me/34743093378" target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
+              <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in new tab)" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
                 WhatsApp
               </a>{" "}
               নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
@@ -333,6 +335,6 @@ export default function ScholarshipsPage() {
         <RelatedServices exclude="/scholarships" />
 
       </div>
-    </section>
+    </PageShell>
   );
 }

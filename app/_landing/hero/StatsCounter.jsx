@@ -8,20 +8,24 @@ const stats = [
 ];
 
 function useCountUp(target, duration = 1800, start = false) {
-  const [count, setCount] = useState(0);
+  // Final value on first paint so server HTML never shows 0 or partial numbers
+  const [count, setCount] = useState(target);
   useEffect(() => {
     if (!start) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let startTime = null;
+    let raf;
     const step = (timestamp) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / duration, 1);
       // ease-out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(Math.floor(eased * target));
-      if (progress < 1) requestAnimationFrame(step);
+      if (progress < 1) raf = requestAnimationFrame(step);
       else setCount(target);
     };
-    requestAnimationFrame(step);
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
   }, [start, target, duration]);
   return count;
 }

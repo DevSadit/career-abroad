@@ -8,18 +8,18 @@ const Hero = () => {
   const features = [
     { text: "Best Mentors Guidance" },
     { text: "Trusted by Students" },
-    { text: "Realistic Informations" },
+    { text: "Realistic Information" },
     { text: "Live One on One Classes" },
   ];
   return (
     <section
       id="/"
-      className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 md:pt-14"
+      className="lg:min-h-[calc(100svh-var(--header-h))] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-8 lg:py-4 overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto w-full">
         <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-          {/* Right Side - Image (appears first on mobile) */}
-          <div className="flex-1 w-full max-w-md lg:max-w-lg order-1 lg:order-2">
+          {/* Right Side - Image (appears below content on mobile) */}
+          <div className="flex-1 w-full max-w-md lg:max-w-lg order-2 lg:order-2">
             <div className="relative">
               {/* Soft background glow */}
               <div className="absolute "></div>
@@ -34,7 +34,7 @@ const Hero = () => {
                   width={600}
                   height={700}
                   alt="Students studying abroad"
-                  className="w-full rounded-xl h-auto"
+                  className="w-full h-auto rounded-xl lg:w-auto lg:max-h-[58svh] lg:mx-auto"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   priority
                 />
@@ -44,11 +44,16 @@ const Hero = () => {
               <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-indigo-200 rounded-full blur-2xl opacity-30"></div>
               <div className="absolute -top-6 -left-6 w-32 h-32 bg-purple-200 rounded-full blur-2xl opacity-30"></div>
             </div>
+
+            {/* Slogan below photo */}
+            <p className="mt-8 lg:mt-[clamp(1rem,2.5svh,2rem)] text-center text-base sm:text-lg italic font-medium" style={{ color: "#364bc5" }}>
+              &ldquo;An Expert Mentor&rsquo;s session can change your future.&rdquo;
+            </p>
           </div>
 
-          {/* Left Side - Content (appears second on mobile) */}
-          <div className="flex-1 space-y-6 text-center lg:text-left order-2 lg:order-1">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+          {/* Left Side - Content (appears first on mobile) */}
+          <div className="flex-1 space-y-6 lg:space-y-[clamp(0.75rem,1.8svh,1.5rem)] text-center lg:text-left order-1 lg:order-1">
+            <h1 className="text-4xl sm:text-5xl lg:text-[clamp(2.25rem,6.5svh,3.75rem)] font-bold text-gray-900 leading-tight">
               <span className="text-[#364bc5] bg-clip-text">Career Abroad</span>{" "}
               Mentors
             </h1>
@@ -63,7 +68,7 @@ const Hero = () => {
             </p>
 
             {/* features */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 lg:gap-5 py-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 lg:gap-[clamp(0.625rem,1.2svh,1.25rem)] py-4 lg:py-[clamp(0.25rem,1svh,1rem)]">
               {features.map((feature, index) => (
                 <div key={index} className="flex items-start gap-2 md:gap-3">
                   <div className="shrink-0 mt-1">
@@ -79,7 +84,7 @@ const Hero = () => {
             </div>
 
             {/* btn */}
-            <div className="pt-4 md:pt-6 flex flex-col md:flex-row justify-between items-center">
+            <div className="pt-4 md:pt-6 lg:pt-[clamp(0.5rem,1.5svh,1.5rem)] flex flex-col md:flex-row justify-between items-center">
               <div className="grid grid-cols-2 gap-2.5 w-full md:w-auto">
                 <Link
                   href={"/complete-mentorship-program"}

@@ -76,7 +76,7 @@ export default function SessionInfoBanner() {
             <a
               href="https://wise.com/pay/me/mdshahnauzea"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm font-medium transition-opacity hover:opacity-80"
               style={{ borderColor: "#1FD14A33", color: "#16a34a", background: "#f0fdf4" }}
             >
@@ -87,7 +87,7 @@ export default function SessionInfoBanner() {
             <a
               href="https://www.paypal.com/paypalme/ahsan7280"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm font-medium transition-opacity hover:opacity-80"
               style={{ borderColor: "#00308733", color: "#003087", background: "#eff6ff" }}
             >
@@ -141,7 +141,7 @@ export default function SessionInfoBanner() {
               <a
                 href="https://wa.me/34743093378"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-white"
                 style={{ backgroundColor: "#25D366" }}
               >

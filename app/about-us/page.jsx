@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageShell from "@/app/_shared/PageShell";
 import Image from "next/image";
 import React from "react";
 
@@ -8,11 +9,12 @@ export const metadata = {
   openGraph: {
     title: "About Us | Career Abroad Mentors",
     description: "Learn about Career Abroad Mentors — founded by Ahsan Suny, a PhD researcher at ICIQ Spain, to guide Bangladeshi students through higher education in Europe.",
-    url: "https://ahsansuny.com/about-us",
+    url: "https://www.ahsansuny.com/about-us",
     siteName: "Career Abroad Mentors",
-    images: [{ url: "https://ahsansuny.com/unnamed.png", width: 800, height: 800, alt: "Career Abroad Mentors" }],
+    images: [{ url: "https://www.ahsansuny.com/unnamed.png", width: 800, height: 800, alt: "Career Abroad Mentors" }],
     type: "website",
   },
+  alternates: { canonical: "https://www.ahsansuny.com/about-us" },
   twitter: {
     card: "summary",
     title: "About Us | Career Abroad Mentors",
@@ -25,7 +27,7 @@ const Page = () => {
   const primary = "#364bc5";
 
   return (
-    <section className="min-h-screen bg-white py-10 sm:py-12 md:py-16">
+    <PageShell className="bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* HERO */}
         <div className="rounded-3xl bg-white overflow-hidden">
@@ -220,7 +222,7 @@ const Page = () => {
                 <a
                   href="https://info.ahsansuny.com"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="w-48 sm:w-56 flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white transition-transform hover:-translate-y-0.5"
                   style={{ backgroundColor: primary }}
                 >
@@ -241,7 +243,7 @@ const Page = () => {
                       key={link.label}
                       href={link.href}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="rounded-full border px-3 py-1 text-xs font-medium transition-colors hover:bg-[#364bc5] hover:text-white hover:border-[#364bc5]"
                       style={{ borderColor: `${primary}44`, color: primary }}
                     >
@@ -272,7 +274,7 @@ const Page = () => {
 
                 <p>
                   Ahsan has delivered <span className="font-semibold text-gray-900">8+ successful projects</span> for startups, research institutes, and multinational companies across Bangladesh, France, and Spain. His peer-reviewed journal articles and conference papers are indexed on his{" "}
-                  <a href="https://scholar.google.com/citations?user=_7HPSf4AAAAJ&hl=en&oi=ao" target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2" style={{ color: primary }}>Google Scholar</a>. He is committed to empowering the next generation of Bangladeshi students to achieve their own international academic and career milestones.
+                  <a href="https://scholar.google.com/citations?user=_7HPSf4AAAAJ&hl=en&oi=ao" target="_blank" rel="noopener noreferrer" className="font-medium underline underline-offset-2" style={{ color: primary }}>Google Scholar</a>. He is committed to empowering the next generation of Bangladeshi students to achieve their own international academic and career milestones.
                 </p>
 
               </div>
@@ -299,7 +301,7 @@ const Page = () => {
               1:1 পেইড সেশন
             </Link>{" "}
             বুক করুন। আমাদের অফিশিয়াল{" "}
-            <a href="https://wa.me/34743093378" target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
+            <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
               WhatsApp
             </a>{" "}
             নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
@@ -337,7 +339,7 @@ const Page = () => {
           </div>
         </div>
       </div>
-    </section>
+    </PageShell>
   );
 };
 

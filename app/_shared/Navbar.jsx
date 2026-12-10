@@ -12,8 +12,8 @@ const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Scholarships", href: "/scholarships" },
   {
-    name: "Faq",
-    href: "faq",
+    name: "FAQ",
+    href: "/faq",
     dropdown: [
       { name: "France", href: "/faq/france" },
       { name: "Germany", href: "/faq/germany" },
@@ -139,7 +139,7 @@ const Navbar = () => {
         <div className="flex items-center md:hidden">
           <Link
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             href={contactUrl}
             className="mr-3 bg-[#364bc5] px-3 py-1.5 rounded text-sm text-white transition-transform duration-300 hover:shadow-md"
           >
@@ -217,28 +217,59 @@ const Navbar = () => {
                     setOpenDesktopDropdown(null);
                   }
                 }}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isDesktopOpen}
-                  className="text-black relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-black after:transition-all after:duration-300 hover:after:w-full"
-                  onClick={() =>
-                    setOpenDesktopDropdown((current) =>
-                      current === link.name ? null : link.name,
-                    )
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    setOpenDesktopDropdown(null);
+                    event.currentTarget.querySelector("a, button")?.focus();
                   }
-                >
-                  {link.name}
-                </button>
+                }}
+              >
+                <span className="inline-flex items-center gap-1">
+                  <Link
+                    href={link.href}
+                    className="text-black relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-black after:transition-all after:duration-300 hover:after:w-full"
+                  >
+                    {link.name}
+                  </Link>
+                  <button
+                    type="button"
+                    aria-expanded={isDesktopOpen}
+                    aria-label={`Open ${link.name} countries menu`}
+                    className="p-1 text-black"
+                    onClick={() =>
+                      setOpenDesktopDropdown((current) =>
+                        current === link.name ? null : link.name,
+                      )
+                    }
+                  >
+                    <svg
+                      className={`h-3.5 w-3.5 transition-transform ${isDesktopOpen ? "rotate-180" : ""}`}
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </span>
 
                 <div
-                  className={`absolute left-0 top-full transition-all duration-200 ${
+                  className={`absolute right-0 top-full transition-all duration-200 ${
                     isDesktopOpen
                       ? "visible translate-y-0 opacity-100"
                       : "invisible -translate-y-1 opacity-0 pointer-events-none"
                   }`}
                 >
-                  <div className="rounded-xl border border-gray-200 bg-white shadow-lg p-2 mt-3 w-72">
+                  <div className="rounded-xl border border-gray-200 bg-white shadow-lg p-2 mt-3 w-72 max-w-[calc(100vw-2rem)]">
+                    <Link
+                      href="/faq"
+                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#364bc5] hover:bg-gray-100 transition-colors"
+                      onClick={() => setOpenDesktopDropdown(null)}
+                    >
+                      All countries →
+                    </Link>
                     <div className="grid grid-cols-2 gap-0.5">
                       {link.dropdown.map((item) => (
                         <Link
@@ -259,7 +290,7 @@ const Navbar = () => {
 
           <Link
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             href={contactUrl}
             className="bg-[#364bc5] px-4 py-2 rounded text-xl text-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
           >
@@ -349,6 +380,16 @@ const Navbar = () => {
                   }`}
                 >
                   <div className="rounded-xl border border-gray-200 bg-white shadow-sm p-2">
+                    <Link
+                      href="/faq"
+                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#364bc5] hover:bg-gray-100 transition-colors"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setOpenMobileDropdown(null);
+                      }}
+                    >
+                      All countries →
+                    </Link>
                     {link.dropdown.map((item) => (
                       <Link
                         key={item.name}

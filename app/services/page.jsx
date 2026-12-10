@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PageShell from "@/app/_shared/PageShell";
 import Link from "next/link";
 import RelatedServices from "@/app/_shared/RelatedServices";
 import StudentPortalBanner from "@/app/courses/_components/StudentPortalBanner";
@@ -277,11 +278,12 @@ export const metadata = {
   openGraph: {
     title: "Services & Packages for Europe Study | Career Abroad Mentors",
     description: "Complete study consultancy from €800 — university application, SOP, visa guidance and settlement support. Standard, Nordic and Customised packages for Europe.",
-    url: "https://ahsansuny.com/services",
+    url: "https://www.ahsansuny.com/services",
     siteName: "Career Abroad Mentors",
-    images: [{ url: "https://ahsansuny.com/unnamed.png", width: 800, height: 800, alt: "Career Abroad Mentors" }],
+    images: [{ url: "https://www.ahsansuny.com/unnamed.png", width: 800, height: 800, alt: "Career Abroad Mentors" }],
     type: "website",
   },
+  alternates: { canonical: "https://www.ahsansuny.com/services" },
   twitter: {
     card: "summary",
     title: "Services & Packages for Europe Study | Career Abroad Mentors",
@@ -291,7 +293,7 @@ export const metadata = {
 
 export default function ServicesPage() {
   return (
-    <section className="min-h-screen py-12 md:py-16 lg:py-20 bg-white">
+    <PageShell className="bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── Hero ── */}
@@ -331,7 +333,7 @@ export default function ServicesPage() {
                       1:1 পেইড সেশন
                     </Link>{" "}
                     বুক করুন। আমাদের অফিশিয়াল{" "}
-                    <a href="https://wa.me/34743093378" target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
+                    <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
                       WhatsApp
                     </a>{" "}
                     নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
@@ -840,6 +842,6 @@ export default function ServicesPage() {
         <RelatedServices exclude="/services" />
 
       </div>
-    </section>
+    </PageShell>
   );
 }

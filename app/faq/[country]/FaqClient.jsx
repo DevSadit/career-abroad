@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import PageShell from "@/app/_shared/PageShell";
 import React, { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Search, HelpCircle, FileText, Database, GraduationCap, Award, ExternalLink } from "lucide-react";
 import RelatedServices from "@/app/_shared/RelatedServices";
@@ -50,7 +51,7 @@ export default function FaqClient({ countryName, flagSrc, faqData, processData }
   }, [faqData, searchTerm]);
 
   return (
-    <section className="min-h-screen px-4 sm:px-6 lg:px-8 pt-16 md:pt-14 pb-20">
+    <PageShell className="px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto w-full">
         {/* Head text */}
         <div className="space-y-2 text-center md:space-y-4 mb-12">
@@ -65,9 +66,9 @@ export default function FaqClient({ countryName, flagSrc, faqData, processData }
             />
           </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
             Frequently Asked Questions (FAQs)
-          </h2>
+          </h1>
 
           <div className="flex justify-center">
             <Image src="/title.svg" alt="title" width={200} height={100} />
@@ -264,7 +265,7 @@ export default function FaqClient({ countryName, flagSrc, faqData, processData }
                         key={i}
                         href={r.url}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="group col-span-1 sm:col-span-2 flex items-center gap-4 rounded-2xl border border-red-100 bg-red-50 overflow-hidden transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 hover:border-red-300"
                       >
                         {/* Thumbnail */}
@@ -318,7 +319,7 @@ export default function FaqClient({ countryName, flagSrc, faqData, processData }
                       key={i}
                       href={r.url}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="group flex items-center gap-4 rounded-2xl border p-4 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5"
                       style={{ borderColor: `${color}22`, backgroundColor: `${color}06` }}
                     >
@@ -365,6 +366,6 @@ export default function FaqClient({ countryName, flagSrc, faqData, processData }
           </div>
         </div>
       </div>
-    </section>
+    </PageShell>
   );
 }

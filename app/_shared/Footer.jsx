@@ -34,7 +34,7 @@ const Footer = () => {
       href: "https://www.facebook.com/CareerAbroadMentors",
     },
     {
-      name: "Youtube",
+      name: "YouTube",
       icon: FaYoutube,
       href: "https://www.youtube.com/@AhsanSuny",
     },
@@ -49,7 +49,7 @@ const Footer = () => {
       href: "https://t.me/+XqNJTqNTww04YTRk",
     },
     {
-      name: "Whatsapp",
+      name: "WhatsApp",
       icon: FaWhatsapp,
       href: "https://wa.me/34743093378",
     },
@@ -131,7 +131,7 @@ const Footer = () => {
             <Link
               href="https://language.ahsansuny.com/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="group mt-5 inline-flex max-w-full rounded-2xl border border-emerald-100 bg-emerald-50/70 px-4 py-2.5 transition-colors duration-200 hover:border-emerald-200 hover:bg-emerald-50"
             >
               <div className="flex items-center gap-2.5">
@@ -163,7 +163,9 @@ const Footer = () => {
                 <li key={social.name}>
                   <Link
                     target="_blank"
+                    rel="noopener noreferrer"
                     href={social.href}
+                    aria-label={`${social.name} (opens in new tab)`}
                     className="group flex items-center space-x-3 text-gray-600 transition-colors duration-200 hover:text-gray-900"
                   >
                     <social.icon
@@ -178,7 +180,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-200 pt-2">
+        <div className="border-t border-gray-200 pt-2 pb-20 sm:pb-0">
           <p className="text-center text-sm text-gray-600">
             Copyright &copy; 2026
           </p>

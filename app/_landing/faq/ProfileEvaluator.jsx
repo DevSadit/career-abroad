@@ -1,12 +1,14 @@
 "use client";
 import React, { useState, useMemo, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Target, ChevronRight, Calendar, CheckCircle2, AlertTriangle, Wallet, GraduationCap, BookOpen } from "lucide-react";
 
 const primary = "#364bc5";
 
 const COUNTRIES = [
   {
-    id: "france", name: "France", flag: "🇫🇷",
+    id: "france", name: "France", flag: "fr",
     tuitionOrig: "€4,000–6,000/yr",
     fundType: "show", fundOrig: "€14,000–16,000", fundCurrency: "EUR", fundAmount: 15000,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.0,
@@ -15,7 +17,7 @@ const COUNTRIES = [
     scholarshipCgpa: 3.5, scholarshipPubs: 1, scholarshipWorkExp: 0,
   },
   {
-    id: "italy", name: "Italy", flag: "🇮🇹",
+    id: "italy", name: "Italy", flag: "it",
     tuitionOrig: "€300–4,000/yr",
     fundType: "show", fundOrig: "€12,000–14,000", fundCurrency: "EUR", fundAmount: 13000,
     minCgpa: 3.0, cgpaFlexible: true, minIelts: 6.0,
@@ -24,7 +26,7 @@ const COUNTRIES = [
     scholarshipCgpa: 3.5, scholarshipPubs: 1, scholarshipWorkExp: 0, dsuForAll: true,
   },
   {
-    id: "belgium", name: "Belgium", flag: "🇧🇪",
+    id: "belgium", name: "Belgium", flag: "be",
     tuitionOrig: "€1,200–7,000/yr",
     fundType: "block", fundOrig: "€14,000/yr", fundCurrency: "EUR", fundAmount: 14000,
     minCgpa: 3.3, cgpaFlexible: false, minIelts: 6.5,
@@ -33,7 +35,7 @@ const COUNTRIES = [
     scholarshipCgpa: 3.5, scholarshipPubs: 1, scholarshipWorkExp: 0,
   },
   {
-    id: "spain", name: "Spain", flag: "🇪🇸",
+    id: "spain", name: "Spain", flag: "es",
     tuitionOrig: "€3,000–7,000/yr",
     fundType: "show", fundOrig: "€13,000–15,000", fundCurrency: "EUR", fundAmount: 14000,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.0,
@@ -42,7 +44,7 @@ const COUNTRIES = [
     scholarshipCgpa: 3.5, scholarshipPubs: 1, scholarshipWorkExp: 0,
   },
   {
-    id: "hungary", name: "Hungary", flag: "🇭🇺",
+    id: "hungary", name: "Hungary", flag: "hu",
     tuitionOrig: "€1,500–8,000/yr",
     fundType: "show", fundOrig: "€600/mo + tuition", fundCurrency: "EUR", fundAmount: 12000,
     minCgpa: 3.0, cgpaFlexible: true, minIelts: 6.0,
@@ -51,7 +53,7 @@ const COUNTRIES = [
     scholarshipCgpa: 3.5, scholarshipPubs: 1, scholarshipWorkExp: 0, scholarshipMinIelts: 6.5,
   },
   {
-    id: "germany", name: "Germany", flag: "🇩🇪",
+    id: "germany", name: "Germany", flag: "de",
     tuitionOrig: "FREE (0 tuition!)",
     fundType: "block", fundOrig: "€12,000/yr", fundCurrency: "EUR", fundAmount: 12000,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.0,
@@ -60,7 +62,7 @@ const COUNTRIES = [
     scholarshipCgpa: 3.0, scholarshipPubs: 0, scholarshipWorkExp: 2,
   },
   {
-    id: "norway", name: "Norway", flag: "🇳🇴",
+    id: "norway", name: "Norway", flag: "no",
     tuitionOrig: "৳9–30 lac/yr",
     fundType: "block", fundOrig: "৳22,15,000/yr", fundCurrency: "BDT", fundAmount: 2215000,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.5,
@@ -68,7 +70,7 @@ const COUNTRIES = [
     hasScholarship: false, scholarships: [],
   },
   {
-    id: "netherlands", name: "Netherlands", flag: "🇳🇱",
+    id: "netherlands", name: "Netherlands", flag: "nl",
     tuitionOrig: "€10,000–30,000/yr",
     fundType: "show", fundOrig: "৳20–25 lac + tuition", fundCurrency: "BDT", fundAmount: 2000000,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.0,
@@ -76,7 +78,7 @@ const COUNTRIES = [
     hasScholarship: false, scholarships: [],
   },
   {
-    id: "sweden", name: "Sweden", flag: "🇸🇪",
+    id: "sweden", name: "Sweden", flag: "se",
     tuitionOrig: "€12,000–25,000/yr",
     fundType: "show", fundOrig: "৳16–20 lac + tuition", fundCurrency: "BDT", fundAmount: 1600000,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.0,
@@ -85,7 +87,7 @@ const COUNTRIES = [
     scholarshipCgpa: 3.5, scholarshipPubs: 0, scholarshipWorkExp: 2,
   },
   {
-    id: "estonia", name: "Estonia", flag: "🇪🇪",
+    id: "estonia", name: "Estonia", flag: "ee",
     tuitionOrig: "€4,000–8,000/yr",
     fundType: "show", fundOrig: "€700/mo + tuition (1yr)", fundCurrency: "EUR", fundAmount: 14000,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.0,
@@ -93,7 +95,7 @@ const COUNTRIES = [
     hasScholarship: false, scholarships: [],
   },
   {
-    id: "austria", name: "Austria", flag: "🇦🇹",
+    id: "austria", name: "Austria", flag: "at",
     tuitionOrig: "Section 1 unis only",
     fundType: "show", fundOrig: "৳25–30 lac (6 months)", fundCurrency: "BDT", fundAmount: 2500000,
     minCgpa: 3.5, cgpaFlexible: false, minIelts: 6.5,
@@ -101,7 +103,7 @@ const COUNTRIES = [
     hasScholarship: false, scholarships: [],
   },
   {
-    id: "poland", name: "Poland", flag: "🇵🇱",
+    id: "poland", name: "Poland", flag: "pl",
     tuitionOrig: "€500–6,000/yr",
     fundType: "show", fundOrig: "10,912 PLN + tuition", fundCurrency: "PLN", fundAmount: 10912,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.0,
@@ -109,7 +111,7 @@ const COUNTRIES = [
     hasScholarship: false, scholarships: [],
   },
   {
-    id: "lithuania", name: "Lithuania", flag: "🇱🇹",
+    id: "lithuania", name: "Lithuania", flag: "lt",
     tuitionOrig: "€1,500–6,000/yr",
     fundType: "show", fundOrig: "€10,000 + tuition", fundCurrency: "EUR", fundAmount: 10000,
     minCgpa: 3.0, cgpaFlexible: true, minIelts: 6.0,
@@ -117,7 +119,7 @@ const COUNTRIES = [
     hasScholarship: false, scholarships: [],
   },
   {
-    id: "denmark", name: "Denmark", flag: "🇩🇰",
+    id: "denmark", name: "Denmark", flag: "dk",
     tuitionOrig: "€10,000–15,000/yr",
     fundType: "show", fundOrig: "৳16–20 lac + tuition", fundCurrency: "BDT", fundAmount: 1600000,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.0,
@@ -125,7 +127,7 @@ const COUNTRIES = [
     hasScholarship: false, scholarships: [],
   },
   {
-    id: "finland", name: "Finland", flag: "🇫🇮",
+    id: "finland", name: "Finland", flag: "fi",
     tuitionOrig: "€12,000–20,000/yr",
     fundType: "show", fundOrig: "৳15–20 lac + tuition", fundCurrency: "BDT", fundAmount: 1500000,
     minCgpa: 3.0, cgpaFlexible: false, minIelts: 6.0,
@@ -138,7 +140,7 @@ const COUNTRIES = [
 // minPct = minimum combined SSC+HSC percentage required
 const BACHELOR_COUNTRIES = [
   {
-    id: "italy", name: "Italy", flag: "🇮🇹",
+    id: "italy", name: "Italy", flag: "it",
     tuitionOrig: "€400–600/yr",
     fundType: "show", fundOrig: "€12,000–14,000", fundCurrency: "EUR", fundAmount: 13000,
     minPct: 80, minIelts: 6.0,
@@ -147,7 +149,7 @@ const BACHELOR_COUNTRIES = [
     hasScholarship: true, scholarshipName: "DSU", scholarshipForAll: true,
   },
   {
-    id: "belgium", name: "Belgium", flag: "🇧🇪",
+    id: "belgium", name: "Belgium", flag: "be",
     tuitionOrig: "€6,000–8,000/yr",
     fundType: "block", fundOrig: "€14,000/yr", fundCurrency: "EUR", fundAmount: 14000,
     minPct: 80, minIelts: 6.5,
@@ -155,7 +157,7 @@ const BACHELOR_COUNTRIES = [
     spouseAllowed: true, childAllowed: false, visaCities: ["Dhaka"],
   },
   {
-    id: "estonia", name: "Estonia", flag: "🇪🇪",
+    id: "estonia", name: "Estonia", flag: "ee",
     tuitionOrig: "€5,000–8,000/yr",
     fundType: "show", fundOrig: "€700/mo + tuition (1yr)", fundCurrency: "EUR", fundAmount: 14000,
     minPct: 60, minIelts: 6.0,
@@ -163,7 +165,7 @@ const BACHELOR_COUNTRIES = [
     spouseAllowed: true, childAllowed: true, visaCities: ["India", "China", "Singapore"],
   },
   {
-    id: "hungary", name: "Hungary", flag: "🇭🇺",
+    id: "hungary", name: "Hungary", flag: "hu",
     tuitionOrig: "€4,600–9,400/yr",
     fundType: "show", fundOrig: "€600/mo + tuition", fundCurrency: "EUR", fundAmount: 12000,
     minPct: 60, minIelts: 5.5,
@@ -172,7 +174,7 @@ const BACHELOR_COUNTRIES = [
     hasScholarship: true, scholarshipName: "Stipendium Hungaricum", scholarshipMinPct: 80, scholarshipMinIelts: 6.5,
   },
   {
-    id: "netherlands", name: "Netherlands", flag: "🇳🇱",
+    id: "netherlands", name: "Netherlands", flag: "nl",
     tuitionOrig: "€14,000–20,000/yr",
     fundType: "show", fundOrig: "৳20–25 lac + tuition", fundCurrency: "BDT", fundAmount: 2000000,
     minPct: 60, minIelts: 6.5,
@@ -180,7 +182,7 @@ const BACHELOR_COUNTRIES = [
     spouseAllowed: true, childAllowed: true, visaCities: ["Dhaka"],
   },
   {
-    id: "poland", name: "Poland", flag: "🇵🇱",
+    id: "poland", name: "Poland", flag: "pl",
     tuitionOrig: "€2,000–6,000/yr",
     fundType: "show", fundOrig: "10,912 PLN + tuition", fundCurrency: "PLN", fundAmount: 10912,
     minPct: 65, minIelts: 6.0,
@@ -188,7 +190,7 @@ const BACHELOR_COUNTRIES = [
     spouseAllowed: false, childAllowed: false, visaCities: ["India"],
   },
   {
-    id: "lithuania", name: "Lithuania", flag: "🇱🇹",
+    id: "lithuania", name: "Lithuania", flag: "lt",
     tuitionOrig: "€3,000–6,000/yr",
     fundType: "show", fundOrig: "€10,000 + tuition", fundCurrency: "EUR", fundAmount: 10000,
     minPct: 60, minIelts: 5.5,
@@ -196,7 +198,7 @@ const BACHELOR_COUNTRIES = [
     spouseAllowed: true, childAllowed: true, visaCities: ["India"],
   },
   {
-    id: "sweden", name: "Sweden", flag: "🇸🇪",
+    id: "sweden", name: "Sweden", flag: "se",
     tuitionOrig: "€11,000–26,000/yr",
     fundType: "show", fundOrig: "৳16–20 lac + tuition", fundCurrency: "BDT", fundAmount: 1600000,
     minPct: 60, minIelts: 6.5,
@@ -204,7 +206,7 @@ const BACHELOR_COUNTRIES = [
     spouseAllowed: true, childAllowed: true, visaCities: ["Dhaka"],
   },
   {
-    id: "finland", name: "Finland", flag: "🇫🇮",
+    id: "finland", name: "Finland", flag: "fi",
     tuitionOrig: "€10,000–15,000/yr",
     fundType: "show", fundOrig: "৳15–20 lac + tuition", fundCurrency: "BDT", fundAmount: 1500000,
     minPct: 60, minIelts: 6.5,
@@ -420,7 +422,7 @@ export default function ProfileEvaluator() {
   const [budget, setBudget] = useState("");
   const [hasSpouse, setHasSpouse] = useState(false);
   const [hasChild, setHasChild] = useState(false);
-  const [canTravelIndia, setCanTravelIndia] = useState(true);
+  const [canTravelIndia, setCanTravelIndia] = useState(false);
 
   const [rates, setRates] = useState({ EUR: 125, PLN: 28, NOK: 11 });
 
@@ -479,6 +481,52 @@ export default function ProfileEvaluator() {
 
   const activeProfile = studyLevel === "masters" ? hasProfile : hasBachelorProfile;
 
+  // How many additional countries would match with "Visa via 3rd Country" ON (same rules, toggle forced on)
+  const extraWithThirdCountry = useMemo(() => {
+    if (canTravelIndia) return 0;
+    if (studyLevel === "masters") {
+      if (!hasProfile) return 0;
+      const p = {
+        cgpa: parseFloat(cgpa) || 0,
+        ielts: parseFloat(ielts) || 0,
+        budget: parseFloat(budget) || 0,
+        publications, workExp, hasSpouse, hasChild, wantScholarship,
+        canTravelIndia: true,
+      };
+      return computedCountries.filter((c) => isEligible(c, p)).length - results.length;
+    }
+    if (!hasBachelorProfile) return 0;
+    const p = {
+      combinedPct,
+      ielts: parseFloat(ielts) || 0,
+      budget: parseFloat(budget) || 0,
+      hasSpouse, hasChild,
+      canTravelIndia: true,
+    };
+    return computedBachelorCountries.filter((c) => isEligibleBachelor(c, p)).length - results.length;
+  }, [canTravelIndia, studyLevel, hasProfile, hasBachelorProfile, cgpa, ielts, budget, publications, workExp, hasSpouse, hasChild, wantScholarship, combinedPct, computedCountries, computedBachelorCountries, results.length]);
+
+  const thirdCountryHint = extraWithThirdCountry > 0 && (
+    <div
+      className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3 rounded-2xl border px-4 py-3 text-center"
+      style={{ borderColor: `${primary}33`, backgroundColor: `${primary}06` }}
+    >
+      <p className="text-xs sm:text-sm font-medium text-gray-700">
+        {extraWithThirdCountry}{" "}
+        {extraWithThirdCountry === 1 ? "more country matches" : "more countries match"}{" "}
+        if you can submit your visa through a third country (e.g. India)
+      </p>
+      <button
+        type="button"
+        onClick={() => setCanTravelIndia(true)}
+        className="shrink-0 rounded-full px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90"
+        style={{ backgroundColor: primary }}
+      >
+        Switch on &ldquo;Visa via 3rd Country&rdquo;
+      </button>
+    </div>
+  );
+
   return (
     <section id="profile-evaluator" className="bg-white py-10 md:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -536,11 +584,12 @@ export default function ProfileEvaluator() {
               {studyLevel === "masters" ? (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <label htmlFor="pe-cgpa" className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                       CGPA (out of 4.0)
                     </label>
                     <input
-                      type="number" min="0" max="4" step="0.01"
+                      id="pe-cgpa"
+                      type="number" min="0" max="4" step="0.01" inputMode="decimal"
                       value={cgpa} onChange={(e) => setCgpa(e.target.value)}
                       placeholder="e.g. 3.20"
                       className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition bg-white"
@@ -548,10 +597,11 @@ export default function ProfileEvaluator() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <label htmlFor="pe-ielts" className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                       IELTS Score
                     </label>
                     <select
+                      id="pe-ielts"
                       value={ielts} onChange={(e) => setIelts(e.target.value)}
                       className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition bg-white cursor-pointer"
                     >
@@ -565,13 +615,14 @@ export default function ProfileEvaluator() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <label htmlFor="pe-budget" className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                       Available Budget (lac ৳)
                     </label>
                     <div className="relative">
                       <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">৳</span>
                       <input
-                        type="number" min="0" step="1"
+                        id="pe-budget"
+                        type="number" min="0" step="1" inputMode="numeric"
                         value={budget} onChange={(e) => setBudget(e.target.value)}
                         placeholder="e.g. 15"
                         className="w-full rounded-xl border border-gray-200 pl-7 pr-14 py-2.5 text-sm font-semibold text-gray-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition bg-white"
@@ -583,12 +634,13 @@ export default function ProfileEvaluator() {
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <label htmlFor="pe-ssc" className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                       SSC / O-Level GPA
                     </label>
                     <div className="relative">
                       <input
-                        type="number" min="0" max="5" step="0.01"
+                        id="pe-ssc"
+                        type="number" min="0" max="5" step="0.01" inputMode="decimal"
                         value={sscGpa} onChange={(e) => setSscGpa(e.target.value)}
                         placeholder="e.g. 4.50"
                         className="w-full rounded-xl border border-gray-200 px-4 pr-14 py-2.5 text-sm font-semibold text-gray-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition bg-white"
@@ -598,12 +650,13 @@ export default function ProfileEvaluator() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <label htmlFor="pe-hsc" className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                       HSC / A-Level GPA
                     </label>
                     <div className="relative">
                       <input
-                        type="number" min="0" max="5" step="0.01"
+                        id="pe-hsc"
+                        type="number" min="0" max="5" step="0.01" inputMode="decimal"
                         value={hscGpa} onChange={(e) => setHscGpa(e.target.value)}
                         placeholder="e.g. 4.00"
                         className="w-full rounded-xl border border-gray-200 px-4 pr-14 py-2.5 text-sm font-semibold text-gray-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition bg-white"
@@ -618,10 +671,11 @@ export default function ProfileEvaluator() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <label htmlFor="pe-ielts-b" className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                       IELTS Score
                     </label>
                     <select
+                      id="pe-ielts-b"
                       value={ielts} onChange={(e) => setIelts(e.target.value)}
                       className="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition bg-white cursor-pointer"
                     >
@@ -635,13 +689,14 @@ export default function ProfileEvaluator() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <label htmlFor="pe-budget-b" className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
                       Available Budget (lac ৳)
                     </label>
                     <div className="relative">
                       <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">৳</span>
                       <input
-                        type="number" min="0" step="1"
+                        id="pe-budget-b"
+                        type="number" min="0" step="1" inputMode="numeric"
                         value={budget} onChange={(e) => setBudget(e.target.value)}
                         placeholder="e.g. 15"
                         className="w-full rounded-xl border border-gray-200 pl-7 pr-14 py-2.5 text-sm font-semibold text-gray-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition bg-white"
@@ -695,6 +750,18 @@ export default function ProfileEvaluator() {
               )}
             </div>
 
+            {/* Empty state before input */}
+            {!activeProfile && (
+              <div className="text-center py-7 bg-white rounded-2xl border border-dashed border-gray-200 mb-6">
+                <Target className="w-5 h-5 mx-auto mb-2 text-gray-300" />
+                <p className="text-gray-500 text-sm font-medium">
+                  {studyLevel === "masters"
+                    ? "Enter your CGPA and budget to see matching countries"
+                    : "Enter your SSC & HSC GPA and budget to see matching countries"}
+                </p>
+              </div>
+            )}
+
             {/* Results */}
             {activeProfile && (
               <>
@@ -702,16 +769,28 @@ export default function ProfileEvaluator() {
                   <div className="text-center py-8 bg-white rounded-2xl border border-gray-100 mb-6">
                     <p className="text-gray-700 font-semibold text-sm">No countries match your current profile</p>
                     <p className="text-gray-400 text-xs mt-1">Try adjusting budget, IELTS score, or dependent options.</p>
+                    <a
+                      href="#mentors"
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white"
+                      style={{ backgroundColor: primary }}
+                    >
+                      <Calendar className="w-3.5 h-3.5" />
+                      Book a 1:1 session with our mentors
+                    </a>
                   </div>
                 ) : (
                   <>
-                    <div className="flex flex-wrap gap-2 mb-5 items-center justify-center">
-                      <span className="text-gray-500 text-xs font-medium mr-1">{results.length} countries matched ·</span>
-                      {Object.entries(MATCH).map(([key, m]) => (
-                        <span key={key} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ backgroundColor: m.bg }}>
-                          {m.label}
-                        </span>
-                      ))}
+                    <div className="flex flex-wrap gap-2 mb-5 items-center justify-center" role="group" aria-label="Match tier legend">
+                      <span className="text-gray-500 text-xs font-medium mr-1">
+                        {results.length} countries matched · Legend:
+                      </span>
+                      {Object.entries(MATCH)
+                        .filter(([key]) => results.some((r) => r.matchLevel === key))
+                        .map(([key, m]) => (
+                          <span key={key} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ backgroundColor: m.bg }}>
+                            {m.label}
+                          </span>
+                        ))}
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -719,14 +798,24 @@ export default function ProfileEvaluator() {
                         const m = MATCH[matchLevel] ?? MATCH.possible;
                         const bb = budgetStatus ? BUDGET_BADGE[budgetStatus] : null;
                         return (
-                          <div
+                          <Link
                             key={country.id}
-                            className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col"
+                            href={`/faq/${country.id}`}
+                            aria-label={`${country.name} — see full FAQ`}
+                            className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-indigo-300"
                             style={{ borderTop: `3px solid ${m.bg}` }}
                           >
                             <div className="px-4 pt-4 pb-2 flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2 min-w-0">
-                                <span className="text-xl shrink-0">{country.flag}</span>
+                                <span className="inline-flex shrink-0 rounded-[3px] border border-gray-200 bg-white p-0.5">
+                                  <Image
+                                    src={`/flags/${country.flag}.svg`}
+                                    alt=""
+                                    width={20}
+                                    height={14}
+                                    className="h-3.5 w-5 object-cover"
+                                  />
+                                </span>
                                 <span className="font-bold text-gray-900 text-sm truncate">{country.name}</span>
                               </div>
                               <span className="rounded-full px-2 py-0.5 text-xs font-bold text-white shrink-0" style={{ backgroundColor: m.bg }}>
@@ -746,10 +835,10 @@ export default function ProfileEvaluator() {
                                 <div className="flex items-center gap-1.5 min-w-0">
                                   <Wallet className="w-3 h-3 text-gray-400 shrink-0" />
                                   <div className="min-w-0">
-                                    <p className="text-xs font-semibold text-gray-700 truncate">
+                                    <p className="text-xs font-semibold text-gray-700">
                                       {country.fundType === "block" ? "Block Money" : "Show Fund"}
                                     </p>
-                                    <p className="text-xs text-gray-400 truncate">{country.fundOrig}</p>
+                                    <p className="text-xs text-gray-400 break-words">{country.fundOrig}</p>
                                   </div>
                                 </div>
                                 <div className="text-right shrink-0">
@@ -789,12 +878,13 @@ export default function ProfileEvaluator() {
                                 ))}
                               </div>
                             )}
-                          </div>
+                          </Link>
                         );
                       })}
                     </div>
                   </>
                 )}
+                {thirdCountryHint}
               </>
             )}
 

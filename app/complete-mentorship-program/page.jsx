@@ -1,18 +1,29 @@
 import React from "react";
+import PageShell from "@/app/_shared/PageShell";
 import Image from "next/image";
 import Link from "next/link";
 import RelatedServices from "@/app/_shared/RelatedServices";
 import StudentPortalBanner from "@/app/courses/_components/StudentPortalBanner";
+import mentors from "@/data/mentors.json";
+
+const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+const toBanglaNumeral = (n) =>
+  String(n)
+    .split("")
+    .map((d) => BN_DIGITS[d] ?? d)
+    .join("");
+const mentorCountBn = toBanglaNumeral(mentors.length);
 
 export const metadata = {
   title: "Complete Mentorship Program | Career Abroad Mentors",
   description: "30-session live + recorded mentorship program — from profile building to visa. €150 for one full application cycle to European universities.",
+  alternates: { canonical: "https://www.ahsansuny.com/complete-mentorship-program" },
   openGraph: {
     title: "Complete Mentorship Program | Career Abroad Mentors",
     description: "30-session live + recorded mentorship program — from profile building to visa. €150 for one full application cycle to European universities.",
-    url: "https://ahsansuny.com/complete-mentorship-program",
+    url: "https://www.ahsansuny.com/complete-mentorship-program",
     siteName: "Career Abroad Mentors",
-    images: [{ url: "https://ahsansuny.com/unnamed.png", width: 800, height: 800, alt: "Career Abroad Mentors" }],
+    images: [{ url: "https://www.ahsansuny.com/unnamed.png", width: 800, height: 800, alt: "Career Abroad Mentors" }],
     type: "website",
   },
   twitter: {
@@ -69,7 +80,7 @@ const Page = () => {
 
   const highlightsBn = [
     "সেলফ-মোটিভেটেড শিক্ষার্থীদের জন্য Higher Study Mentorship Program",
-    "USA ও Europe-এর ৬ জন অভিজ্ঞ মেন্টর—রিসার্চ/কাজ/হায়ার স্টাডির পাশাপাশি গাইড করবেন",
+    `USA ও Europe-এর ${mentorCountBn} জন অভিজ্ঞ মেন্টর—রিসার্চ/কাজ/হায়ার স্টাডির পাশাপাশি গাইড করবেন`,
     "এজেন্সি ডিপেন্ডেন্ট না হয়ে ১ বছরব্যাপী মেন্টরিং ও গাইডেন্স এর মাধ্যমে উচ্চশিক্ষা, স্কলারশিপ ও ভিসা ডকুমেন্টেশন প্রস্তুতি",
   ];
 
@@ -160,7 +171,35 @@ const Page = () => {
   const talkToUsUrl = "mailto:mentors.career.abroad26@gmail.com";
 
   return (
-    <section className="min-h-screen py-12 md:py-16 lg:py-20 bg-white">
+    <PageShell className="bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Course",
+            name: "Complete Mentorship Program",
+            description:
+              "30-session live + recorded mentorship program — from profile building to visa, covering one full application cycle to European universities.",
+            url: "https://www.ahsansuny.com/complete-mentorship-program",
+            provider: {
+              "@type": "Organization",
+              name: "Career Abroad Mentors",
+              url: "https://www.ahsansuny.com",
+            },
+            offers: {
+              "@type": "Offer",
+              price: "150",
+              priceCurrency: "EUR",
+            },
+            hasCourseInstance: {
+              "@type": "CourseInstance",
+              courseMode: "online",
+              courseWorkload: "PT30H",
+            },
+          }),
+        }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── Hero ── */}
@@ -224,7 +263,7 @@ const Page = () => {
                     1:1 পেইড সেশন
                   </Link>{" "}
                   বুক করুন। আমাদের অফিশিয়াল{" "}
-                  <a href="https://wa.me/34743093378" target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
+                  <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
                     WhatsApp
                   </a>{" "}
                   নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
@@ -291,7 +330,8 @@ const Page = () => {
                       <a
                         href={registrationUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
+                        aria-label="Enroll Now (opens in new tab)"
                         className="w-full rounded-2xl px-5 py-3.5 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
                         style={{ backgroundColor: primary }}
                       >
@@ -300,7 +340,7 @@ const Page = () => {
                       <a
                         href={talkToUsUrl}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="w-full rounded-2xl border border-gray-300 bg-white px-5 py-3.5 text-center text-sm font-semibold text-gray-900 hover:bg-gray-50"
                       >
                         Write Us
@@ -405,7 +445,7 @@ const Page = () => {
             </h2>
 
             <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-উচ্চশিক্ষার স্বপ্নে একজন মেন্টরের ভূমিকা অনস্বীকার্য। বাংলাদেশে অনেক ছাত্রছাত্রী আছে যারা সেলফ-মোটিভেটেড, কিন্তু সঠিক দিকনির্দেশনার অভাবে নিজের পটেনশিয়ালিটি ও ক্যালিবার অনুযায়ী স্বিদ্ধান্ত নিতে পারেনা। অন্যদিকে, অধিকাংশ এজেন্সি শুরুতেই কিংবা ভিসা পরবর্তী বড় অঙ্কের টাকা দাবি করে —যেটা অনেক সময়েই একজন শিক্ষার্থীর জন্য বোঝা হয়ে যায়। আমাদের এই মেন্টরশিপ প্রোগ্রাম সেই বাধা ভাঙতে তৈরি। আমরা ন্যূনতম ফি-তে একটি Higher Study Mentorship Program শুরু করেছি, যেখানে যুক্ত হয়েছেন USA ও Europe-এর ৬ জন অভিজ্ঞ মেন্টর —যাঁরা নিজেদের গবেষণা, কাজ ও উচ্চশিক্ষার পাশাপাশি স্টুডেন্টদের গাইড করে থাকেন। এই প্রোগ্রামটি তাদের জন্য, যারা সত্যিই নিজের ভবিষ্যৎ নিজের হাতে গড়তে চান — সেলফ-মোটিভেটেড, কনফিডেন্ট, এবং রিসার্চ মাইন্ডেড। এখানে আপনি নিজের ড্রিম কান্ট্রিতে অ্যাপ্লাই করবেন নিজের হাতে, আর মেন্টররা থাকবেন পাশে গাইড হিসেবে।
+উচ্চশিক্ষার স্বপ্নে একজন মেন্টরের ভূমিকা অনস্বীকার্য। বাংলাদেশে অনেক ছাত্রছাত্রী আছে যারা সেলফ-মোটিভেটেড, কিন্তু সঠিক দিকনির্দেশনার অভাবে নিজের পটেনশিয়ালিটি ও ক্যালিবার অনুযায়ী সিদ্ধান্ত নিতে পারেনা। অন্যদিকে, অধিকাংশ এজেন্সি শুরুতেই কিংবা ভিসা পরবর্তী বড় অঙ্কের টাকা দাবি করে —যেটা অনেক সময়েই একজন শিক্ষার্থীর জন্য বোঝা হয়ে যায়। আমাদের এই মেন্টরশিপ প্রোগ্রাম সেই বাধা ভাঙতে তৈরি। আমরা ন্যূনতম ফি-তে একটি Higher Study Mentorship Program শুরু করেছি, যেখানে যুক্ত হয়েছেন USA ও Europe-এর {mentorCountBn} জন অভিজ্ঞ মেন্টর —যাঁরা নিজেদের গবেষণা, কাজ ও উচ্চশিক্ষার পাশাপাশি স্টুডেন্টদের গাইড করে থাকেন। এই প্রোগ্রামটি তাদের জন্য, যারা সত্যিই নিজের ভবিষ্যৎ নিজের হাতে গড়তে চান — সেলফ-মোটিভেটেড, কনফিডেন্ট, এবং রিসার্চ মাইন্ডেড। এখানে আপনি নিজের ড্রিম কান্ট্রিতে অ্যাপ্লাই করবেন নিজের হাতে, আর মেন্টররা থাকবেন পাশে গাইড হিসেবে।
             </p>
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -440,7 +480,7 @@ const Page = () => {
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   {[
-                    { val: "৬ জন", label: "অভিজ্ঞ মেন্টর", idx: 0 },
+                    { val: `${mentorCountBn} জন`, label: "অভিজ্ঞ মেন্টর", idx: 0 },
                     { val: "৩০টি", label: "মোট সেশন", idx: 1 },
                     { val: "১ বছর", label: "পূর্ণ অ্যাক্সেস", idx: 2 },
                     { val: "€১৫০", label: "সম্পূর্ণ ফি", idx: 3 },
@@ -571,7 +611,8 @@ const Page = () => {
               <a
                 href={registrationUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="Enroll Now (opens in new tab)"
                 className="mt-6 block w-full rounded-2xl px-5 py-3.5 text-center text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
                 style={{ backgroundColor: primary }}
               >
@@ -643,7 +684,8 @@ const Page = () => {
               <a
                 href="https://www.youtube.com/watch?v=mzRkN4Xe0SE"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label="Watch on YouTube (opens in new tab)"
                 className="inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold text-white"
                 style={{ backgroundColor: primary }}
               >
@@ -672,7 +714,8 @@ const Page = () => {
             <a
               href="https://chat.whatsapp.com/Lcbi3XgUSko1HEoBpgoKor?mode=ems_copy_t"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp Group Link (opens in new tab)"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-white text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
               style={{ backgroundColor: "#25D366" }}
             >
@@ -694,7 +737,8 @@ const Page = () => {
             <a
               href="https://wa.me/34743093378"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
+              aria-label="Message our allocated WhatsApp number (opens in new tab)"
               className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-semibold text-white text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
               style={{ backgroundColor: "#128C7E" }}
             >
@@ -731,7 +775,7 @@ const Page = () => {
               1:1 পেইড সেশন
             </Link>{" "}
             বুক করুন। আমাদের অফিশিয়াল{" "}
-            <a href="https://wa.me/34743093378" target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
+            <a href="https://wa.me/34743093378" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2" style={{ color: "#25D366" }}>
               WhatsApp
             </a>{" "}
             নাম্বারটি শুধুমাত্র এনরোলমেন্ট ও স্পেসিফিক প্রশ্নের জন্য। অনুগ্রহ করে এনরোলড স্টুডেন্ট ব্যতীত কেউ ফোন কলের অনুরোধ করবেন না।
@@ -741,7 +785,7 @@ const Page = () => {
         <RelatedServices exclude="/complete-mentorship-program" />
 
       </div>
-    </section>
+    </PageShell>
   );
 };
 

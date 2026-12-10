@@ -6,16 +6,16 @@ import Title from "@/app/_shared/Title";
 
 const INTERVAL = 5000;
 
-const countryFlag = {
-  France: "🇫🇷",
-  Belgium: "🇧🇪",
-  USA: "🇺🇸",
-  Germany: "🇩🇪",
-  Spain: "🇪🇸",
-  Italy: "🇮🇹",
-  Austria: "🇦🇹",
-  Hungary: "🇭🇺",
-  Estonia: "🇪🇪",
+const countryFlagCode = {
+  France: "fr",
+  Belgium: "be",
+  USA: "us",
+  Germany: "de",
+  Spain: "es",
+  Italy: "it",
+  Austria: "at",
+  Hungary: "hu",
+  Estonia: "ee",
 };
 
 function useVisibleCount() {
@@ -68,11 +68,19 @@ function AchievementCard({ student }) {
         {/* University & Country */}
         <div className="mt-auto pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-gray-800 truncate">{student.university}</p>
-            <p className="text-xs text-gray-500 truncate">{student.program}</p>
+            <p className="text-sm font-semibold text-gray-800 line-clamp-2">{student.university}</p>
+            <p className="text-xs text-gray-500 line-clamp-2">{student.program}</p>
           </div>
           <span className="shrink-0 inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-full px-2.5 py-1 text-xs font-semibold text-slate-600">
-            <span className="text-base leading-none">{countryFlag[student.country] ?? "🌍"}</span>
+            {countryFlagCode[student.country] && (
+              <Image
+                src={`/flags/${countryFlagCode[student.country]}.svg`}
+                alt=""
+                width={20}
+                height={14}
+                className="h-3.5 w-5 rounded-[2px] object-cover"
+              />
+            )}
             {student.country}
           </span>
         </div>
@@ -135,7 +143,7 @@ export default function Achivements() {
   const dotActive = ((current % total) + total) % total;
 
   return (
-    <section id="achivement" className="pt-8 md:pt-12 lg:pt-20 xl:pt-16 pb-12">
+    <section id="achivement" className="pt-8 md:pt-12 lg:pt-20 xl:pt-16 pb-12 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Title title={"Achievements"} subtitle={"Our Achievements"} />
 
@@ -147,7 +155,7 @@ export default function Achivements() {
           {/* Prev arrow */}
           <button
             onClick={goPrev}
-            className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:bg-[#364bc5] hover:text-white hover:border-[#364bc5] transition-all duration-200 text-gray-600"
+            className="absolute left-0 md:-left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:bg-[#364bc5] hover:text-white hover:border-[#364bc5] transition-all duration-200 text-gray-600"
             aria-label="Previous"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -158,7 +166,7 @@ export default function Achivements() {
           {/* Next arrow */}
           <button
             onClick={goNext}
-            className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:bg-[#364bc5] hover:text-white hover:border-[#364bc5] transition-all duration-200 text-gray-600"
+            className="absolute right-0 md:-right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 md:w-10 md:h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:bg-[#364bc5] hover:text-white hover:border-[#364bc5] transition-all duration-200 text-gray-600"
             aria-label="Next"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
@@ -175,31 +183,41 @@ export default function Achivements() {
                 transition: transitioning ? "transform 500ms ease-in-out" : "none",
               }}
             >
-              {items.map((student, i) => (
-                <div
-                  key={i}
-                  style={{ minWidth: `${slidePercent}%` }}
-                  className="px-3 box-border"
-                >
-                  <AchievementCard student={student} />
-                </div>
-              ))}
+              {items.map((student, i) => {
+                const isClone = i >= total;
+                return (
+                  <div
+                    key={i}
+                    style={{ minWidth: `${slidePercent}%` }}
+                    className="px-3 box-border"
+                    aria-hidden={isClone || undefined}
+                    inert={isClone || undefined}
+                  >
+                    <AchievementCard student={student} />
+                  </div>
+                );
+              })}
             </div>
           </div>
 
           {/* Dot indicators */}
-          <div className="flex justify-center items-center gap-2 mt-6">
+          <div className="flex justify-center items-center mt-3">
             {students.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`rounded-full transition-all duration-300 ${
-                  i === dotActive
-                    ? "w-6 h-2 bg-[#364bc5]"
-                    : "w-2 h-2 bg-gray-300 hover:bg-gray-400"
-                }`}
+                className="flex items-center justify-center w-11 h-11 group/dot"
                 aria-label={`Go to slide ${i + 1}`}
-              />
+                aria-current={i === dotActive ? "true" : undefined}
+              >
+                <span
+                  className={`rounded-full transition-all duration-300 ${
+                    i === dotActive
+                      ? "w-6 h-2 bg-[#364bc5]"
+                      : "w-2 h-2 bg-gray-300 group-hover/dot:bg-gray-400"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

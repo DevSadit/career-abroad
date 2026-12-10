@@ -162,7 +162,7 @@ export default function VisaProcessSection({ data }) {
           <Link
             href={data.infoLink}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#364bc5] bg-[#364bc5]/8 border border-[#364bc5]/20 px-3 py-1.5 rounded-full hover:bg-[#364bc5]/15 transition-colors shrink-0"
           >
             <ExternalLink className="w-3.5 h-3.5" />

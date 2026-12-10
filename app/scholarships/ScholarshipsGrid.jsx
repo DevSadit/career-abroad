@@ -131,7 +131,7 @@ export default function ScholarshipsGrid({ scholarships }) {
                 <a
                   href={registerUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full rounded-lg px-4 py-3 text-sm font-semibold text-white transition-all duration-200 hover:brightness-90 hover:-translate-y-0.5"
                   style={{ backgroundColor: color }}
                 >

@@ -1,9 +1,9 @@
 @import "tailwindcss";
-@plugin "daisyui";
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --header-h: 76px;
 }
 
 @theme inline {
@@ -16,8 +16,12 @@
 @media (prefers-color-scheme: light) {
   :root {
     --background: white;
-    --foreground: #ededed;
+    --foreground: #171717;
   }
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
 body {

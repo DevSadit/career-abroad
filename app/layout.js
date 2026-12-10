@@ -21,6 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://www.ahsansuny.com"),
   title: "Career Abroad Mentor",
   description: "Your Global Journey Partner — Guidance for studying in Europe from Bangladesh.",
   icons: {
@@ -29,11 +30,11 @@ export const metadata = {
   openGraph: {
     title: "Career Abroad Mentor",
     description: "Your Global Journey Partner — Guidance for studying in Europe from Bangladesh.",
-    url: "https://ahsansuny.com",
+    url: "https://www.ahsansuny.com",
     siteName: "Career Abroad Mentor",
     images: [
       {
-        url: "https://ahsansuny.com/unnamed.png",
+        url: "https://www.ahsansuny.com/unnamed.png",
         width: 800,
         height: 800,
         alt: "Career Abroad Mentor",
@@ -45,7 +46,7 @@ export const metadata = {
     card: "summary",
     title: "Career Abroad Mentor",
     description: "Your Global Journey Partner — Guidance for studying in Europe from Bangladesh.",
-    images: ["https://ahsansuny.com/unnamed.png"],
+    images: ["https://www.ahsansuny.com/unnamed.png"],
   },
 };
 
@@ -69,7 +70,7 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} ${parkinsans.variable} ${parkinsans.className} ${notoSerifBengali.variable} antialiased`}
       >
         <Navbar />
-        <main>
+        <main className="pt-[var(--header-h)]">
           <ClientComponents>{children}</ClientComponents>
         </main>
         <Footer />

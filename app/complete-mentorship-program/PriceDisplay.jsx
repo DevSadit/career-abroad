@@ -1,22 +1,32 @@
 "use client";
 import { useEffect, useState } from "react";
 
+// Static fallback rate shown immediately and kept if the live fetch fails
+const APPROX_EUR_BDT = 140;
+
 export default function PriceDisplay({ amountEur }) {
-  const [bdt, setBdt] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [liveBdt, setLiveBdt] = useState(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     fetch("https://api.exchangerate-api.com/v4/latest/EUR")
       .then((r) => r.json())
       .then((data) => {
+        if (cancelled) return;
         const rate = data.rates?.BDT;
-        if (rate) setBdt(Math.round(amountEur * rate));
-        else setError(true);
+        if (rate) setLiveBdt(Math.round(amountEur * rate));
+        else setFailed(true);
       })
-      .catch(() => setError(true))
-      .finally(() => setLoading(false));
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [amountEur]);
+
+  const bdt = liveBdt ?? Math.round(amountEur * APPROX_EUR_BDT);
 
   return (
     <div>
@@ -24,22 +34,20 @@ export default function PriceDisplay({ amountEur }) {
         <span className="text-4xl font-semibold tracking-tight text-gray-900">
           €{amountEur}
         </span>
-        {bdt && (
-          <span className="text-2xl font-semibold text-gray-400">
-            / ৳{bdt.toLocaleString("en-BD")}
-          </span>
-        )}
+        <span className="text-2xl font-semibold text-gray-400">
+          / {liveBdt ? "" : "~"}৳{bdt.toLocaleString("en-BD")}
+        </span>
       </div>
-      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-400">
-        {loading ? (
-          "Fetching live rate…"
-        ) : error ? (
-          <span className="text-red-400">Rate unavailable</span>
-        ) : (
+      <p className="mt-1.5 flex items-center gap-1.5 text-xs text-gray-400 min-h-[1rem]">
+        {liveBdt ? (
           <>
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-green-400" />
             Live EUR → BDT rate
           </>
+        ) : failed ? (
+          "Approximate EUR → BDT rate"
+        ) : (
+          "Approximate rate — updating…"
         )}
       </p>
     </div>

@@ -14,11 +14,12 @@ export async function generateMetadata({ params }) {
 
   const title = `${config.name} FAQ — Career Abroad Mentor`;
   const description = `Frequently asked questions about studying in ${config.name}: visa process, costs, scholarships, and more — by Career Abroad Mentor.`;
-  const url = `https://ahsansuny.com/faq/${country}`;
+  const url = `https://www.ahsansuny.com/faq/${country}`;
 
   return {
     title,
     description,
+    alternates: { canonical: url },
     openGraph: {
       title,
       description,
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }) {
       siteName: "Career Abroad Mentor",
       images: [
         {
-          url: "https://ahsansuny.com/unnamed.png",
+          url: "https://www.ahsansuny.com/unnamed.png",
           width: 800,
           height: 800,
           alt: "Career Abroad Mentor",
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }) {
       card: "summary",
       title,
       description,
-      images: ["https://ahsansuny.com/unnamed.png"],
+      images: ["https://www.ahsansuny.com/unnamed.png"],
     },
   };
 }
@@ -49,12 +50,28 @@ export default async function Page({ params }) {
 
   if (!config) notFound();
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: config.data.slice(0, 50).map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+
   return (
-    <FaqClient
-      countryName={config.name}
-      flagSrc={config.flag}
-      faqData={config.data}
-      processData={getProcessData(country)}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <FaqClient
+        countryName={config.name}
+        flagSrc={config.flag}
+        faqData={config.data}
+        processData={getProcessData(country)}
+      />
+    </>
   );
 }
