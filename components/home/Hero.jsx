@@ -18,8 +18,8 @@ const Hero = () => {
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="flex flex-col items-center gap-8 lg:flex-row lg:gap-16">
-          {/* Right Side - Image (appears below content on mobile) */}
-          <div className="order-2 w-full max-w-md flex-1 lg:order-2 lg:max-w-lg">
+          {/* Right Side - Image (appears first on mobile) */}
+          <div className="w-full max-w-md flex-1 lg:order-2 lg:max-w-lg">
             <div className="relative">
               {/* Soft background glow */}
               <div className="absolute"></div>
@@ -55,8 +55,8 @@ const Hero = () => {
             </p>
           </div>
 
-          {/* Left Side - Content (appears first on mobile) */}
-          <div className="squat:space-y-5! short:space-y-4! order-1 flex-1 space-y-6 text-center lg:order-1 lg:text-left">
+          {/* Left Side - Content (appears below photo on mobile) */}
+          <div className="squat:space-y-5! short:space-y-4! flex-1 space-y-6 text-center lg:order-1 lg:text-left">
             <h1 className="short:text-5xl! text-4xl leading-tight font-bold text-gray-900 sm:text-5xl lg:text-6xl">
               <span className="bg-clip-text text-[#364bc5]">Career Abroad</span>{" "}
               Mentors
