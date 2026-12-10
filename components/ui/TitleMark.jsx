@@ -19,7 +19,13 @@ export function TitleMarkDefs() {
   );
 }
 
-export default function TitleMark({ width = 200, height = 100, className }) {
+// Default height keeps the old <img width=200> rendering: Tailwind's preflight
+// (img { height: auto }) collapsed the 200x100 box to the SVG's 216:19 aspect.
+export default function TitleMark({
+  width = 200,
+  height = (200 * 19) / 216,
+  className,
+}) {
   return (
     <svg
       width={width}
