@@ -40,6 +40,7 @@ export default function StudyTimeline() {
   const [month, setMonth] = useState(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMonth(new Date().getMonth() + 1);
   }, []);
 

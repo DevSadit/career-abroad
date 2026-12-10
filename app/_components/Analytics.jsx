@@ -98,6 +98,8 @@ export default function Analytics() {
           gtagShim("set", { traffic_type: "internal" });
         }
       } catch {}
+      // GA must stay out of the server render; enabling it post-mount is the point.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setGaEnabled(true);
     }
 

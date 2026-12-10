@@ -208,7 +208,7 @@ export default function MentorshipPolicyPage() {
                 Payments are accepted via bKash (Send Money), NRBC Bank Transfer, Wise, or PayPal. The first installment is non-refundable in all circumstances, as it covers assessment, onboarding, and resource access.
               </p>
               <p>
-                Application fees payable to universities are separate from the mentorship fee and are the participant's sole responsibility. Career Abroad Mentors don't pay any application fees for the students.
+                Application fees payable to universities are separate from the mentorship fee and are the participant&rsquo;s sole responsibility. Career Abroad Mentors don&rsquo;t pay any application fees for the students.
               </p>
             </PolicySection>
 
@@ -218,7 +218,7 @@ export default function MentorshipPolicyPage() {
                 Participants who choose to withdraw from the program after enrollment will be charged a <strong>€50 cancellation fee</strong>, deducted from any refundable balance. The first installment is non-refundable under all circumstances.
               </p>
               <p>
-                Career Abroad Mentors reserves the right to terminate a participant's enrollment without refund in cases of:
+                Career Abroad Mentors reserves the right to terminate a participant&rsquo;s enrollment without refund in cases of:
               </p>
               <div className="mt-2 space-y-1.5">
                 {[
@@ -274,7 +274,7 @@ export default function MentorshipPolicyPage() {
                 style={{ borderColor: "#d9770630", borderLeft: "3px solid #d97706", backgroundColor: "#d9770608" }}
               >
                 <p className="text-amber-800 leading-relaxed">
-                  Career Abroad Mentors does not guarantee admission to any university, award of any scholarship, or approval of any visa application. All outcomes depend on the participant's academic merit, the decisions of universities and embassies, and factors outside Career Abroad Mentors' control. Career Abroad Mentors commits to providing the highest standard of guidance and support throughout the process.
+                  Career Abroad Mentors does not guarantee admission to any university, award of any scholarship, or approval of any visa application. All outcomes depend on the participant&rsquo;s academic merit, the decisions of universities and embassies, and factors outside Career Abroad Mentors&rsquo; control. Career Abroad Mentors commits to providing the highest standard of guidance and support throughout the process.
                 </p>
               </div>
             </PolicySection>

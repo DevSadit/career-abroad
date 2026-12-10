@@ -163,7 +163,7 @@ export default function ServicePolicyPage() {
             {/* 2. Scope */}
             <PolicySection id="scope" title="2. Scope of Services">
               <p>
-                Services are delivered in four sequential phases. Career Abroad Mentors' obligations and the client's responsibilities at each stage are defined below.
+                Services are delivered in four sequential phases. Career Abroad Mentors&rsquo; obligations and the client&rsquo;s responsibilities at each stage are defined below.
               </p>
 
               {/* Phase 1 */}

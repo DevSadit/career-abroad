@@ -478,7 +478,7 @@ export default function ProfileEvaluator() {
         .map((c) => ({ country: c, ...evaluateBachelor(c, p) }))
         .sort((a, b) => b.score - a.score);
     }
-  }, [studyLevel, cgpa, sscGpa, hscGpa, ielts, budget, publications, workExp, hasSpouse, hasChild, wantScholarship, canTravelIndia, hasProfile, hasBachelorProfile, combinedPct, computedCountries, computedBachelorCountries]);
+  }, [studyLevel, cgpa, ielts, budget, publications, workExp, hasSpouse, hasChild, wantScholarship, canTravelIndia, hasProfile, hasBachelorProfile, combinedPct, computedCountries, computedBachelorCountries]);
 
   const activeProfile = studyLevel === "masters" ? hasProfile : hasBachelorProfile;
 
